@@ -1243,9 +1243,9 @@
     {
       "id": "49",
       "chinese": "今天我和朋友在车站那家新餐厅吃好吃的日本菜、鱼和天妇罗。",
-      "japanese": "今日私は友達と駅の新しいレストランでおいしい日本の料理や魚と天ぷらを食べます",
-      "kana": "きょうわたしはともだちとえきのあたらしいれすとらんでおいしいにほんのりょうりやさかなとてんぷらをたべます",
-      "romaji": "kyou watashi wa tomodachi と eki の atarashii resutoran で oishii nihon の ryouri や sakana と tenpura を tabemasu",
+      "japanese": "今日私は友達と駅の新しいレストランでおいしい日本の料理や魚や天ぷらを食べます",
+      "kana": "きょうわたしはともだちとえきのあたらしいれすとらんでおいしいにほんのりょうりやさかなやてんぷらをたべます",
+      "romaji": "kyou watashi wa tomodachi と eki の atarashii resutoran で oishii nihon の ryouri や sakana や tenpura を tabemasu",
       "tokens": [
         {
           "text": "今日",
@@ -1312,8 +1312,8 @@
           "kana": "さかな"
         },
         {
-          "text": "と",
-          "kana": "と"
+          "text": "や",
+          "kana": "や"
         },
         {
           "text": "天ぷら",
@@ -1332,9 +1332,9 @@
     {
       "id": "50",
       "chinese": "今天我和朋友七点在车站那家新餐厅吃好吃的日本菜、鱼和天妇罗。",
-      "japanese": "今日私は友達と駅の新しいレストランで七時においしい日本の料理や魚と天ぷらを食べます",
-      "kana": "きょうわたしはともだちとえきのあたらしいれすとらんでしちじにおいしいにほんのりょうりやさかなとてんぷらをたべます",
-      "romaji": "kyou watashi wa tomodachi と eki の atarashii resutoran で shichiji に oishii nihon の ryouri や sakana と tenpura を tabemasu",
+      "japanese": "今日私は友達と駅の新しいレストランで七時においしい日本の料理や魚や天ぷらを食べます",
+      "kana": "きょうわたしはともだちとえきのあたらしいれすとらんでしちじにおいしいにほんのりょうりやさかなやてんぷらをたべます",
+      "romaji": "kyou watashi wa tomodachi と eki の atarashii resutoran で shichiji に oishii nihon の ryouri や sakana や tenpura を tabemasu",
       "tokens": [
         {
           "text": "今日",
@@ -1409,8 +1409,8 @@
           "kana": "さかな"
         },
         {
-          "text": "と",
-          "kana": "と"
+          "text": "や",
+          "kana": "や"
         },
         {
           "text": "天ぷら",
@@ -1429,9 +1429,9 @@
     {
       "id": "51",
       "chinese": "今天我和朋友晚上七点在车站那家新餐厅吃好吃的日本菜、鱼和天妇罗。",
-      "japanese": "今日私は友達と駅の新しいレストランで夜七時においしい日本の料理や魚と天ぷらを食べます",
-      "kana": "きょうわたしはともだちとえきのあたらしいれすとらんでよるしちじにおいしいにほんのりょうりやさかなとてんぷらをたべます",
-      "romaji": "kyou watashi wa tomodachi と eki の atarashii resutoran で yoru shichiji に oishii nihon の ryouri や sakana と tenpura を tabemasu",
+      "japanese": "今日私は友達と駅の新しいレストランで夜七時においしい日本の料理や魚や天ぷらを食べます",
+      "kana": "きょうわたしはともだちとえきのあたらしいれすとらんでよるしちじにおいしいにほんのりょうりやさかなやてんぷらをたべます",
+      "romaji": "kyou watashi wa tomodachi と eki の atarashii resutoran で yoru shichiji に oishii nihon の ryouri や sakana や tenpura を tabemasu",
       "tokens": [
         {
           "text": "今日",
@@ -1510,8 +1510,8 @@
           "kana": "さかな"
         },
         {
-          "text": "と",
-          "kana": "と"
+          "text": "や",
+          "kana": "や"
         },
         {
           "text": "天ぷら",
