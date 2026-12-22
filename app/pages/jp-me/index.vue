@@ -233,7 +233,7 @@
             <div class="stat-card">
               <span class="stat-icon">⭐</span>
               <span class="stat-body">
-                <span class="stat-value">{{ record.masteredCount }}</span>
+                <span class="stat-value">{{ masteredTotal }}</span>
                 <span class="stat-label">已掌握</span>
               </span>
             </div>
@@ -336,7 +336,7 @@
         <div class="modal-box">
           <div class="modal-icon">⚠️</div>
           <h3>确认重置？</h3>
-          <p>将清空所有学习记录（课程数、句子数、时长、打卡等），操作不可恢复。</p>
+          <p>将清空所有学习记录（课程数、句子数、时长、打卡等）以及各词汇包的已掌握进度，操作不可恢复。</p>
           <div class="modal-actions">
             <button class="modal-btn cancel" @click="showResetModal = false">取消</button>
             <button class="modal-btn danger" @click="doReset">确认重置</button>
@@ -360,7 +360,7 @@ import { useJpMeTts } from "~/composables/jp/useJpMeTts";
 
 const { record, resetRecord, syncNow } = useJpStorage();
 // 学习统计与「重置学习记录」：record / resetRecord 都是上面这一份，传进去而不是另起一份
-const { streak, todayMinutes, totalDuration, showResetModal, confirmReset, doReset } =
+const { streak, todayMinutes, totalDuration, masteredTotal, showResetModal, confirmReset, doReset } =
   useJpMeStats(record, resetRecord);
 // 账号：user / signOut 来自 useJpAuth；「立即同步」复用上面这一份 syncNow（别再造第二个 record）
 const { user, syncing, syncMsg, onLogout, onDeleteAccount, onSync } = useJpMeAccount(syncNow);

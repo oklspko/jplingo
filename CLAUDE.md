@@ -2,6 +2,11 @@
 
 Nuxt 3 日语学习应用：连词成句 + 语法词典 + 答题练习 + 离线安卓 App。自托管后端 api.jplingo.cn，GitHub 仓库 oklspko/jplingo。
 
+> **规则以 `RULES.md` 为准**（「已掌握 / 循环测试 / 已学记录 / 无分类测试」的唯一口径）。
+> 「已掌握」只有一个数据源：`useJpVocabMemory().isMastered(word)`（连对 5 次 ∪ 循环通过）；
+> `record.masteredStatements / record.masteredCount / recordMastered` 已删除，不要再加回来。
+> 改规则先改 RULES.md，再改 `tests/offline-tts/spec-mastery.ts` 或新增 spec。
+
 ## 必须保持的两条核心逻辑
 1. **句子生长（jp-growing）短句在前长句在后 + 词先句后 + 一课一句话 + 句子自然优先**：
    - **短句在前长句在后**：句子按 **token 数升序**出题（同长度保持数据原顺序，稳定排序），实现在 `buildGrowingOrder` 里对句子的排序；课程文件里句子也按长度升序排列（与运行时一致）。

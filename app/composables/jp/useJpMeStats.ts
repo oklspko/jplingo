@@ -1,6 +1,8 @@
 import { computed, ref } from "vue";
 import type { Ref } from "vue";
 import { calcStreak, type StudyRecord } from "~/composables/jp/useJpStorage";
+import { VOCAB_PACK_IDS } from "~/composables/jp/useJpCourses";
+import { useJpVocabMemory } from "~/composables/jp/useJpGaokaoMemory";
 
 /**
  * 「我的」页的学习统计与「重置学习记录」（从 app/pages/jp-me/index.vue 抽出）。
@@ -26,6 +28,14 @@ export function useJpMeStats(record: Ref<StudyRecord>, resetRecord: () => void) 
     return `${h}h${m}m`;
   });
 
+  /**
+   * 已掌握词数 —— 唯一来源：词级掌握状态（useJpVocabMemory，见 RULES.md 第 1 节）。
+   * record 里不再存 masteredStatements / masteredCount。
+   */
+  const masteredTotal = computed(() =>
+    VOCAB_PACK_IDS.reduce((n, id) => n + useJpVocabMemory(id).masteredCount(), 0),
+  );
+
   /** 重置确认弹窗的显隐（模板里用 `showResetModal = false` 直接赋值，所以必须是 ref） */
   const showResetModal = ref(false);
 
@@ -35,8 +45,10 @@ export function useJpMeStats(record: Ref<StudyRecord>, resetRecord: () => void) 
 
   function doReset() {
     resetRecord();
+    // 学习记录重置后，词级掌握状态也要一起清空 —— 否则「已掌握」仍显示旧数字（两个真相）
+    for (const id of VOCAB_PACK_IDS) useJpVocabMemory(id).resetAll();
     showResetModal.value = false;
   }
 
-  return { streak, todayMinutes, totalDuration, showResetModal, confirmReset, doReset };
+  return { streak, todayMinutes, totalDuration, masteredTotal, showResetModal, confirmReset, doReset };
 }

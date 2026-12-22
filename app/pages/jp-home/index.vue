@@ -95,7 +95,7 @@
                       :href="mixedGameUrl(pack.id)"
                     >
                       <div class="course-title">🎯 无分类测试</div>
-                      <div class="course-meta">已掌握 {{ mixedMasteredCount(pack.id) }} 词 · 连续答对 5 次即掌握</div>
+                      <div class="course-meta">已掌握 {{ mixedMasteredCount(pack.id) }} 词 · 连续答对 5 次或循环测试通过即掌握</div>
                     </a>
                     <a
                       v-for="courseId in pack.courses"
@@ -184,7 +184,7 @@
                             :href="mixedGameUrl(pack.id)"
                           >
                             <div class="course-title">🎯 无分类测试</div>
-                            <div class="course-meta">已掌握 {{ mixedMasteredCount(pack.id) }} 词 · 连续答对 5 次即掌握</div>
+                            <div class="course-meta">已掌握 {{ mixedMasteredCount(pack.id) }} 词 · 连续答对 5 次或循环测试通过即掌握</div>
                           </a>
                           <a
                             v-for="courseId in pack.courses"

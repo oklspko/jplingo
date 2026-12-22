@@ -261,23 +261,20 @@ const isMixed = computed(
 
 // ===== 单词「循环测试」：连续答对 3 次才通过并写入记录（分类单词课 + 无分类测试共用）=====
 const isCycleTest = computed(() => isVocabPack(coursePackId.value));
-/** 每个词的连续答对计数（reactive，供界面显示「当前连续 N 次」） */
-const cycleStreak = reactive<Record<string, number>>({});
-/** 每个词已追加过的批次（上限 CYCLE_MAX_EXTRA_BATCHES） */
+/** 每个词已追加过的批次（上限 CYCLE_MAX_EXTRA_BATCHES；仅本次会话） */
 const cycleExtras = reactive<Record<string, number>>({});
-/** 已通过（连续答对 3 次）的词 */
+/** 本次会话已通过（连对 3 次）的词 —— 只用于进度条显示，不是「已掌握」的判定数据 */
 const cyclePassed = ref<string[]>([]);
 const cycleTotal = ref(0);
 
-/** 当前题这个词已连续答对几次 */
+/** 当前题这个词已连续答对几次 —— 读词级掌握状态（唯一数据源），不再另存一份 cycleStreak */
 const currentStreak = computed(() => {
   const s = currentStatement.value;
   if (!s) return 0;
-  return cycleStreak[s.japanese] || 0;
+  return vocabMemory.count(s.japanese);
 });
 
 function resetCycleState() {
-  for (const k of Object.keys(cycleStreak)) delete cycleStreak[k];
   for (const k of Object.keys(cycleExtras)) delete cycleExtras[k];
   cyclePassed.value = [];
 }
@@ -300,7 +297,7 @@ const isLastQuestion = computed(
 );
 
 const { formattedTime, elapsedSeconds, start: startTimer } = useJpTimer();
-const { recordStatement, recordMastered, recordCourseCompleted, addStudyTime } = useJpStorage();
+const { recordStatement, recordCourseCompleted, addStudyTime } = useJpStorage();
 
 // ===== 学习时长上报 =====
 let lastFlushedSeconds = 0;
@@ -536,7 +533,7 @@ async function loadCourseData() {
   mixedEmpty.value = false;
   if (isMixed.value) {
     // 已掌握 = 连对 5 次（原有规则）或 循环测试连对 3 次通过（辅助规则），两者都不再出现在测试里
-    list = list.filter((s) => !vocabMemory.isKnown(s.japanese));
+    list = list.filter((s) => !vocabMemory.isMastered(s.japanese));
     if (list.length === 0 && (data.statements || []).length > 0) {
       // 整个词库都掌握了：不自动重置，先询问用户（见模板里的重置面板）
       mixedEmpty.value = true;
@@ -627,16 +624,13 @@ function onCorrect(stmt: JpStatement) {
   if (isCycleTest.value) {
     // 循环测试：连续答对 3 次即通过（辅助判定），不足 3 次则 5–7 词后再出现一次
     const key = stmt.japanese;
-    const streak = (cycleStreak[key] || 0) + 1;
-    cycleStreak[key] = streak;
-    // 每一次答对都累加「连续答对次数」——原有「连对 5 次即已掌握」的规则照旧生效
+    // 每一次答对都累加「连续答对次数」（唯一存放在 useJpVocabMemory，见 RULES.md）
     const newCount = vocabMemory.recordCorrect(key);
-    if (streak >= CYCLE_PASS_STREAK) {
+    if (newCount >= CYCLE_PASS_STREAK) {
       if (!cyclePassed.value.includes(key)) cyclePassed.value = [...cyclePassed.value, key];
-      // 规则②：循环测试通过 → 记为已掌握
+      // 规则②：循环测试通过 → 记为已掌握（isMastered 由「连对 5 次 ∪ 循环通过」唯一判定）
       vocabMemory.markPassed(key);
       recordStatement(courseId.value, stmt.id);
-      recordMastered(courseId.value, stmt.id);
       // 已通过：把后面还会出现的同一个词删掉，不再重复考
       dropFutureCopies(statements.value, currentIndex.value, key);
     } else {
@@ -644,22 +638,18 @@ function onCorrect(stmt: JpStatement) {
         // 规则①：这一轮里已经连对 5 次 → 直接算掌握，不必等循环通过
         vocabMemory.markPassed(key);
         recordStatement(courseId.value, stmt.id);
-        recordMastered(courseId.value, stmt.id);
         dropFutureCopies(statements.value, currentIndex.value, key);
       } else {
         insertSpacedCopies(statements.value, currentIndex.value, stmt, 1);
       }
     }
   } else if (isMixed.value) {
+    // 兼容分支（词汇包现在都走上面的循环测试）：不再写「已掌握」，只记学习记录
     recordStatement(courseId.value, stmt.id);
     const newCount = vocabMemory.recordCorrect(stmt.japanese);
-    if (newCount >= GAOKAO_MASTER_THRESHOLD) {
-      recordMastered(courseId.value, stmt.id);
-      removeFutureCopies(stmt.japanese);
-    }
+    if (newCount >= GAOKAO_MASTER_THRESHOLD) removeFutureCopies(stmt.japanese);
   } else {
     recordStatement(courseId.value, stmt.id);
-    if (!hadWrongAttempt.value) recordMastered(courseId.value, stmt.id);
   }
   if (isLastQuestion.value) {
     recordCourseCompleted(courseId.value);
@@ -675,9 +665,8 @@ function onWrong(stmt: JpStatement) {
   hadWrongAttempt.value = true;
   playErrorSound();
   if (isCycleTest.value) {
-    // 答错：连续计数清零，并自动追加 5 次重复（每次间隔 5–7 个词），批数有上限防死循环
+    // 答错：连续计数清零 + 撤销 passed（recordWrong 一起做），并自动追加 5 次重复
     const key = stmt.japanese;
-    cycleStreak[key] = 0;
     vocabMemory.recordWrong(key);
     const batches = cycleExtras[key] || 0;
     if (batches < CYCLE_MAX_EXTRA_BATCHES) {

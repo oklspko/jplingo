@@ -7,7 +7,6 @@ const STORAGE_KEY = "jp-lingo-study-record";
 export interface StudyRecord {
   courseCount: number;
   statementCount: number;
-  masteredCount: number;
   totalSeconds: number;
   todaySeconds: number;
   todayStatements: number;
@@ -15,14 +14,12 @@ export interface StudyRecord {
   lastActiveDate: string;
   studiedCourses: string[];
   studiedStatements: string[];
-  masteredStatements: string[];
   completedCourses: string[];
 }
 
 const defaultRecord = (): StudyRecord => ({
   courseCount: 0,
   statementCount: 0,
-  masteredCount: 0,
   totalSeconds: 0,
   todaySeconds: 0,
   todayStatements: 0,
@@ -30,7 +27,6 @@ const defaultRecord = (): StudyRecord => ({
   lastActiveDate: "",
   studiedCourses: [],
   studiedStatements: [],
-  masteredStatements: [],
   completedCourses: [],
 });
 
@@ -90,10 +86,10 @@ function union<T>(a: T[], b: T[]): T[] {
 
 // 合并「本地离线记录」与「云端记录」：数组取并集，计数据此重算，
 // 总时长取较大值，避免离线进度被云端覆盖或时长重复累加。
+// 注意：这里只存「学过什么」；「已掌握」是词级掌握状态（useJpVocabMemory），不在这里存也不合并。
 function mergeRecords(local: StudyRecord, cloud: StudyRecord): StudyRecord {
   const studiedCourses = union(local.studiedCourses, cloud.studiedCourses);
   const studiedStatements = union(local.studiedStatements, cloud.studiedStatements);
-  const masteredStatements = union(local.masteredStatements, cloud.masteredStatements);
   const completedCourses = union(local.completedCourses, cloud.completedCourses);
   return {
     ...defaultRecord(),
@@ -102,11 +98,9 @@ function mergeRecords(local: StudyRecord, cloud: StudyRecord): StudyRecord {
     days: union(local.days, cloud.days),
     studiedCourses,
     studiedStatements,
-    masteredStatements,
     completedCourses,
     courseCount: studiedCourses.length,
     statementCount: studiedStatements.length,
-    masteredCount: masteredStatements.length,
     totalSeconds: Math.max(local.totalSeconds, cloud.totalSeconds),
   };
 }
@@ -171,16 +165,6 @@ export function useJpStorage() {
     }
   }
 
-  function recordMastered(courseId: string, statementId: string) {
-    const key = `${courseId}/${statementId}`;
-    const r = record.value;
-    if (!r.masteredStatements.includes(key)) {
-      r.masteredStatements.push(key);
-      r.masteredCount = r.masteredStatements.length;
-      saveRecord(r);
-    }
-  }
-
   function addStudyTime(seconds: number) {
     const today = todayKey();
     const r = record.value;
@@ -218,7 +202,7 @@ export function useJpStorage() {
     }
   }
 
-  return { record, recordStatement, recordMastered, recordCourseCompleted, addStudyTime, resetRecord, syncNow };
+  return { record, recordStatement, recordCourseCompleted, addStudyTime, resetRecord, syncNow };
 }
 
 export function formatDuration(seconds: number): string {

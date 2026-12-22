@@ -1,17 +1,19 @@
-// 「无分类测试」的自动识别记忆（高考 + N5–N1 每个词汇包各一份）。
+// 「已掌握」的单一数据源 —— 词级掌握状态（每个词汇包一份）。
 //
-// 两条判定**同时保留**，任一满足即算「已掌握」，已掌握的词不再出现在无分类测试里：
-//   ① 连续答对 5 次（原有规则，memory 里存的就是连续正确次数，答错清零）；
-//   ② 通过一次循环测试（连续答对 3 次）——循环测试是辅助功能，通过即记入 passed 集合。
-// 全部单词都掌握后再次进入无分类测试，会先询问是否重置；重置后从头开始。
+// 规则见 RULES.md 第 1 节：
+//   已掌握(word)  ≡  连续答对次数 >= 5  OR  通过过循环测试（连对 3 次）
+// 所有「掌握」相关的展示与过滤都只走这里：isMastered() / masteredCount()。
+// 存储（localStorage，设备本地）：
+//   jp-vocab-mixed-memory:<pack>  →  { [日语原文]: 连续答对次数 }
+//   jp-vocab-mixed-passed:<pack>  →  { [日语原文]: true }  循环测试通过
+// 高考词库沿用旧 key：jp-gaokao-mixed-memory / jp-gaokao-mixed-passed
 import { ref, type Ref } from "vue";
 
 const STORAGE_PREFIX = "jp-vocab-mixed-memory:";
 const PASSED_PREFIX = "jp-vocab-mixed-passed:";
-// 高考词库沿用旧 key，兼容既有用户的已掌握进度
 const LEGACY_GAOKAO_KEY = "jp-gaokao-mixed-memory";
 const LEGACY_GAOKAO_PASSED_KEY = "jp-gaokao-mixed-passed";
-/** 连续答对多少次算已掌握（原有规则，保留） */
+/** 连续答对多少次算已掌握（规则①） */
 export const GAOKAO_MASTER_THRESHOLD = 5;
 
 type MemoryMap = Record<string, number>;
@@ -88,48 +90,23 @@ export function useJpVocabMemory(packId: string) {
     passed.value = loadPassed(pkey);
   }
 
-  /** 连续答对次数（答错清零） */
+  /**
+   * 唯一判定：已掌握 = 连续答对 5 次 或 通过过循环测试。
+   * 不要再新增 isKnown / isPassed 之类的近义谓词 —— 要判定就用这一个。
+   */
+  function isMastered(japanese: string): boolean {
+    ensureLoaded();
+    return (memory.value[japanese] ?? 0) >= GAOKAO_MASTER_THRESHOLD || passed.value[japanese] === true;
+  }
+
+  /** 连续答对次数（答错清零）；页面上的「当前连续 N/3」也读这个 */
   function count(japanese: string): number {
     ensureLoaded();
     return memory.value[japanese] ?? 0;
   }
 
-  /** 规则①：连续答对 5 次 */
-  function isMastered(japanese: string): boolean {
-    return count(japanese) >= GAOKAO_MASTER_THRESHOLD;
-  }
-
-  /** 规则②：通过过一次循环测试（连续答对 3 次） */
-  function isPassed(japanese: string): boolean {
-    ensureLoaded();
-    return passed.value[japanese] === true;
-  }
-
-  /** 「已掌握」= 满足任一规则。无分类测试只考 not isKnown 的词。 */
-  function isKnown(japanese: string): boolean {
-    return isMastered(japanese) || isPassed(japanese);
-  }
-
-  function masteredCount(): number {
-    ensureLoaded();
-    let n = 0;
-    for (const k in memory.value) {
-      if ((memory.value[k] ?? 0) >= GAOKAO_MASTER_THRESHOLD) n++;
-    }
-    return n;
-  }
-
-  function passedCount(): number {
-    ensureLoaded();
-    let n = 0;
-    for (const k in passed.value) {
-      if (passed.value[k]) n++;
-    }
-    return n;
-  }
-
   /** 已掌握总数（两条规则取并集，不重复计） */
-  function knownCount(): number {
+  function masteredCount(): number {
     ensureLoaded();
     const seen = new Set<string>();
     for (const k in memory.value) {
@@ -141,7 +118,13 @@ export function useJpVocabMemory(packId: string) {
     return seen.size;
   }
 
-  // 答对：连续次数 +1，返回最新次数（达到阈值即视为已掌握）
+  /** 调试/测试用：某词是否由「循环测试通过」标记为已掌握（不是公开判定入口） */
+  function hasCyclePass(japanese: string): boolean {
+    ensureLoaded();
+    return passed.value[japanese] === true;
+  }
+
+  // 答对：连续次数 +1，返回最新次数
   function recordCorrect(japanese: string): number {
     ensureLoaded();
     const next = (memory.value[japanese] ?? 0) + 1;
@@ -150,7 +133,7 @@ export function useJpVocabMemory(packId: string) {
     return next;
   }
 
-  // 答错：连续次数清零，同时取消「循环测试通过」标记（要重新连对才算掌握）
+  // 答错：连续次数清零，同时撤销「循环测试通过」标记
   function recordWrong(japanese: string): number {
     ensureLoaded();
     memory.value[japanese] = 0;
@@ -162,7 +145,7 @@ export function useJpVocabMemory(packId: string) {
     return 0;
   }
 
-  // 循环测试通过（连对 3 次）：记入 passed，同时把计数补到阈值以免重复判定
+  // 循环测试通过（连对 3 次）：记 passed
   function markPassed(japanese: string): void {
     ensureLoaded();
     if (!passed.value[japanese]) {
@@ -171,15 +154,7 @@ export function useJpVocabMemory(packId: string) {
     }
   }
 
-  function clearPassed(japanese: string): void {
-    ensureLoaded();
-    if (passed.value[japanese]) {
-      delete passed.value[japanese];
-      savePassed(pkey, passed.value);
-    }
-  }
-
-  /** 重置记忆（两条规则一起清空），用于「全部掌握后重新测试」 */
+  /** 重置记忆（连续次数 + passed 一起清空），用于「全部掌握后重新测试」 */
   function resetAll() {
     ensureLoaded();
     memory.value = {};
@@ -191,15 +166,11 @@ export function useJpVocabMemory(packId: string) {
   return {
     count,
     isMastered,
-    isPassed,
-    isKnown,
+    hasCyclePass,
     masteredCount,
-    passedCount,
-    knownCount,
     recordCorrect,
     recordWrong,
     markPassed,
-    clearPassed,
     resetAll,
   };
 }

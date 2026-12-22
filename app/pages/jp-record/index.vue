@@ -57,7 +57,8 @@
                     </span>
                   </div>
                   <div class="course-meta">
-                    {{ c.learned }} / {{ c.total }} 题 · 掌握 {{ c.mastered }}
+                    {{ c.learned }} / {{ c.total }} 题
+                    <template v-if="c.mastered !== null"> · 掌握 {{ c.mastered }}</template>
                   </div>
                   <div class="progress">
                     <div class="progress-fill" :style="{ width: pct(c) + '%' }"></div>
@@ -137,6 +138,7 @@ import {
 } from "~/composables/jp/useJpCourses";
 import type { JpCourse, JpCoursePack } from "~/types/jp";
 import { toggleSet } from "~/utils/jpCollection";
+import { useJpVocabMemory } from "~/composables/jp/useJpGaokaoMemory";
 
 const { record } = useJpStorage();
 
@@ -157,7 +159,8 @@ interface CourseRow {
   packTitle: string;
   total: number;
   learned: number;
-  mastered: number;
+  /** 已掌握词数；null = 这门课没有「已掌握」概念（假名/变形/句子生长） */
+  mastered: number | null;
   completed: boolean;
 }
 interface ItemRow {
@@ -238,7 +241,6 @@ async function doLoad() {
   }
 
   const studiedSet = new Set(record.value.studiedStatements);
-  const masteredSet = new Set(record.value.masteredStatements);
   const completedSet = new Set(record.value.completedCourses);
 
   const rows: CourseRow[] = [];
@@ -262,18 +264,19 @@ async function doLoad() {
         packTitle: "其他课程",
         total: 0,
         learned: 0,
-        mastered: 0,
+        mastered: null,
         completed: completedSet.has(cid),
       });
       continue;
     }
     const packTitle = packTitleMap.get(packId) || packId;
     const course = await getCourse(packId, cid);
+    // 「已掌握」的唯一来源：词级掌握状态（RULES.md 第 1 节）。只有词汇包有这个概念。
+    const mastery = isVocabPack(packId) ? useJpVocabMemory(packId) : null;
 
     // 记录里属于这门课的 key（cid/xxx）
     const prefix = `${cid}/`;
     const keysOfCourse = record.value.studiedStatements.filter((k) => k.startsWith(prefix));
-    const masteredKeysOfCourse = record.value.masteredStatements.filter((k) => k.startsWith(prefix));
 
     if (!course) {
       // 课程数据暂时取不到（离线缺包/缓存损坏）：课程行照常显示，词数用记录条数兜底，
@@ -304,7 +307,7 @@ async function doLoad() {
         packTitle,
         total: keysOfCourse.length,
         learned: keysOfCourse.length,
-        mastered: masteredKeysOfCourse.length,
+        mastered: null,
         completed: completedSet.has(cid),
       });
       continue;
@@ -318,7 +321,6 @@ async function doLoad() {
       // 兼容旧数据：无分类测试早期把 japanese 当语句 id 写进记录，这里一并认
       const legacyKey = `${cid}/${stmt.japanese}`;
       const studied = studiedSet.has(key) || studiedSet.has(legacyKey);
-      const masteredNow = masteredSet.has(key) || masteredSet.has(legacyKey);
       if (studied) {
         learned++;
         matched.add(stmt.id);
@@ -340,7 +342,7 @@ async function doLoad() {
           });
         }
       }
-      if (masteredNow) mastered++;
+      if (mastery && mastery.isMastered(stmt.japanese)) mastered++;
     }
 
     // 兜底：记录里有、但当前课程数据里找不到的 key（数据版本不一致 / 旧 id）也显示出来，
@@ -374,7 +376,7 @@ async function doLoad() {
       packTitle,
       total: (course.statements || []).length,
       learned,
-      mastered,
+      mastered: mastery ? mastered : null,
       completed: completedSet.has(cid),
     });
   }
@@ -383,9 +385,10 @@ async function doLoad() {
   items.value = itemRows;
 }
 
+// 「已掌握」不再存在记录里（见 RULES.md）：这里只跟踪学习记录的三个数组
 const recordSig = computed(
   () =>
-    `${record.value.studiedCourses.join(",")}|${record.value.studiedStatements.join(",")}|${record.value.completedCourses.join(",")}|${record.value.masteredStatements.join(",")}`,
+    `${record.value.studiedCourses.join(",")}|${record.value.studiedStatements.join(",")}|${record.value.completedCourses.join(",")}`,
 );
 watch(recordSig, () => load(), { immediate: true });
 
