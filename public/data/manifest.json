@@ -1,5 +1,5 @@
 {
-  "version": "sha256:946ff0722a13bd5ba45ab6eb327053fc",
+  "version": "sha256:862bffd18c9220fe8731a3968bf9a8f7",
   "base": "https://www.jplingo.cn",
   "bytes": 7987393,
   "files": [
@@ -371,27 +371,27 @@
     {
       "path": "courses/jp-growing/jp-grow-03.json",
       "size": 33987,
-      "sha256": "ceb946b79db8050820932c0883589e6bac318c890c246f77a8c31c48a95fa5d3"
+      "sha256": "ea5eeddd3e3ff4ec6b46ecd1dc35879b178f0d0704d4b41ba7904690a12e66b4"
     },
     {
       "path": "courses/jp-growing/jp-grow-04.json",
       "size": 34283,
-      "sha256": "42803b2f4dd4cc75ea9d443b2328eff95f04f4dccae933661bf2695f1edcf0ed"
+      "sha256": "3d70080bd4e7d12161c08cb54446bdeed7c4b73dd234e9e4f9fa0aa6afbc5002"
     },
     {
       "path": "courses/jp-growing/jp-grow-05.json",
       "size": 27154,
-      "sha256": "51a215e2a6c643c81dbe9b3790d4fee08910632df9c3212a59fd7ae74f47212b"
+      "sha256": "dd08fc7af9b990a745aaf72d320a6bf5d9961f85bb3aa965d8e96ac7c7fc66ce"
     },
     {
       "path": "courses/jp-growing/jp-grow-06.json",
       "size": 27793,
-      "sha256": "9fbdaeba9f15b5572d1a99a467e8f48508e2b5b3b6172eb43f7bc7b3387ddfb3"
+      "sha256": "adfb16f8cb232ef3d3d4241a6c3bcea85782949bbc5107d6c9caedf76f66cee4"
     },
     {
       "path": "courses/jp-growing/jp-grow-07.json",
       "size": 28376,
-      "sha256": "419b3e6f087b8527d575a092fce0272ef7ce311c228678028edc8891ee71a0f5"
+      "sha256": "34ffb90eff5601c946af8324c8d995336046d65c578140da72b474dd904118e6"
     },
     {
       "path": "courses/jp-growing/jp-grow-08.json",

@@ -15,8 +15,7 @@ function eq(name: string, actual: unknown, expected: unknown) {
   check(name, a === e, `实际 ${a}，期望 ${e}`);
 }
 
-// 与 scripts/build-grow.cjs 的 PARTICLES 保持一致（2026-12-22 加了「や」「て」）
-const PARTICLES = new Set("をでにはとものなへがよりからまでてや".split(""));
+const PARTICLES = new Set("をでにはとものなへがよりからまで".split(""));
 
 function w(text: string, kana = text) {
   return { id: text, chinese: text, japanese: text, kana, romaji: text, tokens: [{ text, kana }] };

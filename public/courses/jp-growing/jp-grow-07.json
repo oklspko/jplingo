@@ -1152,9 +1152,9 @@
     {
       "id": "50",
       "chinese": "我又宽敞又明亮的房间里有新桌子、椅子、书架和床。",
-      "japanese": "私の広くて明るい部屋に新しい机や椅子や本棚やベッドがあります",
-      "kana": "わたしのひろくてあかるいへやにあたらしいつくえやいすやほんだなやべっどがあります",
-      "romaji": "watashi の hiroku て akarui heya に atarashii tsukue や isu や hondana や beddo が arimasu",
+      "japanese": "私の広くて明るい部屋に新しい机や椅子と本棚とベッドがあります",
+      "kana": "わたしのひろくてあかるいへやにあたらしいつくえやいすとほんだなとべっどがあります",
+      "romaji": "watashi の hiroku て akarui heya に atarashii tsukue や isu と hondana と beddo が arimasu",
       "tokens": [
         {
           "text": "私",
@@ -1201,16 +1201,16 @@
           "kana": "いす"
         },
         {
-          "text": "や",
-          "kana": "や"
+          "text": "と",
+          "kana": "と"
         },
         {
           "text": "本棚",
           "kana": "ほんだな"
         },
         {
-          "text": "や",
-          "kana": "や"
+          "text": "と",
+          "kana": "と"
         },
         {
           "text": "ベッド",
@@ -1229,9 +1229,9 @@
     {
       "id": "51",
       "chinese": "我安静、宽敞又明亮的房间里有新桌子、椅子、书架和床。",
-      "japanese": "私の静かで広くて明るい部屋に新しい机や椅子や本棚やベッドがあります",
-      "kana": "わたしのしずかでひろくてあかるいへやにあたらしいつくえやいすやほんだなやべっどがあります",
-      "romaji": "watashi の shizuka で hiroku て akarui heya に atarashii tsukue や isu や hondana や beddo が arimasu",
+      "japanese": "私の静かで広くて明るい部屋に新しい机や椅子と本棚とベッドがあります",
+      "kana": "わたしのしずかでひろくてあかるいへやにあたらしいつくえやいすとほんだなとべっどがあります",
+      "romaji": "watashi の shizuka で hiroku て akarui heya に atarashii tsukue や isu と hondana と beddo が arimasu",
       "tokens": [
         {
           "text": "私",
@@ -1286,16 +1286,16 @@
           "kana": "いす"
         },
         {
-          "text": "や",
-          "kana": "や"
+          "text": "と",
+          "kana": "と"
         },
         {
           "text": "本棚",
           "kana": "ほんだな"
         },
         {
-          "text": "や",
-          "kana": "や"
+          "text": "と",
+          "kana": "と"
         },
         {
           "text": "ベッド",
