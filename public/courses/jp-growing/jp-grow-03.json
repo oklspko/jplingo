@@ -1271,9 +1271,9 @@
     {
       "id": "53",
       "chinese": "今天我和朋友在离家近的超市买新鲜的蔬菜、甜的水果和鱼。",
-      "japanese": "今日私は友達と家に近いスーパーで新鮮な野菜と甘い果物と魚を買います",
-      "kana": "きょうわたしはともだちといえにちかいすーぱーでしんせんなやさいとあまいくだものとさかなをかいます",
-      "romaji": "kyou watashi wa tomodachi と ie に chikai suupaa で shinsen な yasai と amai kudamono と sakana を kaimasu",
+      "japanese": "今日私は友達と家に近いスーパーで新鮮な野菜や甘い果物と魚を買います",
+      "kana": "きょうわたしはともだちといえにちかいすーぱーでしんせんなやさいやあまいくだものとさかなをかいます",
+      "romaji": "kyou watashi wa tomodachi と ie に chikai suupaa で shinsen な yasai や amai kudamono と sakana を kaimasu",
       "tokens": [
         {
           "text": "今日",
@@ -1328,8 +1328,8 @@
           "kana": "やさい"
         },
         {
-          "text": "と",
-          "kana": "と"
+          "text": "や",
+          "kana": "や"
         },
         {
           "text": "甘い",
@@ -1360,9 +1360,9 @@
     {
       "id": "54",
       "chinese": "今天我和朋友在离家近的超市买新鲜的蔬菜、甜的水果和便宜的鱼。",
-      "japanese": "今日私は友達と家に近いスーパーで新鮮な野菜と甘い果物と安い魚を買います",
-      "kana": "きょうわたしはともだちといえにちかいすーぱーでしんせんなやさいとあまいくだものとやすいさかなをかいます",
-      "romaji": "kyou watashi wa tomodachi と ie に chikai suupaa で shinsen な yasai と amai kudamono と yasui sakana を kaimasu",
+      "japanese": "今日私は友達と家に近いスーパーで新鮮な野菜や甘い果物と安い魚を買います",
+      "kana": "きょうわたしはともだちといえにちかいすーぱーでしんせんなやさいやあまいくだものとやすいさかなをかいます",
+      "romaji": "kyou watashi wa tomodachi と ie に chikai suupaa で shinsen な yasai や amai kudamono と yasui sakana を kaimasu",
       "tokens": [
         {
           "text": "今日",
@@ -1417,8 +1417,8 @@
           "kana": "やさい"
         },
         {
-          "text": "と",
-          "kana": "と"
+          "text": "や",
+          "kana": "や"
         },
         {
           "text": "甘い",
@@ -1453,9 +1453,9 @@
     {
       "id": "55",
       "chinese": "今天我和朋友在离家近的超市买了很多新鲜的蔬菜、甜的水果和便宜的鱼。",
-      "japanese": "今日私は友達と家に近いスーパーで新鮮な野菜と甘い果物と安い魚をたくさん買います",
-      "kana": "きょうわたしはともだちといえにちかいすーぱーでしんせんなやさいとあまいくだものとやすいさかなをたくさんかいます",
-      "romaji": "kyou watashi wa tomodachi と ie に chikai suupaa で shinsen な yasai と amai kudamono と yasui sakana を takusan kaimasu",
+      "japanese": "今日私は友達と家に近いスーパーで新鮮な野菜や甘い果物と安い魚をたくさん買います",
+      "kana": "きょうわたしはともだちといえにちかいすーぱーでしんせんなやさいやあまいくだものとやすいさかなをたくさんかいます",
+      "romaji": "kyou watashi wa tomodachi と ie に chikai suupaa で shinsen な yasai や amai kudamono と yasui sakana を takusan kaimasu",
       "tokens": [
         {
           "text": "今日",
@@ -1510,8 +1510,8 @@
           "kana": "やさい"
         },
         {
-          "text": "と",
-          "kana": "と"
+          "text": "や",
+          "kana": "や"
         },
         {
           "text": "甘い",
