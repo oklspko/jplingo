@@ -1076,9 +1076,9 @@
     {
       "id": "50",
       "chinese": "我每周六早上和家人一起打扫大房间、厨房和浴室。",
-      "japanese": "私は毎週土曜日の朝に家族と大きい部屋や台所とお風呂を掃除します",
-      "kana": "わたしはまいしゅうどようびのあさにかぞくとおおきいへややだいどころとおふろをそうじします",
-      "romaji": "watashi wa maishuu doyoubi の asa に kazoku と ookii heya や daidokoro と ofuro を souji shimasu",
+      "japanese": "私は毎週土曜日の朝に家族と大きい部屋と台所とお風呂を掃除します",
+      "kana": "わたしはまいしゅうどようびのあさにかぞくとおおきいへやとだいどころとおふろをそうじします",
+      "romaji": "watashi wa maishuu doyoubi の asa に kazoku と ookii heya と daidokoro と ofuro を souji shimasu",
       "tokens": [
         {
           "text": "私",
@@ -1125,8 +1125,8 @@
           "kana": "へや"
         },
         {
-          "text": "や",
-          "kana": "や"
+          "text": "と",
+          "kana": "と"
         },
         {
           "text": "台所",
@@ -1153,9 +1153,9 @@
     {
       "id": "51",
       "chinese": "我每周六早上和家人一起花两小时打扫大房间、厨房和浴室。",
-      "japanese": "私は毎週土曜日の朝に家族と大きい部屋や台所とお風呂を二時間掃除します",
-      "kana": "わたしはまいしゅうどようびのあさにかぞくとおおきいへややだいどころとおふろをにじかんそうじします",
-      "romaji": "watashi wa maishuu doyoubi の asa に kazoku と ookii heya や daidokoro と ofuro を nijikan souji shimasu",
+      "japanese": "私は毎週土曜日の朝に家族と大きい部屋と台所とお風呂を二時間掃除します",
+      "kana": "わたしはまいしゅうどようびのあさにかぞくとおおきいへやとだいどころとおふろをにじかんそうじします",
+      "romaji": "watashi wa maishuu doyoubi の asa に kazoku と ookii heya と daidokoro と ofuro を nijikan souji shimasu",
       "tokens": [
         {
           "text": "私",
@@ -1202,8 +1202,8 @@
           "kana": "へや"
         },
         {
-          "text": "や",
-          "kana": "や"
+          "text": "と",
+          "kana": "と"
         },
         {
           "text": "台所",

@@ -1154,9 +1154,9 @@
     {
       "id": "52",
       "chinese": "我每天和朋友在新的图书馆快乐地学一小时日语、汉字和单词。",
-      "japanese": "私は毎日友達と新しい図書館で一時間楽しく日本語や漢字と単語を勉強します",
-      "kana": "わたしはまいにちともだちとあたらしいとしょかんでいちじかんたのしくにほんごやかんじとたんごをべんきょうします",
-      "romaji": "watashi wa mainichi tomodachi と atarashii toshokan で ichijikan tanoshiku nihongo や kanji と tango を benkyou shimasu",
+      "japanese": "私は毎日友達と新しい図書館で一時間楽しく日本語と漢字と単語を勉強します",
+      "kana": "わたしはまいにちともだちとあたらしいとしょかんでいちじかんたのしくにほんごとかんじとたんごをべんきょうします",
+      "romaji": "watashi wa mainichi tomodachi と atarashii toshokan で ichijikan tanoshiku nihongo と kanji と tango を benkyou shimasu",
       "tokens": [
         {
           "text": "私",
@@ -1203,8 +1203,8 @@
           "kana": "にほんご"
         },
         {
-          "text": "や",
-          "kana": "や"
+          "text": "と",
+          "kana": "と"
         },
         {
           "text": "漢字",
