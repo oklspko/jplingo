@@ -593,6 +593,35 @@
     },
     {
       "id": "44",
+      "chinese": "我切蔬菜。",
+      "japanese": "私は野菜を切ります",
+      "kana": "わたしはやさいをきります",
+      "romaji": "watashi wa yasai を kirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "切ります",
+          "kana": "きります"
+        }
+      ]
+    },
+    {
+      "id": "45",
       "chinese": "我炒蔬菜。",
       "japanese": "私は野菜を炒めます",
       "kana": "わたしはやさいをいためます",
@@ -621,7 +650,123 @@
       ]
     },
     {
-      "id": "45",
+      "id": "46",
+      "chinese": "我煮咖喱。",
+      "japanese": "私はカレーを煮ます",
+      "kana": "わたしはかれーをにます",
+      "romaji": "watashi wa karee を nimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "煮ます",
+          "kana": "にます"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "chinese": "我放入牛肉。",
+      "japanese": "私は牛肉を入れます",
+      "kana": "わたしはぎゅうにくをいれます",
+      "romaji": "watashi wa gyuuniku を iremasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "入れます",
+          "kana": "いれます"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "chinese": "我加水。",
+      "japanese": "私は水を入れます",
+      "kana": "わたしはみずをいれます",
+      "romaji": "watashi wa mizu を iremasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "水",
+          "kana": "みず"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "入れます",
+          "kana": "いれます"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "chinese": "我点火。",
+      "japanese": "私は火をかけます",
+      "kana": "わたしはひをかけます",
+      "romaji": "watashi wa hi を kakemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "火",
+          "kana": "ひ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "かけます",
+          "kana": "かけます"
+        }
+      ]
+    },
+    {
+      "id": "50",
       "chinese": "我周末做咖喱。",
       "japanese": "私は週末カレーを作ります",
       "kana": "わたしはしゅうまつかれーをつくります",
@@ -654,11 +799,11 @@
       ]
     },
     {
-      "id": "46",
-      "chinese": "我把咖喱煮好然后吃。",
-      "japanese": "私はカレーを煮て食べます",
-      "kana": "わたしはかれーをにてたべます",
-      "romaji": "watashi wa karee を nite tabemasu",
+      "id": "51",
+      "chinese": "我把蔬菜切成小块。",
+      "japanese": "私は野菜を小さく切ります",
+      "kana": "わたしはやさいをちいさくきります",
+      "romaji": "watashi wa yasai を chiisaku kirimasu",
       "tokens": [
         {
           "text": "私",
@@ -669,29 +814,29 @@
           "kana": "は"
         },
         {
-          "text": "カレー",
-          "kana": "かれー"
+          "text": "野菜",
+          "kana": "やさい"
         },
         {
           "text": "を",
           "kana": "を"
         },
         {
-          "text": "煮て",
-          "kana": "にて"
+          "text": "小さく",
+          "kana": "ちいさく"
         },
         {
-          "text": "食べます",
-          "kana": "たべます"
+          "text": "切ります",
+          "kana": "きります"
         }
       ]
     },
     {
-      "id": "47",
-      "chinese": "我熟练地做咖喱。",
-      "japanese": "私はカレーを上手に作ります",
-      "kana": "わたしはかれーをじょうずにつくります",
-      "romaji": "watashi wa karee を jouzuni tsukurimasu",
+      "id": "52",
+      "chinese": "我把洋葱切成小块。",
+      "japanese": "私は玉ねぎを小さく切ります",
+      "kana": "わたしはたまねぎをちいさくきります",
+      "romaji": "watashi wa tamanegi を chiisaku kirimasu",
       "tokens": [
         {
           "text": "私",
@@ -702,25 +847,58 @@
           "kana": "は"
         },
         {
-          "text": "カレー",
-          "kana": "かれー"
+          "text": "玉ねぎ",
+          "kana": "たまねぎ"
         },
         {
           "text": "を",
           "kana": "を"
         },
         {
-          "text": "上手に",
-          "kana": "じょうずに"
+          "text": "小さく",
+          "kana": "ちいさく"
         },
         {
-          "text": "作ります",
-          "kana": "つくります"
+          "text": "切ります",
+          "kana": "きります"
         }
       ]
     },
     {
-      "id": "48",
+      "id": "53",
+      "chinese": "我把胡萝卜切成小块。",
+      "japanese": "私は人参を小さく切ります",
+      "kana": "わたしはにんじんをちいさくきります",
+      "romaji": "watashi wa ninjin を chiisaku kirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "人参",
+          "kana": "にんじん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "小さく",
+          "kana": "ちいさく"
+        },
+        {
+          "text": "切ります",
+          "kana": "きります"
+        }
+      ]
+    },
+    {
+      "id": "54",
       "chinese": "我把土豆切成大块。",
       "japanese": "私はじゃがいもを大きく切ります",
       "kana": "わたしはじゃがいもをおおきくきります",
@@ -753,7 +931,106 @@
       ]
     },
     {
-      "id": "49",
+      "id": "55",
+      "chinese": "我点火煮。",
+      "japanese": "私は火にかけて煮ます",
+      "kana": "わたしはひにかけてにます",
+      "romaji": "watashi wa hi に kakete nimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "火",
+          "kana": "ひ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "かけて",
+          "kana": "かけて"
+        },
+        {
+          "text": "煮ます",
+          "kana": "にます"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "chinese": "我把咖喱煮好然后吃。",
+      "japanese": "私はカレーを煮て食べます",
+      "kana": "わたしはかれーをにてたべます",
+      "romaji": "watashi wa karee を nite tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "煮て",
+          "kana": "にて"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "chinese": "我熟练地做咖喱。",
+      "japanese": "私はカレーを上手に作ります",
+      "kana": "わたしはかれーをじょうずにつくります",
+      "romaji": "watashi wa karee を jouzuni tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "58",
       "chinese": "我吃好吃的咖喱。",
       "japanese": "私はおいしいカレーを食べます",
       "kana": "わたしはおいしいかれーをたべます",
@@ -786,7 +1063,7 @@
       ]
     },
     {
-      "id": "50",
+      "id": "59",
       "chinese": "我把咖喱做得好吃。",
       "japanese": "私はカレーをおいしく作ります",
       "kana": "わたしはかれーをおいしくつくります",
@@ -819,7 +1096,7 @@
       ]
     },
     {
-      "id": "51",
+      "id": "60",
       "chinese": "我切很多蔬菜。",
       "japanese": "私は野菜をたくさん切ります",
       "kana": "わたしはやさいをたくさんきります",
@@ -852,7 +1129,40 @@
       ]
     },
     {
-      "id": "52",
+      "id": "61",
+      "chinese": "我把土豆切好然后炒。",
+      "japanese": "私はじゃがいもを切って炒めます",
+      "kana": "わたしはじゃがいもをきっていためます",
+      "romaji": "watashi wa jagaimo を kitte itamemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "じゃがいも",
+          "kana": "じゃがいも"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "切って",
+          "kana": "きって"
+        },
+        {
+          "text": "炒めます",
+          "kana": "いためます"
+        }
+      ]
+    },
+    {
+      "id": "62",
       "chinese": "我周末经常做咖喱。",
       "japanese": "私は週末よくカレーを作ります",
       "kana": "わたしはしゅうまつよくかれーをつくります",
@@ -889,7 +1199,7 @@
       ]
     },
     {
-      "id": "53",
+      "id": "63",
       "chinese": "我星期六做咖喱。",
       "japanese": "私は土曜日にカレーを作ります",
       "kana": "わたしはどようびにかれーをつくります",
@@ -926,11 +1236,11 @@
       ]
     },
     {
-      "id": "54",
-      "chinese": "我和家人一起吃咖喱。",
-      "japanese": "私は家族と一緒にカレーを食べます",
-      "kana": "わたしはかぞくといっしょにかれーをたべます",
-      "romaji": "watashi wa kazoku と isshoni karee を tabemasu",
+      "id": "64",
+      "chinese": "我炒蔬菜和牛肉。",
+      "japanese": "私は野菜と牛肉を炒めます",
+      "kana": "わたしはやさいとぎゅうにくをいためます",
+      "romaji": "watashi wa yasai と gyuuniku を itamemasu",
       "tokens": [
         {
           "text": "私",
@@ -941,33 +1251,103 @@
           "kana": "は"
         },
         {
-          "text": "家族",
-          "kana": "かぞく"
+          "text": "野菜",
+          "kana": "やさい"
         },
         {
           "text": "と",
           "kana": "と"
         },
         {
-          "text": "一緒に",
-          "kana": "いっしょに"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
         },
         {
           "text": "を",
           "kana": "を"
         },
         {
-          "text": "食べます",
-          "kana": "たべます"
+          "text": "炒めます",
+          "kana": "いためます"
         }
       ]
     },
     {
-      "id": "55",
+      "id": "65",
+      "chinese": "我放入蔬菜和牛肉。",
+      "japanese": "私は野菜と牛肉を入れます",
+      "kana": "わたしはやさいとぎゅうにくをいれます",
+      "romaji": "watashi wa yasai と gyuuniku を iremasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "入れます",
+          "kana": "いれます"
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "chinese": "我切洋葱和胡萝卜。",
+      "japanese": "私は玉ねぎと人参を切ります",
+      "kana": "わたしはたまねぎとにんじんをきります",
+      "romaji": "watashi wa tamanegi と ninjin を kirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "玉ねぎ",
+          "kana": "たまねぎ"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "人参",
+          "kana": "にんじん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "切ります",
+          "kana": "きります"
+        }
+      ]
+    },
+    {
+      "id": "67",
       "chinese": "我往小锅里加水。",
       "japanese": "私は小さい鍋に水を入れます",
       "kana": "わたしはちいさいなべにみずをいれます",
@@ -1008,7 +1388,7 @@
       ]
     },
     {
-      "id": "56",
+      "id": "68",
       "chinese": "我往大锅里加水。",
       "japanese": "私は大きい鍋に水を入れます",
       "kana": "わたしはおおきいなべにみずをいれます",
@@ -1049,7 +1429,89 @@
       ]
     },
     {
-      "id": "57",
+      "id": "69",
+      "chinese": "我把蔬菜切好放进锅里。",
+      "japanese": "私は野菜を切って鍋に入れます",
+      "kana": "わたしはやさいをきってなべにいれます",
+      "romaji": "watashi wa yasai を kitte nabe に iremasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "切って",
+          "kana": "きって"
+        },
+        {
+          "text": "鍋",
+          "kana": "なべ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "入れます",
+          "kana": "いれます"
+        }
+      ]
+    },
+    {
+      "id": "70",
+      "chinese": "我和家人一起吃咖喱。",
+      "japanese": "私は家族と一緒にカレーを食べます",
+      "kana": "わたしはかぞくといっしょにかれーをたべます",
+      "romaji": "watashi wa kazoku と isshoni karee を tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "71",
       "chinese": "我和家人一起愉快地吃一小时。",
       "japanese": "私は家族と一緒に一時間楽しく食べます",
       "kana": "わたしはかぞくといっしょにいちじかんたのしくたべます",
@@ -1090,7 +1552,89 @@
       ]
     },
     {
-      "id": "58",
+      "id": "72",
+      "chinese": "我用大锅做咖喱。",
+      "japanese": "私は大きい鍋でカレーを作ります",
+      "kana": "わたしはおおきいなべでかれーをつくります",
+      "romaji": "watashi wa ookii nabe で karee を tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "大きい",
+          "kana": "おおきい"
+        },
+        {
+          "text": "鍋",
+          "kana": "なべ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "73",
+      "chinese": "我用小锅做咖喱。",
+      "japanese": "私は小さい鍋でカレーを作ります",
+      "kana": "わたしはちいさいなべでかれーをつくります",
+      "romaji": "watashi wa chiisai nabe で karee を tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "小さい",
+          "kana": "ちいさい"
+        },
+        {
+          "text": "鍋",
+          "kana": "なべ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "74",
       "chinese": "我周末经常在厨房做咖喱。",
       "japanese": "私は週末よく台所でカレーを作ります",
       "kana": "わたしはしゅうまつよくだいどころでかれーをつくります",
@@ -1135,7 +1679,7 @@
       ]
     },
     {
-      "id": "59",
+      "id": "75",
       "chinese": "我和家人一起度过愉快的周末。",
       "japanese": "私は楽しい週末を家族と一緒に過ごします",
       "kana": "わたしはたのしいしゅうまつをかぞくといっしょにすごします",
@@ -1180,11 +1724,11 @@
       ]
     },
     {
-      "id": "60",
-      "chinese": "我周末经常在厨房做好咖喱，然后切蔬菜。",
-      "japanese": "私は週末よく台所でカレーを作って野菜を切ります",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいをきります",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai を kirimasu",
+      "id": "76",
+      "chinese": "我加水、点火然后煮。",
+      "japanese": "私は水を入れて火にかけて煮ます",
+      "kana": "わたしはみずをいれてひにかけてにます",
+      "romaji": "watashi wa mizu を irete hi に kakete nimasu",
       "tokens": [
         {
           "text": "私",
@@ -1193,249 +1737,6 @@
         {
           "text": "は",
           "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "切ります",
-          "kana": "きります"
-        }
-      ]
-    },
-    {
-      "id": "61",
-      "chinese": "我周末经常在厨房做好咖喱，然后把蔬菜切成小块。",
-      "japanese": "私は週末よく台所でカレーを作って野菜を小さく切ります",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいをちいさくきります",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai を chiisaku kirimasu",
-      "tokens": [
-        {
-          "text": "私",
-          "kana": "わたし"
-        },
-        {
-          "text": "は",
-          "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切ります",
-          "kana": "きります"
-        }
-      ]
-    },
-    {
-      "id": "62",
-      "chinese": "……把蔬菜切成小块，放进锅里。",
-      "japanese": "私は週末よく台所でカレーを作って野菜を小さく切って鍋に入れます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいをちいさくきってなべにいれます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai を chiisaku kitte nabe に iremasu",
-      "tokens": [
-        {
-          "text": "私",
-          "kana": "わたし"
-        },
-        {
-          "text": "は",
-          "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
-        },
-        {
-          "text": "鍋",
-          "kana": "なべ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "入れます",
-          "kana": "いれます"
-        }
-      ]
-    },
-    {
-      "id": "63",
-      "chinese": "……把蔬菜切成小块放进锅里，再往里加水。",
-      "japanese": "私は週末よく台所でカレーを作って野菜を小さく切って鍋に水を入れます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいをちいさくきってなべにみずをいれます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai を chiisaku kitte nabe に mizu を iremasu",
-      "tokens": [
-        {
-          "text": "私",
-          "kana": "わたし"
-        },
-        {
-          "text": "は",
-          "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
-        },
-        {
-          "text": "鍋",
-          "kana": "なべ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
         },
         {
           "text": "水",
@@ -1446,17 +1747,33 @@
           "kana": "を"
         },
         {
-          "text": "入れます",
-          "kana": "いれます"
+          "text": "入れて",
+          "kana": "いれて"
+        },
+        {
+          "text": "火",
+          "kana": "ひ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "かけて",
+          "kana": "かけて"
+        },
+        {
+          "text": "煮ます",
+          "kana": "にます"
         }
       ]
     },
     {
-      "id": "64",
-      "chinese": "……加水后点火。",
-      "japanese": "私は週末よく台所でカレーを作って野菜を小さく切って鍋に水を入れて火にかけます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいをちいさくきってなべにみずをいれてひにかけます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai を chiisaku kitte nabe に mizu を irete hi に kakemasu",
+      "id": "77",
+      "chinese": "我往锅里加水然后点火。",
+      "japanese": "私は鍋に水を入れて火にかけます",
+      "kana": "わたしはなべにみずをいれてひにかけます",
+      "romaji": "watashi wa nabe に mizu を irete hi に kakemasu",
       "tokens": [
         {
           "text": "私",
@@ -1465,50 +1782,6 @@
         {
           "text": "は",
           "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
         },
         {
           "text": "鍋",
@@ -1545,11 +1818,11 @@
       ]
     },
     {
-      "id": "65",
-      "chinese": "……点火后煮。",
-      "japanese": "私は週末よく台所でカレーを作って野菜を小さく切って鍋に水を入れて火にかけて煮ます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいをちいさくきってなべにみずをいれてひにかけてにます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai を chiisaku kitte nabe に mizu を irete hi に kakete nimasu",
+      "id": "78",
+      "chinese": "我周末经常在厨房做蔬菜咖喱。",
+      "japanese": "私は週末よく台所で野菜のカレーを作ります",
+      "kana": "わたしはしゅうまつよくだいどころでやさいのかれーをつくります",
+      "romaji": "watashi wa shuumatsu yoku daidokoro で yasai の karee を tsukurimasu",
       "tokens": [
         {
           "text": "私",
@@ -1576,6 +1849,14 @@
           "kana": "で"
         },
         {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
           "text": "カレー",
           "kana": "かれー"
         },
@@ -1584,69 +1865,17 @@
           "kana": "を"
         },
         {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
-        },
-        {
-          "text": "鍋",
-          "kana": "なべ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "水",
-          "kana": "みず"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "入れて",
-          "kana": "いれて"
-        },
-        {
-          "text": "火",
-          "kana": "ひ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "かけて",
-          "kana": "かけて"
-        },
-        {
-          "text": "煮ます",
-          "kana": "にます"
+          "text": "作ります",
+          "kana": "つくります"
         }
       ]
     },
     {
-      "id": "66",
-      "chinese": "……把蔬菜和胡萝卜切成小块，加水点火煮。",
-      "japanese": "私は週末よく台所でカレーを作って野菜と人参を小さく切って鍋に水を入れて火にかけて煮ます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいとにんじんをちいさくきってなべにみずをいれてひにかけてにます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai と ninjin を chiisaku kitte nabe に mizu を irete hi に kakete nimasu",
+      "id": "79",
+      "chinese": "我周末经常在厨房做蔬菜和牛肉的咖喱。",
+      "japanese": "私は週末よく台所で野菜と牛肉のカレーを作ります",
+      "kana": "わたしはしゅうまつよくだいどころでやさいとぎゅうにくのかれーをつくります",
+      "romaji": "watashi wa shuumatsu yoku daidokoro で yasai と gyuuniku の karee を tsukurimasu",
       "tokens": [
         {
           "text": "私",
@@ -1673,439 +1902,712 @@
           "kana": "で"
         },
         {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
           "text": "野菜",
           "kana": "やさい"
         },
         {
           "text": "と",
           "kana": "と"
-        },
-        {
-          "text": "人参",
-          "kana": "にんじん"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
-        },
-        {
-          "text": "鍋",
-          "kana": "なべ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "水",
-          "kana": "みず"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "入れて",
-          "kana": "いれて"
-        },
-        {
-          "text": "火",
-          "kana": "ひ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "かけて",
-          "kana": "かけて"
-        },
-        {
-          "text": "煮ます",
-          "kana": "にます"
-        }
-      ]
-    },
-    {
-      "id": "67",
-      "chinese": "……蔬菜、胡萝卜和洋葱切成小块……",
-      "japanese": "私は週末よく台所でカレーを作って野菜と人参と玉ねぎを小さく切って鍋に水を入れて火にかけて煮ます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいとにんじんとたまねぎをちいさくきってなべにみずをいれてひにかけてにます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai と ninjin と tamanegi を chiisaku kitte nabe に mizu を irete hi に kakete nimasu",
-      "tokens": [
-        {
-          "text": "私",
-          "kana": "わたし"
-        },
-        {
-          "text": "は",
-          "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "人参",
-          "kana": "にんじん"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "玉ねぎ",
-          "kana": "たまねぎ"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
-        },
-        {
-          "text": "鍋",
-          "kana": "なべ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "水",
-          "kana": "みず"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "入れて",
-          "kana": "いれて"
-        },
-        {
-          "text": "火",
-          "kana": "ひ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "かけて",
-          "kana": "かけて"
-        },
-        {
-          "text": "煮ます",
-          "kana": "にます"
-        }
-      ]
-    },
-    {
-      "id": "68",
-      "chinese": "……蔬菜、胡萝卜、洋葱和土豆切成小块……",
-      "japanese": "私は週末よく台所でカレーを作って野菜と人参と玉ねぎとじゃがいもを小さく切って鍋に水を入れて火にかけて煮ます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいとにんじんとたまねぎとじゃがいもをちいさくきってなべにみずをいれてひにかけてにます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai と ninjin と tamanegi と jagaimo を chiisaku kitte nabe に mizu を irete hi に kakete nimasu",
-      "tokens": [
-        {
-          "text": "私",
-          "kana": "わたし"
-        },
-        {
-          "text": "は",
-          "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "人参",
-          "kana": "にんじん"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "玉ねぎ",
-          "kana": "たまねぎ"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "じゃがいも",
-          "kana": "じゃがいも"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
-        },
-        {
-          "text": "鍋",
-          "kana": "なべ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "水",
-          "kana": "みず"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "入れて",
-          "kana": "いれて"
-        },
-        {
-          "text": "火",
-          "kana": "ひ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "かけて",
-          "kana": "かけて"
-        },
-        {
-          "text": "煮ます",
-          "kana": "にます"
-        }
-      ]
-    },
-    {
-      "id": "69",
-      "chinese": "……把蔬菜、胡萝卜、洋葱和土豆切成小块，往锅里加水和牛肉，点火煮。",
-      "japanese": "私は週末よく台所でカレーを作って野菜と人参と玉ねぎとじゃがいもを小さく切って鍋に水も牛肉も入れて火にかけて煮ます",
-      "kana": "わたしはしゅうまつよくだいどころでかれーをつくってやさいとにんじんとたまねぎとじゃがいもをちいさくきってなべにみずもぎゅうにくもいれてひにかけてにます",
-      "romaji": "watashi wa shuumatsu yoku daidokoro で karee を tsukutte yasai と ninjin と tamanegi と jagaimo を chiisaku kitte nabe に mizu も gyuuniku も irete hi に kakete nimasu",
-      "tokens": [
-        {
-          "text": "私",
-          "kana": "わたし"
-        },
-        {
-          "text": "は",
-          "kana": "は"
-        },
-        {
-          "text": "週末",
-          "kana": "しゅうまつ"
-        },
-        {
-          "text": "よく",
-          "kana": "よく"
-        },
-        {
-          "text": "台所",
-          "kana": "だいどころ"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "カレー",
-          "kana": "かれー"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "作って",
-          "kana": "つくって"
-        },
-        {
-          "text": "野菜",
-          "kana": "やさい"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "人参",
-          "kana": "にんじん"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "玉ねぎ",
-          "kana": "たまねぎ"
-        },
-        {
-          "text": "と",
-          "kana": "と"
-        },
-        {
-          "text": "じゃがいも",
-          "kana": "じゃがいも"
-        },
-        {
-          "text": "を",
-          "kana": "を"
-        },
-        {
-          "text": "小さく",
-          "kana": "ちいさく"
-        },
-        {
-          "text": "切って",
-          "kana": "きって"
-        },
-        {
-          "text": "鍋",
-          "kana": "なべ"
-        },
-        {
-          "text": "に",
-          "kana": "に"
-        },
-        {
-          "text": "水",
-          "kana": "みず"
-        },
-        {
-          "text": "も",
-          "kana": "も"
         },
         {
           "text": "牛肉",
           "kana": "ぎゅうにく"
         },
         {
-          "text": "も",
-          "kana": "も"
+          "text": "の",
+          "kana": "の"
         },
         {
-          "text": "入れて",
-          "kana": "いれて"
+          "text": "カレー",
+          "kana": "かれー"
         },
         {
-          "text": "火",
-          "kana": "ひ"
+          "text": "を",
+          "kana": "を"
         },
         {
-          "text": "に",
-          "kana": "に"
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "80",
+      "chinese": "我周末经常在厨房熟练地做蔬菜和牛肉的咖喱。",
+      "japanese": "私は週末よく台所で野菜と牛肉のカレーを上手に作ります",
+      "kana": "わたしはしゅうまつよくだいどころでやさいとぎゅうにくのかれーをじょうずにつくります",
+      "romaji": "watashi wa shuumatsu yoku daidokoro で yasai と gyuuniku の karee を jouzuni tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
         },
         {
-          "text": "かけて",
-          "kana": "かけて"
+          "text": "は",
+          "kana": "は"
         },
         {
-          "text": "煮ます",
-          "kana": "にます"
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "81",
+      "chinese": "我周末经常在厨房熟练地把蔬菜和牛肉的咖喱做得好吃。",
+      "japanese": "私は週末よく台所で野菜と牛肉のカレーを上手においしく作ります",
+      "kana": "わたしはしゅうまつよくだいどころでやさいとぎゅうにくのかれーをじょうずにおいしくつくります",
+      "romaji": "watashi wa shuumatsu yoku daidokoro で yasai と gyuuniku の karee を jouzuni oishiku tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "おいしく",
+          "kana": "おいしく"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "82",
+      "chinese": "我周末经常和家人一起在厨房熟练地把蔬菜和牛肉的咖喱做得好吃。",
+      "japanese": "私は週末よく家族と一緒に台所で野菜と牛肉のカレーを上手においしく作ります",
+      "kana": "わたしはしゅうまつよくかぞくといっしょにだいどころでやさいとぎゅうにくのかれーをじょうずにおいしくつくります",
+      "romaji": "watashi wa shuumatsu yoku kazoku と isshoni daidokoro で yasai と gyuuniku の karee を jouzuni oishiku tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "おいしく",
+          "kana": "おいしく"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "83",
+      "chinese": "……做一小时。",
+      "japanese": "私は週末よく家族と一緒に台所で一時間野菜と牛肉のカレーを上手においしく作ります",
+      "kana": "わたしはしゅうまつよくかぞくといっしょにだいどころでいちじかんやさいとぎゅうにくのかれーをじょうずにおいしくつくります",
+      "romaji": "watashi wa shuumatsu yoku kazoku と isshoni daidokoro で ichijikan yasai と gyuuniku の karee を jouzuni oishiku tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "一時間",
+          "kana": "いちじかん"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "おいしく",
+          "kana": "おいしく"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "84",
+      "chinese": "……愉快地做一小时。",
+      "japanese": "私は週末よく家族と一緒に台所で一時間楽しく野菜と牛肉のカレーを上手においしく作ります",
+      "kana": "わたしはしゅうまつよくかぞくといっしょにだいどころでいちじかんたのしくやさいとぎゅうにくのかれーをじょうずにおいしくつくります",
+      "romaji": "watashi wa shuumatsu yoku kazoku と isshoni daidokoro で ichijikan tanoshiku yasai と gyuuniku の karee を jouzuni oishiku tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "一時間",
+          "kana": "いちじかん"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "おいしく",
+          "kana": "おいしく"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "85",
+      "chinese": "……做好后吃。",
+      "japanese": "私は週末よく家族と一緒に台所で一時間楽しく野菜と牛肉のカレーを上手においしく作って食べます",
+      "kana": "わたしはしゅうまつよくかぞくといっしょにだいどころでいちじかんたのしくやさいとぎゅうにくのかれーをじょうずにおいしくつくってたべます",
+      "romaji": "watashi wa shuumatsu yoku kazoku と isshoni daidokoro で ichijikan tanoshiku yasai と gyuuniku の karee を jouzuni oishiku tsukutte tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "一時間",
+          "kana": "いちじかん"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "おいしく",
+          "kana": "おいしく"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "86",
+      "chinese": "……做好后慢慢吃。",
+      "japanese": "私は週末よく家族と一緒に台所で一時間楽しく野菜と牛肉のカレーを上手においしく作ってゆっくり食べます",
+      "kana": "わたしはしゅうまつよくかぞくといっしょにだいどころでいちじかんたのしくやさいとぎゅうにくのかれーをじょうずにおいしくつくってゆっくりたべます",
+      "romaji": "watashi wa shuumatsu yoku kazoku と isshoni daidokoro で ichijikan tanoshiku yasai と gyuuniku の karee を jouzuni oishiku tsukutte yukkuri tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "一時間",
+          "kana": "いちじかん"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "おいしく",
+          "kana": "おいしく"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "ゆっくり",
+          "kana": "ゆっくり"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "87",
+      "chinese": "……做好后慢慢吃很多。",
+      "japanese": "私は週末よく家族と一緒に台所で一時間楽しく野菜と牛肉のカレーを上手においしく作ってゆっくりたくさん食べます",
+      "kana": "わたしはしゅうまつよくかぞくといっしょにだいどころでいちじかんたのしくやさいとぎゅうにくのかれーをじょうずにおいしくつくってゆっくりたくさんたべます",
+      "romaji": "watashi wa shuumatsu yoku kazoku と isshoni daidokoro で ichijikan tanoshiku yasai と gyuuniku の karee を jouzuni oishiku tsukutte yukkuri takusan tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "週末",
+          "kana": "しゅうまつ"
+        },
+        {
+          "text": "よく",
+          "kana": "よく"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "台所",
+          "kana": "だいどころ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "一時間",
+          "kana": "いちじかん"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "野菜",
+          "kana": "やさい"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "牛肉",
+          "kana": "ぎゅうにく"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "カレー",
+          "kana": "かれー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "おいしく",
+          "kana": "おいしく"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "ゆっくり",
+          "kana": "ゆっくり"
+        },
+        {
+          "text": "たくさん",
+          "kana": "たくさん"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
         }
       ]
     }
