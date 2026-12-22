@@ -1,0 +1,1899 @@
+{
+  "id": "jp-grow-13",
+  "coursePackId": "jp-growing",
+  "title": "周末爬山",
+  "order": 13,
+  "statements": [
+    {
+      "id": "01",
+      "chinese": "我",
+      "japanese": "私",
+      "kana": "わたし",
+      "romaji": "watashi",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chinese": "星期日",
+      "japanese": "日曜日",
+      "kana": "にちようび",
+      "romaji": "nichiyoubi",
+      "tokens": [
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chinese": "早上",
+      "japanese": "朝",
+      "kana": "あさ",
+      "romaji": "asa",
+      "tokens": [
+        {
+          "text": "朝",
+          "kana": "あさ"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chinese": "早（副词）",
+      "japanese": "早く",
+      "kana": "はやく",
+      "romaji": "hayaku",
+      "tokens": [
+        {
+          "text": "早く",
+          "kana": "はやく"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chinese": "起床",
+      "japanese": "起きます",
+      "kana": "おきます",
+      "romaji": "okimasu",
+      "tokens": [
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chinese": "起床（连接形）",
+      "japanese": "起きて",
+      "kana": "おきて",
+      "romaji": "okite",
+      "tokens": [
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "chinese": "山",
+      "japanese": "山",
+      "kana": "やま",
+      "romaji": "yama",
+      "tokens": [
+        {
+          "text": "山",
+          "kana": "やま"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "chinese": "去",
+      "japanese": "行きます",
+      "kana": "いきます",
+      "romaji": "ikimasu",
+      "tokens": [
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "chinese": "去（连接形）",
+      "japanese": "行って",
+      "kana": "いって",
+      "romaji": "itte",
+      "tokens": [
+        {
+          "text": "行って",
+          "kana": "いって"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "chinese": "登山",
+      "japanese": "登ります",
+      "kana": "のぼります",
+      "romaji": "noborimasu",
+      "tokens": [
+        {
+          "text": "登ります",
+          "kana": "のぼります"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "chinese": "登山（连接形）",
+      "japanese": "登って",
+      "kana": "のぼって",
+      "romaji": "nobotte",
+      "tokens": [
+        {
+          "text": "登って",
+          "kana": "のぼって"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "chinese": "风景",
+      "japanese": "景色",
+      "kana": "けしき",
+      "romaji": "keshiki",
+      "tokens": [
+        {
+          "text": "景色",
+          "kana": "けしき"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "chinese": "看",
+      "japanese": "見ます",
+      "kana": "みます",
+      "romaji": "mimasu",
+      "tokens": [
+        {
+          "text": "見ます",
+          "kana": "みます"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "chinese": "看（连接形）",
+      "japanese": "見て",
+      "kana": "みて",
+      "romaji": "mite",
+      "tokens": [
+        {
+          "text": "見て",
+          "kana": "みて"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "chinese": "照片",
+      "japanese": "写真",
+      "kana": "しゃしん",
+      "romaji": "shashin",
+      "tokens": [
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "chinese": "拍",
+      "japanese": "撮ります",
+      "kana": "とります",
+      "romaji": "torimasu",
+      "tokens": [
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "chinese": "拍（连接形）",
+      "japanese": "撮って",
+      "kana": "とって",
+      "romaji": "totte",
+      "tokens": [
+        {
+          "text": "撮って",
+          "kana": "とって"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "chinese": "便当",
+      "japanese": "お弁当",
+      "kana": "おべんとう",
+      "romaji": "obentou",
+      "tokens": [
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "chinese": "做",
+      "japanese": "作ります",
+      "kana": "つくります",
+      "romaji": "tsukurimasu",
+      "tokens": [
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "chinese": "做（连接形）",
+      "japanese": "作って",
+      "kana": "つくって",
+      "romaji": "tsukutte",
+      "tokens": [
+        {
+          "text": "作って",
+          "kana": "つくって"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "chinese": "吃",
+      "japanese": "食べます",
+      "kana": "たべます",
+      "romaji": "tabemasu",
+      "tokens": [
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "chinese": "吃（连接形）",
+      "japanese": "食べて",
+      "kana": "たべて",
+      "romaji": "tabete",
+      "tokens": [
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "chinese": "山顶",
+      "japanese": "頂上",
+      "kana": "ちょうじょう",
+      "romaji": "choujou",
+      "tokens": [
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "chinese": "到达",
+      "japanese": "着きます",
+      "kana": "つきます",
+      "romaji": "tsukimasu",
+      "tokens": [
+        {
+          "text": "着きます",
+          "kana": "つきます"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "chinese": "到达（连接形）",
+      "japanese": "着いて",
+      "kana": "ついて",
+      "romaji": "tsuite",
+      "tokens": [
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "chinese": "走",
+      "japanese": "歩きます",
+      "kana": "あるきます",
+      "romaji": "arukimasu",
+      "tokens": [
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "chinese": "走（连接形）",
+      "japanese": "歩いて",
+      "kana": "あるいて",
+      "romaji": "aruite",
+      "tokens": [
+        {
+          "text": "歩いて",
+          "kana": "あるいて"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "chinese": "快乐地",
+      "japanese": "楽しく",
+      "kana": "たのしく",
+      "romaji": "tanoshiku",
+      "tokens": [
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "chinese": "回去",
+      "japanese": "帰ります",
+      "kana": "かえります",
+      "romaji": "kaerimasu",
+      "tokens": [
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "chinese": "回去（连接形）",
+      "japanese": "帰って",
+      "kana": "かえって",
+      "romaji": "kaette",
+      "tokens": [
+        {
+          "text": "帰って",
+          "kana": "かえって"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "chinese": "电车",
+      "japanese": "電車",
+      "kana": "でんしゃ",
+      "romaji": "densha",
+      "tokens": [
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "chinese": "乘坐",
+      "japanese": "乗ります",
+      "kana": "のります",
+      "romaji": "norimasu",
+      "tokens": [
+        {
+          "text": "乗ります",
+          "kana": "のります"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "chinese": "乘坐（连接形）",
+      "japanese": "乗って",
+      "kana": "のって",
+      "romaji": "notte",
+      "tokens": [
+        {
+          "text": "乗って",
+          "kana": "のって"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "chinese": "车站",
+      "japanese": "駅",
+      "kana": "えき",
+      "romaji": "eki",
+      "tokens": [
+        {
+          "text": "駅",
+          "kana": "えき"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "chinese": "下车",
+      "japanese": "降ります",
+      "kana": "おります",
+      "romaji": "orimasu",
+      "tokens": [
+        {
+          "text": "降ります",
+          "kana": "おります"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "chinese": "下车（连接形）",
+      "japanese": "降りて",
+      "kana": "おりて",
+      "romaji": "orite",
+      "tokens": [
+        {
+          "text": "降りて",
+          "kana": "おりて"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "chinese": "朋友",
+      "japanese": "友達",
+      "kana": "ともだち",
+      "romaji": "tomodachi",
+      "tokens": [
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "chinese": "一起",
+      "japanese": "一緒に",
+      "kana": "いっしょに",
+      "romaji": "isshoni",
+      "tokens": [
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "chinese": "我早早起床。",
+      "japanese": "私は早く起きます",
+      "kana": "わたしははやくおきます",
+      "romaji": "watashi wa hayaku okimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "早く",
+          "kana": "はやく"
+        },
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "chinese": "我去山里。",
+      "japanese": "私は山へ行きます",
+      "kana": "わたしはやまへいきます",
+      "romaji": "watashi wa yama e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "chinese": "我愉快地在山里走。",
+      "japanese": "私は楽しく山を歩きます",
+      "kana": "わたしはたのしくやまをあるきます",
+      "romaji": "watashi wa tanoshiku yama を arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "chinese": "我一起拍照。",
+      "japanese": "私は一緒に写真を撮ります",
+      "kana": "わたしはいっしょにしゃしんをとります",
+      "romaji": "watashi wa isshoni shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "chinese": "我和朋友登山后回家。",
+      "japanese": "私は友達と登って帰ります",
+      "kana": "わたしはともだちとのぼってかえります",
+      "romaji": "watashi wa tomodachi と nobotte kaerimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "登って",
+          "kana": "のぼって"
+        },
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "chinese": "我做便当然后吃。",
+      "japanese": "私はお弁当を作って食べます",
+      "kana": "わたしはおべんとうをつくってたべます",
+      "romaji": "watashi wa obentou を tsukutte tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "chinese": "我星期日去山里。",
+      "japanese": "私は日曜日に山へ行きます",
+      "kana": "わたしはにちようびにやまへいきます",
+      "romaji": "watashi wa nichiyoubi に yama e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "chinese": "我在车站下电车。",
+      "japanese": "私は駅で電車を降ります",
+      "kana": "わたしはえきででんしゃをおります",
+      "romaji": "watashi wa eki で densha を orimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "駅",
+          "kana": "えき"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "降ります",
+          "kana": "おります"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "chinese": "我早上早起做便当。",
+      "japanese": "私は朝早く起きてお弁当を作ります",
+      "kana": "わたしはあさはやくおきておべんとうをつくります",
+      "romaji": "watashi wa asa hayaku okite obentou を tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "朝",
+          "kana": "あさ"
+        },
+        {
+          "text": "早く",
+          "kana": "はやく"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "chinese": "我和朋友一起登山。",
+      "japanese": "私は友達と一緒に山を登ります",
+      "kana": "わたしはともだちといっしょにやまをのぼります",
+      "romaji": "watashi wa tomodachi と isshoni yama を noborimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "登ります",
+          "kana": "のぼります"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "chinese": "我登山到达山顶。",
+      "japanese": "私は山を登って頂上に着きます",
+      "kana": "わたしはやまをのぼってちょうじょうにつきます",
+      "romaji": "watashi wa yama を nobotte choujou に tsukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "登って",
+          "kana": "のぼって"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着きます",
+          "kana": "つきます"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "chinese": "我到达山顶后看风景。",
+      "japanese": "私は頂上に着いて景色を見ます",
+      "kana": "わたしはちょうじょうについてけしきをみます",
+      "romaji": "watashi wa choujou に tsuite keshiki を mimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見ます",
+          "kana": "みます"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "chinese": "我坐电车在车站下车。",
+      "japanese": "私は電車に乗って駅で降ります",
+      "kana": "わたしはでんしゃにのってえきでおります",
+      "romaji": "watashi wa densha に notte eki で orimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "乗って",
+          "kana": "のって"
+        },
+        {
+          "text": "駅",
+          "kana": "えき"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "降ります",
+          "kana": "おります"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "chinese": "我在车站下车后走。",
+      "japanese": "私は駅で電車を降りて歩きます",
+      "kana": "わたしはえきででんしゃをおりてあるきます",
+      "romaji": "watashi wa eki で densha を orite arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "駅",
+          "kana": "えき"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "降りて",
+          "kana": "おりて"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "chinese": "我坐电车的去山里。",
+      "japanese": "私は電車に乗って山へ行きます",
+      "kana": "わたしはでんしゃにのってやまへいきます",
+      "romaji": "watashi wa densha に notte yama e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "乗って",
+          "kana": "のって"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "chinese": "我星期日和朋友去山里。",
+      "japanese": "私は日曜日に友達と山へ行きます",
+      "kana": "わたしはにちようびにともだちとやまへいきます",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "chinese": "我星期日和朋友去山里登山。",
+      "japanese": "私は日曜日に友達と山へ行って登ります",
+      "kana": "わたしはにちようびにともだちとやまへいってのぼります",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte noborimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "登ります",
+          "kana": "のぼります"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "chinese": "我星期日和朋友去山里看风景。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見ます",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみます",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見ます",
+          "kana": "みます"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "chinese": "我星期日和朋友去山里看风景，然后拍照。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見て写真を撮ります",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみてしゃしんをとります",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mite shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見て",
+          "kana": "みて"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "chinese": "……看风景、拍照，然后吃便当。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見て写真を撮ってお弁当を食べます",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみてしゃしんをとっておべんとうをたべます",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mite shashin を totte obentou を tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見て",
+          "kana": "みて"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "chinese": "……吃完便当后走到山顶。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見て写真を撮ってお弁当を食べて頂上まで歩きます",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみてしゃしんをとっておべんとうをたべてちょうじょうまであるきます",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mite shashin を totte obentou を tabete choujou ま で arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見て",
+          "kana": "みて"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "chinese": "……愉快地走到山顶。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見て写真を撮ってお弁当を食べて頂上まで楽しく歩きます",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみてしゃしんをとっておべんとうをたべてちょうじょうまでたのしくあるきます",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mite shashin を totte obentou を tabete choujou ま で tanoshiku arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見て",
+          "kana": "みて"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "chinese": "……走到山顶后回家。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見て写真を撮ってお弁当を食べて頂上まで楽しく歩いて帰ります",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみてしゃしんをとっておべんとうをたべてちょうじょうまでたのしくあるいてかえります",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mite shashin を totte obentou を tabete choujou ま で tanoshiku aruite kaerimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見て",
+          "kana": "みて"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "歩いて",
+          "kana": "あるいて"
+        },
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "chinese": "……回家后坐电车。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見て写真を撮ってお弁当を食べて頂上まで楽しく歩いて帰って電車に乗ります",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみてしゃしんをとっておべんとうをたべてちょうじょうまでたのしくあるいてかえってでんしゃにのります",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mite shashin を totte obentou を tabete choujou ま で tanoshiku aruite kaette densha に norimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見て",
+          "kana": "みて"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "歩いて",
+          "kana": "あるいて"
+        },
+        {
+          "text": "帰って",
+          "kana": "かえって"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "乗ります",
+          "kana": "のります"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "chinese": "我星期日和朋友去山里，看风景、拍照、吃便当，愉快地走到山顶再回家，坐电车在车站下车。",
+      "japanese": "私は日曜日に友達と山へ行って景色を見て写真を撮ってお弁当を食べて頂上まで楽しく歩いて帰って電車に乗って駅で降ります",
+      "kana": "わたしはにちようびにともだちとやまへいってけしきをみてしゃしんをとっておべんとうをたべてちょうじょうまでたのしくあるいてかえってでんしゃにのってえきでおります",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte keshiki を mite shashin を totte obentou を tabete choujou ま で tanoshiku aruite kaette densha に notte eki で orimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "日曜日",
+          "kana": "にちようび"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "景色",
+          "kana": "けしき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見て",
+          "kana": "みて"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "歩いて",
+          "kana": "あるいて"
+        },
+        {
+          "text": "帰って",
+          "kana": "かえって"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "乗って",
+          "kana": "のって"
+        },
+        {
+          "text": "駅",
+          "kana": "えき"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "降ります",
+          "kana": "おります"
+        }
+      ]
+    }
+  ]
+}

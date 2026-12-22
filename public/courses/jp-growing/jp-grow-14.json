@@ -1,0 +1,1897 @@
+{
+  "id": "jp-grow-14",
+  "coursePackId": "jp-growing",
+  "title": "学校的运动会",
+  "order": 14,
+  "statements": [
+    {
+      "id": "01",
+      "chinese": "我",
+      "japanese": "私",
+      "kana": "わたし",
+      "romaji": "watashi",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chinese": "学校",
+      "japanese": "学校",
+      "kana": "がっこう",
+      "romaji": "gakkou",
+      "tokens": [
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chinese": "运动会",
+      "japanese": "運動会",
+      "kana": "うんどうかい",
+      "romaji": "undoukai",
+      "tokens": [
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chinese": "跑",
+      "japanese": "走ります",
+      "kana": "はしります",
+      "romaji": "hashirimasu",
+      "tokens": [
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chinese": "跑（连接形）",
+      "japanese": "走って",
+      "kana": "はしって",
+      "romaji": "hashitte",
+      "tokens": [
+        {
+          "text": "走って",
+          "kana": "はしって"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chinese": "一百米",
+      "japanese": "百メートル",
+      "kana": "ひゃくめーとる",
+      "romaji": "hyaku meetoru",
+      "tokens": [
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "chinese": "快的",
+      "japanese": "速い",
+      "kana": "はやい",
+      "romaji": "hayai",
+      "tokens": [
+        {
+          "text": "速い",
+          "kana": "はやい"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "chinese": "快（副词）",
+      "japanese": "速く",
+      "kana": "はやく",
+      "romaji": "hayaku",
+      "tokens": [
+        {
+          "text": "速く",
+          "kana": "はやく"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "chinese": "摔倒",
+      "japanese": "転びます",
+      "kana": "ころびます",
+      "romaji": "korobimasu",
+      "tokens": [
+        {
+          "text": "転びます",
+          "kana": "ころびます"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "chinese": "摔倒（连接形）",
+      "japanese": "転んで",
+      "kana": "ころんで",
+      "romaji": "koronde",
+      "tokens": [
+        {
+          "text": "転んで",
+          "kana": "ころんで"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "chinese": "站起来",
+      "japanese": "立ちます",
+      "kana": "たちます",
+      "romaji": "tachimasu",
+      "tokens": [
+        {
+          "text": "立ちます",
+          "kana": "たちます"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "chinese": "站起来（连接形）",
+      "japanese": "立って",
+      "kana": "たって",
+      "romaji": "tatte",
+      "tokens": [
+        {
+          "text": "立って",
+          "kana": "たって"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "chinese": "哭",
+      "japanese": "泣きます",
+      "kana": "なきます",
+      "romaji": "nakimasu",
+      "tokens": [
+        {
+          "text": "泣きます",
+          "kana": "なきます"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "chinese": "哭（连接形）",
+      "japanese": "泣いて",
+      "kana": "ないて",
+      "romaji": "naite",
+      "tokens": [
+        {
+          "text": "泣いて",
+          "kana": "ないて"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "chinese": "努力",
+      "japanese": "頑張ります",
+      "kana": "がんばります",
+      "romaji": "ganbarimasu",
+      "tokens": [
+        {
+          "text": "頑張ります",
+          "kana": "がんばります"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "chinese": "努力（连接形）",
+      "japanese": "頑張って",
+      "kana": "がんばって",
+      "romaji": "ganbatte",
+      "tokens": [
+        {
+          "text": "頑張って",
+          "kana": "がんばって"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "chinese": "朋友",
+      "japanese": "友達",
+      "kana": "ともだち",
+      "romaji": "tomodachi",
+      "tokens": [
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "chinese": "加油",
+      "japanese": "応援します",
+      "kana": "おうえんします",
+      "romaji": "ouen shimasu",
+      "tokens": [
+        {
+          "text": "応援します",
+          "kana": "おうえんします"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "chinese": "加油（连接形）",
+      "japanese": "応援して",
+      "kana": "おうえんして",
+      "romaji": "ouen shite",
+      "tokens": [
+        {
+          "text": "応援して",
+          "kana": "おうえんして"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "chinese": "赢",
+      "japanese": "勝ちます",
+      "kana": "かちます",
+      "romaji": "kachimasu",
+      "tokens": [
+        {
+          "text": "勝ちます",
+          "kana": "かちます"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "chinese": "赢（连接形）",
+      "japanese": "勝って",
+      "kana": "かって",
+      "romaji": "katte",
+      "tokens": [
+        {
+          "text": "勝って",
+          "kana": "かって"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "chinese": "输",
+      "japanese": "負けます",
+      "kana": "まけます",
+      "romaji": "makemasu",
+      "tokens": [
+        {
+          "text": "負けます",
+          "kana": "まけます"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "chinese": "输（连接形）",
+      "japanese": "負けて",
+      "kana": "まけて",
+      "romaji": "makete",
+      "tokens": [
+        {
+          "text": "負けて",
+          "kana": "まけて"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "chinese": "高兴地",
+      "japanese": "嬉しく",
+      "kana": "うれしく",
+      "romaji": "ureshiku",
+      "tokens": [
+        {
+          "text": "嬉しく",
+          "kana": "うれしく"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "chinese": "快乐地",
+      "japanese": "楽しく",
+      "kana": "たのしく",
+      "romaji": "tanoshiku",
+      "tokens": [
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "chinese": "一起",
+      "japanese": "一緒に",
+      "kana": "いっしょに",
+      "romaji": "isshoni",
+      "tokens": [
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "chinese": "最后",
+      "japanese": "最後",
+      "kana": "さいご",
+      "romaji": "saigo",
+      "tokens": [
+        {
+          "text": "最後",
+          "kana": "さいご"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "chinese": "终点",
+      "japanese": "ゴール",
+      "kana": "ごーる",
+      "romaji": "gooru",
+      "tokens": [
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "chinese": "到达",
+      "japanese": "着きます",
+      "kana": "つきます",
+      "romaji": "tsukimasu",
+      "tokens": [
+        {
+          "text": "着きます",
+          "kana": "つきます"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "chinese": "到达（连接形）",
+      "japanese": "着いて",
+      "kana": "ついて",
+      "romaji": "tsuite",
+      "tokens": [
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "chinese": "结束",
+      "japanese": "終わります",
+      "kana": "おわります",
+      "romaji": "owarimasu",
+      "tokens": [
+        {
+          "text": "終わります",
+          "kana": "おわります"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "chinese": "结束（连接形）",
+      "japanese": "終わって",
+      "kana": "おわって",
+      "romaji": "owatte",
+      "tokens": [
+        {
+          "text": "終わって",
+          "kana": "おわって"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "chinese": "回去",
+      "japanese": "帰ります",
+      "kana": "かえります",
+      "romaji": "kaerimasu",
+      "tokens": [
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "chinese": "回去（连接形）",
+      "japanese": "帰って",
+      "kana": "かえって",
+      "romaji": "kaette",
+      "tokens": [
+        {
+          "text": "帰って",
+          "kana": "かえって"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "chinese": "高兴，欢喜",
+      "japanese": "喜びます",
+      "kana": "よろこびます",
+      "romaji": "yorokobimasu",
+      "tokens": [
+        {
+          "text": "喜びます",
+          "kana": "よろこびます"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "chinese": "家",
+      "japanese": "家",
+      "kana": "いえ",
+      "romaji": "ie",
+      "tokens": [
+        {
+          "text": "家",
+          "kana": "いえ"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "chinese": "休息",
+      "japanese": "休みます",
+      "kana": "やすみます",
+      "romaji": "yasumimasu",
+      "tokens": [
+        {
+          "text": "休みます",
+          "kana": "やすみます"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "chinese": "我跑。",
+      "japanese": "私は走ります",
+      "kana": "わたしははしります",
+      "romaji": "watashi wa hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "chinese": "我摔倒。",
+      "japanese": "私は転びます",
+      "kana": "わたしはころびます",
+      "romaji": "watashi wa korobimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "転びます",
+          "kana": "ころびます"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "chinese": "朋友输了。",
+      "japanese": "友達は負けます",
+      "kana": "ともだちはまけます",
+      "romaji": "tomodachi wa makemasu",
+      "tokens": [
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "負けます",
+          "kana": "まけます"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "chinese": "运动会结束。",
+      "japanese": "運動会が終わります",
+      "kana": "うんどうかいがおわります",
+      "romaji": "undoukai が owarimasu",
+      "tokens": [
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "終わります",
+          "kana": "おわります"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "chinese": "我摔倒后站起来。",
+      "japanese": "私は転んで立ちます",
+      "kana": "わたしはころんでたちます",
+      "romaji": "watashi wa koronde tachimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "転んで",
+          "kana": "ころんで"
+        },
+        {
+          "text": "立ちます",
+          "kana": "たちます"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "chinese": "我站起来跑。",
+      "japanese": "私は立って走ります",
+      "kana": "わたしはたってはしります",
+      "romaji": "watashi wa tatte hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "立って",
+          "kana": "たって"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "chinese": "朋友输了然后哭了。",
+      "japanese": "友達は負けて泣きます",
+      "kana": "ともだちはまけてなきます",
+      "romaji": "tomodachi wa makete nakimasu",
+      "tokens": [
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "負けて",
+          "kana": "まけて"
+        },
+        {
+          "text": "泣きます",
+          "kana": "なきます"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "chinese": "我快乐地跑。",
+      "japanese": "私は楽しく走ります",
+      "kana": "わたしはたのしくはしります",
+      "romaji": "watashi wa tanoshiku hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "chinese": "运动会结束后回去。",
+      "japanese": "運動会が終わって帰ります",
+      "kana": "うんどうかいがおわってかえります",
+      "romaji": "undoukai が owatte kaerimasu",
+      "tokens": [
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "終わって",
+          "kana": "おわって"
+        },
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "chinese": "我一起高兴。",
+      "japanese": "私は一緒に喜びます",
+      "kana": "わたしはいっしょによろこびます",
+      "romaji": "watashi wa isshoni yorokobimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "喜びます",
+          "kana": "よろこびます"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "chinese": "我高兴地哭。",
+      "japanese": "私は嬉しく泣きます",
+      "kana": "わたしはうれしくなきます",
+      "romaji": "watashi wa ureshiku nakimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "嬉しく",
+          "kana": "うれしく"
+        },
+        {
+          "text": "泣きます",
+          "kana": "なきます"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "chinese": "我摔倒后哭了。",
+      "japanese": "私は転んで泣きます",
+      "kana": "わたしはころんでなきます",
+      "romaji": "watashi wa koronde nakimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "転んで",
+          "kana": "ころんで"
+        },
+        {
+          "text": "泣きます",
+          "kana": "なきます"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "chinese": "我跑得快然后赢了。",
+      "japanese": "私は速く走って勝ちます",
+      "kana": "わたしははやくはしってかちます",
+      "romaji": "watashi wa hayaku hashitte kachimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "勝ちます",
+          "kana": "かちます"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "chinese": "我到达终点。",
+      "japanese": "私はゴールに着きます",
+      "kana": "わたしはごーるにつきます",
+      "romaji": "watashi wa gooru に tsukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着きます",
+          "kana": "つきます"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "chinese": "运动会结束后我回去。",
+      "japanese": "私は運動会が終わって帰ります",
+      "kana": "わたしはうんどうかいがおわってかえります",
+      "romaji": "watashi wa undoukai が owatte kaerimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "終わって",
+          "kana": "おわって"
+        },
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "chinese": "我和朋友一起跑。",
+      "japanese": "私は友達と一緒に走ります",
+      "kana": "わたしはともだちといっしょにはしります",
+      "romaji": "watashi wa tomodachi と isshoni hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "chinese": "我跑到最后。",
+      "japanese": "私は最後まで走ります",
+      "kana": "わたしはさいごまではしります",
+      "romaji": "watashi wa saigo ま で hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "chinese": "我到达终点后高兴。",
+      "japanese": "私はゴールに着いて喜びます",
+      "kana": "わたしはごーるについてよろこびます",
+      "romaji": "watashi wa gooru に tsuite yorokobimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "喜びます",
+          "kana": "よろこびます"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "chinese": "我和跑得快的朋友跑。",
+      "japanese": "私は速い友達と走ります",
+      "kana": "わたしははやいともだちとはしります",
+      "romaji": "watashi wa hayai tomodachi と hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "速い",
+          "kana": "はやい"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "chinese": "我在学校的运动会上跑。",
+      "japanese": "私は学校の運動会で走ります",
+      "kana": "わたしはがっこうのうんどうかいではしります",
+      "romaji": "watashi wa gakkou の undoukai で hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "chinese": "运动会结束后回家休息。",
+      "japanese": "運動会が終わって家へ帰って休みます",
+      "kana": "うんどうかいがおわっていえへかえってやすみます",
+      "romaji": "undoukai が owatte ie e kaette yasumimasu",
+      "tokens": [
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "終わって",
+          "kana": "おわって"
+        },
+        {
+          "text": "家",
+          "kana": "いえ"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "帰って",
+          "kana": "かえって"
+        },
+        {
+          "text": "休みます",
+          "kana": "やすみます"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "chinese": "我在学校的运动会上跑一百米。",
+      "japanese": "私は学校の運動会で百メートルを走ります",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをはしります",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "chinese": "我在学校的运动会上为朋友加油。",
+      "japanese": "私は学校の運動会で友達を応援します",
+      "kana": "わたしはがっこうのうんどうかいでともだちをおうえんします",
+      "romaji": "watashi wa gakkou の undoukai で tomodachi を ouen shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "応援します",
+          "kana": "おうえんします"
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "chinese": "我在学校的运动会上快速跑一百米。",
+      "japanese": "私は学校の運動会で百メートルを速く走ります",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをはやくはしります",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を hayaku hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "chinese": "我在学校的运动会上快速跑完一百米到最后。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ります",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしります",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashirimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走ります",
+          "kana": "はしります"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "chinese": "……跑到终点。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着きます",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるにつきます",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着きます",
+          "kana": "つきます"
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "chinese": "……到达终点后哭。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて泣きます",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてなきます",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite nakimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "泣きます",
+          "kana": "なきます"
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "chinese": "……到达终点后朋友们为我加油。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて友達が応援します",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてともだちがおうえんします",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite tomodachi が ouen shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "応援します",
+          "kana": "おうえんします"
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "chinese": "……朋友们加油，我努力。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて友達が応援して頑張ります",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてともだちがおうえんしてがんばります",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite tomodachi が ouen shite ganbarimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "応援して",
+          "kana": "おうえんして"
+        },
+        {
+          "text": "頑張ります",
+          "kana": "がんばります"
+        }
+      ]
+    },
+    {
+      "id": "67",
+      "chinese": "……努力后赢了。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて友達が応援して頑張って勝ちます",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてともだちがおうえんしてがんばってかちます",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite tomodachi が ouen shite ganbatte kachimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "応援して",
+          "kana": "おうえんして"
+        },
+        {
+          "text": "頑張って",
+          "kana": "がんばって"
+        },
+        {
+          "text": "勝ちます",
+          "kana": "かちます"
+        }
+      ]
+    },
+    {
+      "id": "68",
+      "chinese": "……赢了以后高兴得哭了。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて友達が応援して頑張って勝って嬉しく泣きます",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてともだちがおうえんしてがんばってかってうれしくなきます",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite tomodachi が ouen shite ganbatte katte ureshiku nakimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "応援して",
+          "kana": "おうえんして"
+        },
+        {
+          "text": "頑張って",
+          "kana": "がんばって"
+        },
+        {
+          "text": "勝って",
+          "kana": "かって"
+        },
+        {
+          "text": "嬉しく",
+          "kana": "うれしく"
+        },
+        {
+          "text": "泣きます",
+          "kana": "なきます"
+        }
+      ]
+    },
+    {
+      "id": "69",
+      "chinese": "……高兴得哭了，一起欢喜。",
+      "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて友達が応援して頑張って勝って嬉しく泣いて一緒に喜びます",
+      "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてともだちがおうえんしてがんばってかってうれしくないていっしょによろこびます",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite tomodachi が ouen shite ganbatte katte ureshiku naite isshoni yorokobimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "運動会",
+          "kana": "うんどうかい"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "百メートル",
+          "kana": "ひゃくめーとる"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "最後",
+          "kana": "さいご"
+        },
+        {
+          "text": "ま",
+          "kana": "ま"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "速く",
+          "kana": "はやく"
+        },
+        {
+          "text": "走って",
+          "kana": "はしって"
+        },
+        {
+          "text": "ゴール",
+          "kana": "ごーる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "応援して",
+          "kana": "おうえんして"
+        },
+        {
+          "text": "頑張って",
+          "kana": "がんばって"
+        },
+        {
+          "text": "勝って",
+          "kana": "かって"
+        },
+        {
+          "text": "嬉しく",
+          "kana": "うれしく"
+        },
+        {
+          "text": "泣いて",
+          "kana": "ないて"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "喜びます",
+          "kana": "よろこびます"
+        }
+      ]
+    }
+  ]
+}

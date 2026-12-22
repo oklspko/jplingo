@@ -1,0 +1,1834 @@
+{
+  "id": "jp-grow-12",
+  "coursePackId": "jp-growing",
+  "title": "生日派对",
+  "order": 12,
+  "statements": [
+    {
+      "id": "01",
+      "chinese": "我",
+      "japanese": "私",
+      "kana": "わたし",
+      "romaji": "watashi",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chinese": "生日",
+      "japanese": "誕生日",
+      "kana": "たんじょうび",
+      "romaji": "tanjoubi",
+      "tokens": [
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chinese": "派对",
+      "japanese": "パーティー",
+      "kana": "ぱーてぃー",
+      "romaji": "paatii",
+      "tokens": [
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chinese": "准备",
+      "japanese": "準備",
+      "kana": "じゅんび",
+      "romaji": "junbi",
+      "tokens": [
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chinese": "做",
+      "japanese": "します",
+      "kana": "します",
+      "romaji": "shimasu",
+      "tokens": [
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chinese": "做（连接形）",
+      "japanese": "して",
+      "kana": "して",
+      "romaji": "shite",
+      "tokens": [
+        {
+          "text": "して",
+          "kana": "して"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "chinese": "蛋糕",
+      "japanese": "ケーキ",
+      "kana": "けーき",
+      "romaji": "keeki",
+      "tokens": [
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "chinese": "做",
+      "japanese": "作ります",
+      "kana": "つくります",
+      "romaji": "tsukurimasu",
+      "tokens": [
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "chinese": "做（连接形）",
+      "japanese": "作って",
+      "kana": "つくって",
+      "romaji": "tsukutte",
+      "tokens": [
+        {
+          "text": "作って",
+          "kana": "つくって"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "chinese": "熟练地",
+      "japanese": "上手に",
+      "kana": "じょうずに",
+      "romaji": "jouzuni",
+      "tokens": [
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "chinese": "花",
+      "japanese": "花",
+      "kana": "はな",
+      "romaji": "hana",
+      "tokens": [
+        {
+          "text": "花",
+          "kana": "はな"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "chinese": "装饰",
+      "japanese": "飾ります",
+      "kana": "かざります",
+      "romaji": "kazarimasu",
+      "tokens": [
+        {
+          "text": "飾ります",
+          "kana": "かざります"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "chinese": "装饰（连接形）",
+      "japanese": "飾って",
+      "kana": "かざって",
+      "romaji": "kazatte",
+      "tokens": [
+        {
+          "text": "飾って",
+          "kana": "かざって"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "chinese": "歌",
+      "japanese": "歌",
+      "kana": "うた",
+      "romaji": "uta",
+      "tokens": [
+        {
+          "text": "歌",
+          "kana": "うた"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "chinese": "唱",
+      "japanese": "歌います",
+      "kana": "うたいます",
+      "romaji": "utaimasu",
+      "tokens": [
+        {
+          "text": "歌います",
+          "kana": "うたいます"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "chinese": "唱（连接形）",
+      "japanese": "歌って",
+      "kana": "うたって",
+      "romaji": "utatte",
+      "tokens": [
+        {
+          "text": "歌って",
+          "kana": "うたって"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "chinese": "礼物",
+      "japanese": "プレゼント",
+      "kana": "ぷれぜんと",
+      "romaji": "purezento",
+      "tokens": [
+        {
+          "text": "プレゼント",
+          "kana": "ぷれぜんと"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "chinese": "买",
+      "japanese": "買います",
+      "kana": "かいます",
+      "romaji": "kaimasu",
+      "tokens": [
+        {
+          "text": "買います",
+          "kana": "かいます"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "chinese": "买（连接形）",
+      "japanese": "買って",
+      "kana": "かって",
+      "romaji": "katte",
+      "tokens": [
+        {
+          "text": "買って",
+          "kana": "かって"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "chinese": "照片",
+      "japanese": "写真",
+      "kana": "しゃしん",
+      "romaji": "shashin",
+      "tokens": [
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "chinese": "拍",
+      "japanese": "撮ります",
+      "kana": "とります",
+      "romaji": "torimasu",
+      "tokens": [
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "chinese": "拍（连接形）",
+      "japanese": "撮って",
+      "kana": "とって",
+      "romaji": "totte",
+      "tokens": [
+        {
+          "text": "撮って",
+          "kana": "とって"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "chinese": "朋友",
+      "japanese": "友達",
+      "kana": "ともだち",
+      "romaji": "tomodachi",
+      "tokens": [
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "chinese": "叫，邀请",
+      "japanese": "呼びます",
+      "kana": "よびます",
+      "romaji": "yobimasu",
+      "tokens": [
+        {
+          "text": "呼びます",
+          "kana": "よびます"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "chinese": "叫，邀请（连接形）",
+      "japanese": "呼んで",
+      "kana": "よんで",
+      "romaji": "yonde",
+      "tokens": [
+        {
+          "text": "呼んで",
+          "kana": "よんで"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "chinese": "来",
+      "japanese": "来ます",
+      "kana": "きます",
+      "romaji": "kimasu",
+      "tokens": [
+        {
+          "text": "来ます",
+          "kana": "きます"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "chinese": "来（连接形）",
+      "japanese": "来て",
+      "kana": "きて",
+      "romaji": "kite",
+      "tokens": [
+        {
+          "text": "来て",
+          "kana": "きて"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "chinese": "吃",
+      "japanese": "食べます",
+      "kana": "たべます",
+      "romaji": "tabemasu",
+      "tokens": [
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "chinese": "吃（连接形）",
+      "japanese": "食べて",
+      "kana": "たべて",
+      "romaji": "tabete",
+      "tokens": [
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "chinese": "快乐的",
+      "japanese": "楽しい",
+      "kana": "たのしい",
+      "romaji": "tanoshii",
+      "tokens": [
+        {
+          "text": "楽しい",
+          "kana": "たのしい"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "chinese": "快乐地",
+      "japanese": "楽しく",
+      "kana": "たのしく",
+      "romaji": "tanoshiku",
+      "tokens": [
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "chinese": "挑选",
+      "japanese": "選びます",
+      "kana": "えらびます",
+      "romaji": "erabimasu",
+      "tokens": [
+        {
+          "text": "選びます",
+          "kana": "えらびます"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "chinese": "挑选（连接形）",
+      "japanese": "選んで",
+      "kana": "えらんで",
+      "romaji": "erande",
+      "tokens": [
+        {
+          "text": "選んで",
+          "kana": "えらんで"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "chinese": "好吃的",
+      "japanese": "おいしい",
+      "kana": "おいしい",
+      "romaji": "oishii",
+      "tokens": [
+        {
+          "text": "おいしい",
+          "kana": "おいしい"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "chinese": "大的",
+      "japanese": "大きい",
+      "kana": "おおきい",
+      "romaji": "ookii",
+      "tokens": [
+        {
+          "text": "大きい",
+          "kana": "おおきい"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "chinese": "一起",
+      "japanese": "一緒に",
+      "kana": "いっしょに",
+      "romaji": "isshoni",
+      "tokens": [
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "chinese": "朋友来了。",
+      "japanese": "友達が来ます",
+      "kana": "ともだちがきます",
+      "romaji": "tomodachi が kimasu",
+      "tokens": [
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "来ます",
+          "kana": "きます"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "chinese": "我做准备。",
+      "japanese": "私は準備をします",
+      "kana": "わたしはじゅんびをします",
+      "romaji": "watashi wa junbi を shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "chinese": "我挑选礼物。",
+      "japanese": "私はプレゼントを選びます",
+      "kana": "わたしはぷれぜんとをえらびます",
+      "romaji": "watashi wa purezento を erabimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "プレゼント",
+          "kana": "ぷれぜんと"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "選びます",
+          "kana": "えらびます"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "chinese": "我吃好吃的蛋糕。",
+      "japanese": "私はおいしいケーキを食べます",
+      "kana": "わたしはおいしいけーきをたべます",
+      "romaji": "watashi wa oishii keeki を tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "おいしい",
+          "kana": "おいしい"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "chinese": "我做很大的蛋糕。",
+      "japanese": "私は大きいケーキを作ります",
+      "kana": "わたしはおおきいけーきをつくります",
+      "romaji": "watashi wa ookii keeki を tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "大きい",
+          "kana": "おおきい"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "chinese": "我唱得很好。",
+      "japanese": "私は上手に歌を歌います",
+      "kana": "わたしはじょうずにうたをうたいます",
+      "romaji": "watashi wa jouzuni uta を utaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌います",
+          "kana": "うたいます"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "chinese": "我做蛋糕然后吃。",
+      "japanese": "私はケーキを作って食べます",
+      "kana": "わたしはけーきをつくってたべます",
+      "romaji": "watashi wa keeki を tsukutte tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "chinese": "我做派对的准备。",
+      "japanese": "私はパーティーの準備をします",
+      "kana": "わたしはぱーてぃーのじゅんびをします",
+      "romaji": "watashi wa paatii の junbi を shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "chinese": "我开一个愉快的生日派对。",
+      "japanese": "私は楽しい誕生日パーティーをします",
+      "kana": "わたしはたのしいたんじょうびぱーてぃーをします",
+      "romaji": "watashi wa tanoshii tanjoubi paatii を shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "楽しい",
+          "kana": "たのしい"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "chinese": "我做生日派对的准备。",
+      "japanese": "私は誕生日パーティーの準備をします",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをします",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "chinese": "朋友来了以后我唱歌。",
+      "japanese": "私は友達が来て歌を歌います",
+      "kana": "わたしはともだちがきてうたをうたいます",
+      "romaji": "watashi wa tomodachi が kite uta を utaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "が",
+          "kana": "が"
+        },
+        {
+          "text": "来て",
+          "kana": "きて"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌います",
+          "kana": "うたいます"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "chinese": "我挑花然后买礼物。",
+      "japanese": "私は花を選んでプレゼントを買います",
+      "kana": "わたしははなをえらんでぷれぜんとをかいます",
+      "romaji": "watashi wa hana を erande purezento を kaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "選んで",
+          "kana": "えらんで"
+        },
+        {
+          "text": "プレゼント",
+          "kana": "ぷれぜんと"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "買います",
+          "kana": "かいます"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "chinese": "我和朋友快乐地唱歌。",
+      "japanese": "私は友達と楽しく歌を歌います",
+      "kana": "わたしはともだちとたのしくうたをうたいます",
+      "romaji": "watashi wa tomodachi と tanoshiku uta を utaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌います",
+          "kana": "うたいます"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "chinese": "我吃蛋糕然后唱歌。",
+      "japanese": "私はケーキを食べて歌を歌います",
+      "kana": "わたしはけーきをたべてうたをうたいます",
+      "romaji": "watashi wa keeki を tabete uta を utaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌います",
+          "kana": "うたいます"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "chinese": "我叫来朋友然后拍照。",
+      "japanese": "私は友達を呼んで写真を撮ります",
+      "kana": "わたしはともだちをよんでしゃしんをとります",
+      "romaji": "watashi wa tomodachi を yonde shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "呼んで",
+          "kana": "よんで"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "chinese": "我用花装饰然后拍照。",
+      "japanese": "私は花を飾って写真を撮ります",
+      "kana": "わたしははなをかざってしゃしんをとります",
+      "romaji": "watashi wa hana を kazatte shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "飾って",
+          "kana": "かざって"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "chinese": "我和朋友一起拍照。",
+      "japanese": "私は友達と一緒に写真を撮ります",
+      "kana": "わたしはともだちといっしょにしゃしんをとります",
+      "romaji": "watashi wa tomodachi と isshoni shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "chinese": "我快乐地唱歌然后吃蛋糕。",
+      "japanese": "私は楽しく歌を歌ってケーキを食べます",
+      "kana": "わたしはたのしくうたをうたってけーきをたべます",
+      "romaji": "watashi wa tanoshiku uta を utatte keeki を tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌って",
+          "kana": "うたって"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "chinese": "我为生日派对做准备，然后做蛋糕。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを作ります",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをつくります",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "chinese": "我为生日派对做准备，然后熟练地做蛋糕。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを上手に作ります",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをじょうずにつくります",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を jouzuni tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "chinese": "……熟练地做好蛋糕后用花装饰。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを上手に作って花を飾ります",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをじょうずにつくってはなをかざります",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を jouzuni tsukutte hana を kazarimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "飾ります",
+          "kana": "かざります"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "chinese": "……用花装饰后唱歌。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを上手に作って花を飾って歌を歌います",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをじょうずにつくってはなをかざってうたをうたいます",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を jouzuni tsukutte hana を kazatte uta を utaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "飾って",
+          "kana": "かざって"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌います",
+          "kana": "うたいます"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "chinese": "……唱完歌后买礼物。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを上手に作って花を飾って歌を歌ってプレゼントを買います",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをじょうずにつくってはなをかざってうたをうたってぷれぜんとをかいます",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を jouzuni tsukutte hana を kazatte uta を utatte purezento を kaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "飾って",
+          "kana": "かざって"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌って",
+          "kana": "うたって"
+        },
+        {
+          "text": "プレゼント",
+          "kana": "ぷれぜんと"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "買います",
+          "kana": "かいます"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "chinese": "……买完礼物后拍照。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを上手に作って花を飾って歌を歌ってプレゼントを買って写真を撮ります",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをじょうずにつくってはなをかざってうたをうたってぷれぜんとをかってしゃしんをとります",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を jouzuni tsukutte hana を kazatte uta を utatte purezento を katte shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "飾って",
+          "kana": "かざって"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌って",
+          "kana": "うたって"
+        },
+        {
+          "text": "プレゼント",
+          "kana": "ぷれぜんと"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "買って",
+          "kana": "かって"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "chinese": "……拍完照后邀请朋友。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを上手に作って花を飾って歌を歌ってプレゼントを買って写真を撮って友達を呼びます",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをじょうずにつくってはなをかざってうたをうたってぷれぜんとをかってしゃしんをとってともだちをよびます",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を jouzuni tsukutte hana を kazatte uta を utatte purezento を katte shashin を totte tomodachi を yobimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "飾って",
+          "kana": "かざって"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌って",
+          "kana": "うたって"
+        },
+        {
+          "text": "プレゼント",
+          "kana": "ぷれぜんと"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "買って",
+          "kana": "かって"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "呼びます",
+          "kana": "よびます"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "chinese": "……邀请朋友后一起吃。",
+      "japanese": "私は誕生日パーティーの準備をしてケーキを上手に作って花を飾って歌を歌ってプレゼントを買って写真を撮って友達を呼んで一緒に食べます",
+      "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてけーきをじょうずにつくってはなをかざってうたをうたってぷれぜんとをかってしゃしんをとってともだちをよんでいっしょにたべます",
+      "romaji": "watashi wa tanjoubi paatii の junbi を shite keeki を jouzuni tsukutte hana を kazatte uta を utatte purezento を katte shashin を totte tomodachi を yonde isshoni tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "誕生日",
+          "kana": "たんじょうび"
+        },
+        {
+          "text": "パーティー",
+          "kana": "ぱーてぃー"
+        },
+        {
+          "text": "の",
+          "kana": "の"
+        },
+        {
+          "text": "準備",
+          "kana": "じゅんび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "して",
+          "kana": "して"
+        },
+        {
+          "text": "ケーキ",
+          "kana": "けーき"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "上手に",
+          "kana": "じょうずに"
+        },
+        {
+          "text": "作って",
+          "kana": "つくって"
+        },
+        {
+          "text": "花",
+          "kana": "はな"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "飾って",
+          "kana": "かざって"
+        },
+        {
+          "text": "歌",
+          "kana": "うた"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歌って",
+          "kana": "うたって"
+        },
+        {
+          "text": "プレゼント",
+          "kana": "ぷれぜんと"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "買って",
+          "kana": "かって"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮って",
+          "kana": "とって"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "呼んで",
+          "kana": "よんで"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    }
+  ]
+}

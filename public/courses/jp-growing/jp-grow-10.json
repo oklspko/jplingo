@@ -1,0 +1,1586 @@
+{
+  "id": "jp-grow-10",
+  "coursePackId": "jp-growing",
+  "title": "暑假的旅行",
+  "order": 10,
+  "statements": [
+    {
+      "id": "01",
+      "chinese": "我",
+      "japanese": "私",
+      "kana": "わたし",
+      "romaji": "watashi",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chinese": "暑假",
+      "japanese": "夏休み",
+      "kana": "なつやすみ",
+      "romaji": "natsuyasumi",
+      "tokens": [
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chinese": "家人",
+      "japanese": "家族",
+      "kana": "かぞく",
+      "romaji": "kazoku",
+      "tokens": [
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chinese": "旅行",
+      "japanese": "旅行",
+      "kana": "りょこう",
+      "romaji": "ryokou",
+      "tokens": [
+        {
+          "text": "旅行",
+          "kana": "りょこう"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chinese": "做",
+      "japanese": "します",
+      "kana": "します",
+      "romaji": "shimasu",
+      "tokens": [
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chinese": "电车",
+      "japanese": "電車",
+      "kana": "でんしゃ",
+      "romaji": "densha",
+      "tokens": [
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "chinese": "海",
+      "japanese": "海",
+      "kana": "うみ",
+      "romaji": "umi",
+      "tokens": [
+        {
+          "text": "海",
+          "kana": "うみ"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "chinese": "山",
+      "japanese": "山",
+      "kana": "やま",
+      "romaji": "yama",
+      "tokens": [
+        {
+          "text": "山",
+          "kana": "やま"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "chinese": "去",
+      "japanese": "行きます",
+      "kana": "いきます",
+      "romaji": "ikimasu",
+      "tokens": [
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "chinese": "快乐的",
+      "japanese": "楽しい",
+      "kana": "たのしい",
+      "romaji": "tanoshii",
+      "tokens": [
+        {
+          "text": "楽しい",
+          "kana": "たのしい"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "chinese": "快乐地",
+      "japanese": "楽しく",
+      "kana": "たのしく",
+      "romaji": "tanoshiku",
+      "tokens": [
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "chinese": "漂亮的，干净的",
+      "japanese": "きれい",
+      "kana": "きれい",
+      "romaji": "kirei",
+      "tokens": [
+        {
+          "text": "きれい",
+          "kana": "きれい"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "chinese": "宽广的",
+      "japanese": "広い",
+      "kana": "ひろい",
+      "romaji": "hiroi",
+      "tokens": [
+        {
+          "text": "広い",
+          "kana": "ひろい"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "chinese": "宽广（连接形）",
+      "japanese": "広くて",
+      "kana": "ひろくて",
+      "romaji": "hirokute",
+      "tokens": [
+        {
+          "text": "広くて",
+          "kana": "ひろくて"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "chinese": "非常",
+      "japanese": "とても",
+      "kana": "とても",
+      "romaji": "totemo",
+      "tokens": [
+        {
+          "text": "とても",
+          "kana": "とても"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "chinese": "一周",
+      "japanese": "一週間",
+      "kana": "いっしゅうかん",
+      "romaji": "isshuukan",
+      "tokens": [
+        {
+          "text": "一週間",
+          "kana": "いっしゅうかん"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "chinese": "照片",
+      "japanese": "写真",
+      "kana": "しゃしん",
+      "romaji": "shashin",
+      "tokens": [
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "chinese": "拍",
+      "japanese": "撮ります",
+      "kana": "とります",
+      "romaji": "torimasu",
+      "tokens": [
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "chinese": "看",
+      "japanese": "見ます",
+      "kana": "みます",
+      "romaji": "mimasu",
+      "tokens": [
+        {
+          "text": "見ます",
+          "kana": "みます"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "chinese": "吃",
+      "japanese": "食べます",
+      "kana": "たべます",
+      "romaji": "tabemasu",
+      "tokens": [
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "chinese": "便当",
+      "japanese": "お弁当",
+      "kana": "おべんとう",
+      "romaji": "obentou",
+      "tokens": [
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "chinese": "做",
+      "japanese": "作ります",
+      "kana": "つくります",
+      "romaji": "tsukurimasu",
+      "tokens": [
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "chinese": "住宿",
+      "japanese": "泊まります",
+      "kana": "とまります",
+      "romaji": "tomarimasu",
+      "tokens": [
+        {
+          "text": "泊まります",
+          "kana": "とまります"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "chinese": "旅馆",
+      "japanese": "旅館",
+      "kana": "りょかん",
+      "romaji": "ryokan",
+      "tokens": [
+        {
+          "text": "旅館",
+          "kana": "りょかん"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "chinese": "温泉",
+      "japanese": "温泉",
+      "kana": "おんせん",
+      "romaji": "onsen",
+      "tokens": [
+        {
+          "text": "温泉",
+          "kana": "おんせん"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "chinese": "进入",
+      "japanese": "入ります",
+      "kana": "はいります",
+      "romaji": "hairimasu",
+      "tokens": [
+        {
+          "text": "入ります",
+          "kana": "はいります"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "chinese": "走",
+      "japanese": "歩きます",
+      "kana": "あるきます",
+      "romaji": "arukimasu",
+      "tokens": [
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "chinese": "慢慢地",
+      "japanese": "ゆっくり",
+      "kana": "ゆっくり",
+      "romaji": "yukkuri",
+      "tokens": [
+        {
+          "text": "ゆっくり",
+          "kana": "ゆっくり"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "chinese": "很多",
+      "japanese": "たくさん",
+      "kana": "たくさん",
+      "romaji": "takusan",
+      "tokens": [
+        {
+          "text": "たくさん",
+          "kana": "たくさん"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "chinese": "晚上",
+      "japanese": "夜",
+      "kana": "よる",
+      "romaji": "yoru",
+      "tokens": [
+        {
+          "text": "夜",
+          "kana": "よる"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "chinese": "烟花",
+      "japanese": "花火",
+      "kana": "はなび",
+      "romaji": "hanabi",
+      "tokens": [
+        {
+          "text": "花火",
+          "kana": "はなび"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "chinese": "早上",
+      "japanese": "朝",
+      "kana": "あさ",
+      "romaji": "asa",
+      "tokens": [
+        {
+          "text": "朝",
+          "kana": "あさ"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "chinese": "起床",
+      "japanese": "起きます",
+      "kana": "おきます",
+      "romaji": "okimasu",
+      "tokens": [
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "chinese": "早（副词）",
+      "japanese": "早く",
+      "kana": "はやく",
+      "romaji": "hayaku",
+      "tokens": [
+        {
+          "text": "早く",
+          "kana": "はやく"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "chinese": "回去",
+      "japanese": "帰ります",
+      "kana": "かえります",
+      "romaji": "kaerimasu",
+      "tokens": [
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "chinese": "安静的",
+      "japanese": "静か",
+      "kana": "しずか",
+      "romaji": "shizuka",
+      "tokens": [
+        {
+          "text": "静か",
+          "kana": "しずか"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "chinese": "买",
+      "japanese": "買います",
+      "kana": "かいます",
+      "romaji": "kaimasu",
+      "tokens": [
+        {
+          "text": "買います",
+          "kana": "かいます"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "chinese": "土特产",
+      "japanese": "お土産",
+      "kana": "おみやげ",
+      "romaji": "omiyage",
+      "tokens": [
+        {
+          "text": "お土産",
+          "kana": "おみやげ"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "chinese": "游泳",
+      "japanese": "泳ぎます",
+      "kana": "およぎます",
+      "romaji": "oyogimasu",
+      "tokens": [
+        {
+          "text": "泳ぎます",
+          "kana": "およぎます"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "chinese": "我去旅行。",
+      "japanese": "私は旅行します",
+      "kana": "わたしはりょこうします",
+      "romaji": "watashi wa ryokou shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "旅行",
+          "kana": "りょこう"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "chinese": "我做便当。",
+      "japanese": "私はお弁当を作ります",
+      "kana": "わたしはおべんとうをつくります",
+      "romaji": "watashi wa obentou を tsukurimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "作ります",
+          "kana": "つくります"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "chinese": "我住旅馆。",
+      "japanese": "私は旅館に泊まります",
+      "kana": "わたしはりょかんにとまります",
+      "romaji": "watashi wa ryokan に tomarimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "旅館",
+          "kana": "りょかん"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "泊まります",
+          "kana": "とまります"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "chinese": "我泡温泉。",
+      "japanese": "私は温泉に入ります",
+      "kana": "わたしはおんせんにはいります",
+      "romaji": "watashi wa onsen に hairimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "温泉",
+          "kana": "おんせん"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "入ります",
+          "kana": "はいります"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "chinese": "我早上早早起床。",
+      "japanese": "私は朝早く起きます",
+      "kana": "わたしはあさはやくおきます",
+      "romaji": "watashi wa asa hayaku okimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "朝",
+          "kana": "あさ"
+        },
+        {
+          "text": "早く",
+          "kana": "はやく"
+        },
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "chinese": "我和家人一起回去。",
+      "japanese": "私は家族と帰ります",
+      "kana": "わたしはかぞくとかえります",
+      "romaji": "watashi wa kazoku と kaerimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "帰ります",
+          "kana": "かえります"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "chinese": "我买土特产。",
+      "japanese": "私はお土産を買います",
+      "kana": "わたしはおみやげをかいます",
+      "romaji": "watashi wa omiyage を kaimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "お土産",
+          "kana": "おみやげ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "買います",
+          "kana": "かいます"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "chinese": "我在海里游泳。",
+      "japanese": "私は海で泳ぎます",
+      "kana": "わたしはうみでおよぎます",
+      "romaji": "watashi wa umi で oyogimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "泳ぎます",
+          "kana": "およぎます"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "chinese": "我在山里走。",
+      "japanese": "私は山を歩きます",
+      "kana": "わたしはやまをあるきます",
+      "romaji": "watashi wa yama を arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "chinese": "我暑假去旅行。",
+      "japanese": "私は夏休みに旅行します",
+      "kana": "わたしはなつやすみにりょこうします",
+      "romaji": "watashi wa natsuyasumi に ryokou shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "旅行",
+          "kana": "りょこう"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "chinese": "我拍很多照片。",
+      "japanese": "私はたくさん写真を撮ります",
+      "kana": "わたしはたくさんしゃしんをとります",
+      "romaji": "watashi wa takusan shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "たくさん",
+          "kana": "たくさん"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "chinese": "我慢慢地沿着海边走。",
+      "japanese": "私はゆっくり海を歩きます",
+      "kana": "わたしはゆっくりうみをあるきます",
+      "romaji": "watashi wa yukkuri umi を arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "ゆっくり",
+          "kana": "ゆっくり"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "chinese": "我进行一次愉快的旅行。",
+      "japanese": "私は楽しい旅行をします",
+      "kana": "わたしはたのしいりょこうをします",
+      "romaji": "watashi wa tanoshii ryokou を shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "楽しい",
+          "kana": "たのしい"
+        },
+        {
+          "text": "旅行",
+          "kana": "りょこう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "chinese": "我看着宽广的大海。",
+      "japanese": "私は広い海を見ます",
+      "kana": "わたしはひろいうみをみます",
+      "romaji": "watashi wa hiroi umi を mimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "広い",
+          "kana": "ひろい"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見ます",
+          "kana": "みます"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "chinese": "我在海边拍照。",
+      "japanese": "私は海で写真を撮ります",
+      "kana": "わたしはうみでしゃしんをとります",
+      "romaji": "watashi wa umi で shashin を torimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "写真",
+          "kana": "しゃしん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "撮ります",
+          "kana": "とります"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "chinese": "我在海边吃便当。",
+      "japanese": "私は海でお弁当を食べます",
+      "kana": "わたしはうみでおべんとうをたべます",
+      "romaji": "watashi wa umi で obentou を tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "お弁当",
+          "kana": "おべんとう"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "chinese": "我和家人去山里。",
+      "japanese": "私は家族と山へ行きます",
+      "kana": "わたしはかぞくとやまへいきます",
+      "romaji": "watashi wa kazoku と yama e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "山",
+          "kana": "やま"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "chinese": "我晚上看烟花。",
+      "japanese": "私は夜に花火を見ます",
+      "kana": "わたしはよるにはなびをみます",
+      "romaji": "watashi wa yoru に hanabi を mimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夜",
+          "kana": "よる"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "花火",
+          "kana": "はなび"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見ます",
+          "kana": "みます"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "chinese": "我看着安静的大海。",
+      "japanese": "私は静かな海を見ます",
+      "kana": "わたしはしずかなうみをみます",
+      "romaji": "watashi wa shizuka な umi を mimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "静か",
+          "kana": "しずか"
+        },
+        {
+          "text": "な",
+          "kana": "な"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "見ます",
+          "kana": "みます"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "chinese": "我坐电车去海边。",
+      "japanese": "私は電車で海へ行きます",
+      "kana": "わたしはでんしゃでうみへいきます",
+      "romaji": "watashi wa densha で umi e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "60",
+      "chinese": "我暑假和家人去旅行。",
+      "japanese": "私は夏休みに家族と旅行します",
+      "kana": "わたしはなつやすみにかぞくとりょこうします",
+      "romaji": "watashi wa natsuyasumi に kazoku と ryokou shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "旅行",
+          "kana": "りょこう"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "chinese": "我暑假和家人坐电车去旅行。",
+      "japanese": "私は夏休みに家族と電車で旅行します",
+      "kana": "わたしはなつやすみにかぞくとでんしゃでりょこうします",
+      "romaji": "watashi wa natsuyasumi に kazoku と densha で ryokou shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "旅行",
+          "kana": "りょこう"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "62",
+      "chinese": "我暑假和家人坐电车快乐地旅行。",
+      "japanese": "私は夏休みに家族と電車で楽しく旅行します",
+      "kana": "わたしはなつやすみにかぞくとでんしゃでたのしくりょこうします",
+      "romaji": "watashi wa natsuyasumi に kazoku と densha で tanoshiku ryokou shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "旅行",
+          "kana": "りょこう"
+        },
+        {
+          "text": "します",
+          "kana": "します"
+        }
+      ]
+    },
+    {
+      "id": "63",
+      "chinese": "我暑假和家人坐电车快乐地去美丽的大海。",
+      "japanese": "私は夏休みに家族と電車で楽しくきれいな海へ行きます",
+      "kana": "わたしはなつやすみにかぞくとでんしゃでたのしくきれいなうみへいきます",
+      "romaji": "watashi wa natsuyasumi に kazoku と densha で tanoshiku kirei な umi e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "きれい",
+          "kana": "きれい"
+        },
+        {
+          "text": "な",
+          "kana": "な"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "64",
+      "chinese": "我暑假和家人坐电车快乐地去又宽广又美丽的大海。",
+      "japanese": "私は夏休みに家族と電車で楽しく広くてきれいな海へ行きます",
+      "kana": "わたしはなつやすみにかぞくとでんしゃでたのしくひろくてきれいなうみへいきます",
+      "romaji": "watashi wa natsuyasumi に kazoku と densha で tanoshiku hirokute kirei な umi e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "広くて",
+          "kana": "ひろくて"
+        },
+        {
+          "text": "きれい",
+          "kana": "きれい"
+        },
+        {
+          "text": "な",
+          "kana": "な"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "65",
+      "chinese": "我暑假和家人坐电车快乐地去非常宽广又美丽的大海。",
+      "japanese": "私は夏休みに家族と電車で楽しくとても広くてきれいな海へ行きます",
+      "kana": "わたしはなつやすみにかぞくとでんしゃでたのしくとてもひろくてきれいなうみへいきます",
+      "romaji": "watashi wa natsuyasumi に kazoku と densha で tanoshiku totemo hirokute kirei な umi e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "とても",
+          "kana": "とても"
+        },
+        {
+          "text": "広くて",
+          "kana": "ひろくて"
+        },
+        {
+          "text": "きれい",
+          "kana": "きれい"
+        },
+        {
+          "text": "な",
+          "kana": "な"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "66",
+      "chinese": "我暑假和家人坐电车去非常宽广又美丽的大海，快乐地待一个星期。",
+      "japanese": "私は夏休みに家族と電車で楽しくとても広くてきれいな海へ一週間行きます",
+      "kana": "わたしはなつやすみにかぞくとでんしゃでたのしくとてもひろくてきれいなうみへいっしゅうかんいきます",
+      "romaji": "watashi wa natsuyasumi に kazoku と densha で tanoshiku totemo hirokute kirei な umi e isshuukan ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "夏休み",
+          "kana": "なつやすみ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "家族",
+          "kana": "かぞく"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "楽しく",
+          "kana": "たのしく"
+        },
+        {
+          "text": "とても",
+          "kana": "とても"
+        },
+        {
+          "text": "広くて",
+          "kana": "ひろくて"
+        },
+        {
+          "text": "きれい",
+          "kana": "きれい"
+        },
+        {
+          "text": "な",
+          "kana": "な"
+        },
+        {
+          "text": "海",
+          "kana": "うみ"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "一週間",
+          "kana": "いっしゅうかん"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    }
+  ]
+}

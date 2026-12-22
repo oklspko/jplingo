@@ -1,0 +1,1671 @@
+{
+  "id": "jp-grow-11",
+  "coursePackId": "jp-growing",
+  "title": "早晨的一天",
+  "order": 11,
+  "statements": [
+    {
+      "id": "01",
+      "chinese": "我",
+      "japanese": "私",
+      "kana": "わたし",
+      "romaji": "watashi",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "chinese": "每天早上",
+      "japanese": "毎朝",
+      "kana": "まいあさ",
+      "romaji": "maiasa",
+      "tokens": [
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "chinese": "六点",
+      "japanese": "六時",
+      "kana": "ろくじ",
+      "romaji": "rokuji",
+      "tokens": [
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "chinese": "起床",
+      "japanese": "起きます",
+      "kana": "おきます",
+      "romaji": "okimasu",
+      "tokens": [
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "chinese": "起床（连接形）",
+      "japanese": "起きて",
+      "kana": "おきて",
+      "romaji": "okite",
+      "tokens": [
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "chinese": "脸",
+      "japanese": "顔",
+      "kana": "かお",
+      "romaji": "kao",
+      "tokens": [
+        {
+          "text": "顔",
+          "kana": "かお"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "chinese": "洗",
+      "japanese": "洗います",
+      "kana": "あらいます",
+      "romaji": "araimasu",
+      "tokens": [
+        {
+          "text": "洗います",
+          "kana": "あらいます"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "chinese": "洗（连接形）",
+      "japanese": "洗って",
+      "kana": "あらって",
+      "romaji": "aratte",
+      "tokens": [
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "chinese": "牙齿",
+      "japanese": "歯",
+      "kana": "は",
+      "romaji": "ha",
+      "tokens": [
+        {
+          "text": "歯",
+          "kana": "は"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "chinese": "刷",
+      "japanese": "磨きます",
+      "kana": "みがきます",
+      "romaji": "migakimasu",
+      "tokens": [
+        {
+          "text": "磨きます",
+          "kana": "みがきます"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "chinese": "刷（连接形）",
+      "japanese": "磨いて",
+      "kana": "みがいて",
+      "romaji": "migaite",
+      "tokens": [
+        {
+          "text": "磨いて",
+          "kana": "みがいて"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "chinese": "早饭",
+      "japanese": "朝ご飯",
+      "kana": "あさごはん",
+      "romaji": "asagohan",
+      "tokens": [
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "chinese": "吃",
+      "japanese": "食べます",
+      "kana": "たべます",
+      "romaji": "tabemasu",
+      "tokens": [
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "chinese": "吃（连接形）",
+      "japanese": "食べて",
+      "kana": "たべて",
+      "romaji": "tabete",
+      "tokens": [
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "chinese": "学校",
+      "japanese": "学校",
+      "kana": "がっこう",
+      "romaji": "gakkou",
+      "tokens": [
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "chinese": "去",
+      "japanese": "行きます",
+      "kana": "いきます",
+      "romaji": "ikimasu",
+      "tokens": [
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "chinese": "去（连接形）",
+      "japanese": "行って",
+      "kana": "いって",
+      "romaji": "itte",
+      "tokens": [
+        {
+          "text": "行って",
+          "kana": "いって"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "chinese": "朋友",
+      "japanese": "友達",
+      "kana": "ともだち",
+      "romaji": "tomodachi",
+      "tokens": [
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "chinese": "见面",
+      "japanese": "会います",
+      "kana": "あいます",
+      "romaji": "aimasu",
+      "tokens": [
+        {
+          "text": "会います",
+          "kana": "あいます"
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "chinese": "见面（连接形）",
+      "japanese": "会って",
+      "kana": "あって",
+      "romaji": "atte",
+      "tokens": [
+        {
+          "text": "会って",
+          "kana": "あって"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "chinese": "一起",
+      "japanese": "一緒に",
+      "kana": "いっしょに",
+      "romaji": "isshoni",
+      "tokens": [
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "chinese": "走",
+      "japanese": "歩きます",
+      "kana": "あるきます",
+      "romaji": "arukimasu",
+      "tokens": [
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "chinese": "走（连接形）",
+      "japanese": "歩いて",
+      "kana": "あるいて",
+      "romaji": "aruite",
+      "tokens": [
+        {
+          "text": "歩いて",
+          "kana": "あるいて"
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "chinese": "教室",
+      "japanese": "教室",
+      "kana": "きょうしつ",
+      "romaji": "kyoushitsu",
+      "tokens": [
+        {
+          "text": "教室",
+          "kana": "きょうしつ"
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "chinese": "进入",
+      "japanese": "入ります",
+      "kana": "はいります",
+      "romaji": "hairimasu",
+      "tokens": [
+        {
+          "text": "入ります",
+          "kana": "はいります"
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "chinese": "进入（连接形）",
+      "japanese": "入って",
+      "kana": "はいって",
+      "romaji": "haitte",
+      "tokens": [
+        {
+          "text": "入って",
+          "kana": "はいって"
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "chinese": "学习",
+      "japanese": "勉強します",
+      "kana": "べんきょうします",
+      "romaji": "benkyou shimasu",
+      "tokens": [
+        {
+          "text": "勉強します",
+          "kana": "べんきょうします"
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "chinese": "电车",
+      "japanese": "電車",
+      "kana": "でんしゃ",
+      "romaji": "densha",
+      "tokens": [
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "chinese": "车站",
+      "japanese": "駅",
+      "kana": "えき",
+      "romaji": "eki",
+      "tokens": [
+        {
+          "text": "駅",
+          "kana": "えき"
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "chinese": "乘坐",
+      "japanese": "乗ります",
+      "kana": "のります",
+      "romaji": "norimasu",
+      "tokens": [
+        {
+          "text": "乗ります",
+          "kana": "のります"
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "chinese": "乘坐（连接形）",
+      "japanese": "乗って",
+      "kana": "のって",
+      "romaji": "notte",
+      "tokens": [
+        {
+          "text": "乗って",
+          "kana": "のって"
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "chinese": "下车",
+      "japanese": "降ります",
+      "kana": "おります",
+      "romaji": "orimasu",
+      "tokens": [
+        {
+          "text": "降ります",
+          "kana": "おります"
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "chinese": "下车（连接形）",
+      "japanese": "降りて",
+      "kana": "おりて",
+      "romaji": "orite",
+      "tokens": [
+        {
+          "text": "降りて",
+          "kana": "おりて"
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "chinese": "到达",
+      "japanese": "着きます",
+      "kana": "つきます",
+      "romaji": "tsukimasu",
+      "tokens": [
+        {
+          "text": "着きます",
+          "kana": "つきます"
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "chinese": "到达（连接形）",
+      "japanese": "着いて",
+      "kana": "ついて",
+      "romaji": "tsuite",
+      "tokens": [
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "chinese": "早的",
+      "japanese": "早い",
+      "kana": "はやい",
+      "romaji": "hayai",
+      "tokens": [
+        {
+          "text": "早い",
+          "kana": "はやい"
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "chinese": "早（副词）",
+      "japanese": "早く",
+      "kana": "はやく",
+      "romaji": "hayaku",
+      "tokens": [
+        {
+          "text": "早く",
+          "kana": "はやく"
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "chinese": "我起床。",
+      "japanese": "私は起きます",
+      "kana": "わたしはおきます",
+      "romaji": "watashi wa okimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "chinese": "我每天早上起床。",
+      "japanese": "私は毎朝起きます",
+      "kana": "わたしはまいあさおきます",
+      "romaji": "watashi wa maiasa okimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "chinese": "我每天早上早早起床。",
+      "japanese": "私は毎朝早く起きます",
+      "kana": "わたしはまいあさはやくおきます",
+      "romaji": "watashi wa maiasa hayaku okimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "早く",
+          "kana": "はやく"
+        },
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "chinese": "我每天早上六点起床。",
+      "japanese": "私は毎朝六時に起きます",
+      "kana": "わたしはまいあさろくじにおきます",
+      "romaji": "watashi wa maiasa rokuji に okimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きます",
+          "kana": "おきます"
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "chinese": "我坐早班的电车。",
+      "japanese": "私は早い電車に乗ります",
+      "kana": "わたしははやいでんしゃにのります",
+      "romaji": "watashi wa hayai densha に norimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "早い",
+          "kana": "はやい"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "乗ります",
+          "kana": "のります"
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "chinese": "我早早到达学校。",
+      "japanese": "私は早く学校に着きます",
+      "kana": "わたしははやくがっこうにつきます",
+      "romaji": "watashi wa hayaku gakkou に tsukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "早く",
+          "kana": "はやく"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着きます",
+          "kana": "つきます"
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "chinese": "我在车站下车。",
+      "japanese": "私は駅で電車を降ります",
+      "kana": "わたしはえきででんしゃをおります",
+      "romaji": "watashi wa eki で densha を orimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "駅",
+          "kana": "えき"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "降ります",
+          "kana": "おります"
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "chinese": "我坐电车去学校。",
+      "japanese": "私は電車に乗って学校へ行きます",
+      "kana": "わたしはでんしゃにのってがっこうへいきます",
+      "romaji": "watashi wa densha に notte gakkou e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "乗って",
+          "kana": "のって"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "chinese": "我在车站下车然后走。",
+      "japanese": "私は駅で電車を降りて歩きます",
+      "kana": "わたしはえきででんしゃをおりてあるきます",
+      "romaji": "watashi wa eki で densha を orite arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "駅",
+          "kana": "えき"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "電車",
+          "kana": "でんしゃ"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "降りて",
+          "kana": "おりて"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "chinese": "我到达学校后见朋友。",
+      "japanese": "私は学校に着いて友達に会います",
+      "kana": "わたしはがっこうについてともだちにあいます",
+      "romaji": "watashi wa gakkou に tsuite tomodachi に aimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "着いて",
+          "kana": "ついて"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "会います",
+          "kana": "あいます"
+        }
+      ]
+    },
+    {
+      "id": "48",
+      "chinese": "我吃完早饭后刷牙。",
+      "japanese": "私は朝ご飯を食べて歯を磨きます",
+      "kana": "わたしはあさごはんをたべてはをみがきます",
+      "romaji": "watashi wa asagohan を tabete ha を migakimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨きます",
+          "kana": "みがきます"
+        }
+      ]
+    },
+    {
+      "id": "49",
+      "chinese": "我和朋友一起在教室里学习。",
+      "japanese": "私は友達と一緒に教室で勉強します",
+      "kana": "わたしはともだちといっしょにきょうしつでべんきょうします",
+      "romaji": "watashi wa tomodachi と isshoni kyoushitsu で benkyou shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "と",
+          "kana": "と"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "教室",
+          "kana": "きょうしつ"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "勉強します",
+          "kana": "べんきょうします"
+        }
+      ]
+    },
+    {
+      "id": "50",
+      "chinese": "我每天早上六点起床，然后洗脸。",
+      "japanese": "私は毎朝六時に起きて顔を洗います",
+      "kana": "わたしはまいあさろくじにおきてかおをあらいます",
+      "romaji": "watashi wa maiasa rokuji に okite kao を araimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗います",
+          "kana": "あらいます"
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "chinese": "我在车站见到朋友后一起走。",
+      "japanese": "私は駅で友達に会って一緒に歩きます",
+      "kana": "わたしはえきでともだちにあっていっしょにあるきます",
+      "romaji": "watashi wa eki で tomodachi に atte isshoni arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "駅",
+          "kana": "えき"
+        },
+        {
+          "text": "で",
+          "kana": "で"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "会って",
+          "kana": "あって"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "52",
+      "chinese": "我每天早上六点起床吃早饭。",
+      "japanese": "私は毎朝六時に起きて朝ご飯を食べます",
+      "kana": "わたしはまいあさろくじにおきてあさごはんをたべます",
+      "romaji": "watashi wa maiasa rokuji に okite asagohan を tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "53",
+      "chinese": "我每天早上六点起床，洗脸，然后刷牙。",
+      "japanese": "私は毎朝六時に起きて顔を洗って歯を磨きます",
+      "kana": "わたしはまいあさろくじにおきてかおをあらってはをみがきます",
+      "romaji": "watashi wa maiasa rokuji に okite kao を aratte ha を migakimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨きます",
+          "kana": "みがきます"
+        }
+      ]
+    },
+    {
+      "id": "54",
+      "chinese": "我每天早上六点起床、洗脸、刷牙，然后吃早饭。",
+      "japanese": "私は毎朝六時に起きて顔を洗って歯を磨いて朝ご飯を食べます",
+      "kana": "わたしはまいあさろくじにおきてかおをあらってはをみがいてあさごはんをたべます",
+      "romaji": "watashi wa maiasa rokuji に okite kao を aratte ha を migaite asagohan を tabemasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨いて",
+          "kana": "みがいて"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べます",
+          "kana": "たべます"
+        }
+      ]
+    },
+    {
+      "id": "55",
+      "chinese": "……吃完早饭去学校。",
+      "japanese": "私は毎朝六時に起きて顔を洗って歯を磨いて朝ご飯を食べて学校へ行きます",
+      "kana": "わたしはまいあさろくじにおきてかおをあらってはをみがいてあさごはんをたべてがっこうへいきます",
+      "romaji": "watashi wa maiasa rokuji に okite kao を aratte ha を migaite asagohan を tabete gakkou e ikimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨いて",
+          "kana": "みがいて"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行きます",
+          "kana": "いきます"
+        }
+      ]
+    },
+    {
+      "id": "56",
+      "chinese": "……去学校后见朋友。",
+      "japanese": "私は毎朝六時に起きて顔を洗って歯を磨いて朝ご飯を食べて学校へ行って友達に会います",
+      "kana": "わたしはまいあさろくじにおきてかおをあらってはをみがいてあさごはんをたべてがっこうへいってともだちにあいます",
+      "romaji": "watashi wa maiasa rokuji に okite kao を aratte ha を migaite asagohan を tabete gakkou e itte tomodachi に aimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨いて",
+          "kana": "みがいて"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "会います",
+          "kana": "あいます"
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "chinese": "……见到朋友后一起走。",
+      "japanese": "私は毎朝六時に起きて顔を洗って歯を磨いて朝ご飯を食べて学校へ行って友達に会って一緒に歩きます",
+      "kana": "わたしはまいあさろくじにおきてかおをあらってはをみがいてあさごはんをたべてがっこうへいってともだちにあっていっしょにあるきます",
+      "romaji": "watashi wa maiasa rokuji に okite kao を aratte ha を migaite asagohan を tabete gakkou e itte tomodachi に atte isshoni arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨いて",
+          "kana": "みがいて"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "会って",
+          "kana": "あって"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "58",
+      "chinese": "……一起走进教室。",
+      "japanese": "私は毎朝六時に起きて顔を洗って歯を磨いて朝ご飯を食べて学校へ行って友達に会って一緒に歩いて教室に入ります",
+      "kana": "わたしはまいあさろくじにおきてかおをあらってはをみがいてあさごはんをたべてがっこうへいってともだちにあっていっしょにあるいてきょうしつにはいります",
+      "romaji": "watashi wa maiasa rokuji に okite kao を aratte ha を migaite asagohan を tabete gakkou e itte tomodachi に atte isshoni aruite kyoushitsu に hairimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨いて",
+          "kana": "みがいて"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "会って",
+          "kana": "あって"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "歩いて",
+          "kana": "あるいて"
+        },
+        {
+          "text": "教室",
+          "kana": "きょうしつ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "入ります",
+          "kana": "はいります"
+        }
+      ]
+    },
+    {
+      "id": "59",
+      "chinese": "我每天早上六点起床、洗脸、刷牙、吃早饭去学校、见到朋友一起走进教室，然后学习。",
+      "japanese": "私は毎朝六時に起きて顔を洗って歯を磨いて朝ご飯を食べて学校へ行って友達に会って一緒に歩いて教室に入って勉強します",
+      "kana": "わたしはまいあさろくじにおきてかおをあらってはをみがいてあさごはんをたべてがっこうへいってともだちにあっていっしょにあるいてきょうしつにはいってべんきょうします",
+      "romaji": "watashi wa maiasa rokuji に okite kao を aratte ha を migaite asagohan を tabete gakkou e itte tomodachi に atte isshoni aruite kyoushitsu に haitte benkyou shimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "毎朝",
+          "kana": "まいあさ"
+        },
+        {
+          "text": "六時",
+          "kana": "ろくじ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "起きて",
+          "kana": "おきて"
+        },
+        {
+          "text": "顔",
+          "kana": "かお"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "洗って",
+          "kana": "あらって"
+        },
+        {
+          "text": "歯",
+          "kana": "は"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "磨いて",
+          "kana": "みがいて"
+        },
+        {
+          "text": "朝ご飯",
+          "kana": "あさごはん"
+        },
+        {
+          "text": "を",
+          "kana": "を"
+        },
+        {
+          "text": "食べて",
+          "kana": "たべて"
+        },
+        {
+          "text": "学校",
+          "kana": "がっこう"
+        },
+        {
+          "text": "へ",
+          "kana": "へ"
+        },
+        {
+          "text": "行って",
+          "kana": "いって"
+        },
+        {
+          "text": "友達",
+          "kana": "ともだち"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "会って",
+          "kana": "あって"
+        },
+        {
+          "text": "一緒に",
+          "kana": "いっしょに"
+        },
+        {
+          "text": "歩いて",
+          "kana": "あるいて"
+        },
+        {
+          "text": "教室",
+          "kana": "きょうしつ"
+        },
+        {
+          "text": "に",
+          "kana": "に"
+        },
+        {
+          "text": "入って",
+          "kana": "はいって"
+        },
+        {
+          "text": "勉強します",
+          "kana": "べんきょうします"
+        }
+      ]
+    }
+  ]
+}
