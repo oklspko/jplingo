@@ -85,6 +85,7 @@
             @compositionstart="isComposing = true"
             @compositionend="isComposing = false"
             @input="onInput"
+            @beforeinput="onBeforeInput"
           />
         </div>
 
@@ -602,6 +603,14 @@ function handleKeydown(e: KeyboardEvent) {
     return;
   }
   input.handleKeyboardInput(e, () => submitAnswer());
+}
+
+// 移动端输入法可能不触发可识别的 keydown（code 为 Unidentified）：
+// 用 beforeinput 兜住「空位退格回删」；当前词有字时 handleBackspace 返回 false，交给浏览器正常删。
+function onBeforeInput(e: Event) {
+  const ie = e as InputEvent;
+  if (ie.inputType !== "deleteContentBackward" && ie.inputType !== "deleteWordBackward") return;
+  if (input.handleBackspace()) e.preventDefault();
 }
 
 // 隐藏输入框的 DOM 值 → 活动意群。空格命令被消费后必须调用：

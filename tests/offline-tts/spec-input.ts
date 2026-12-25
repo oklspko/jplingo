@@ -52,6 +52,19 @@ function pressSpace(machine: Machine, submit?: () => void) {
   return machine.applyTypedInput(machine.inputValue.value + " ", submit);
 }
 
+function pressBackspace(machine: Machine) {
+  const e = {
+    code: "Backspace",
+    key: "Backspace",
+    prevented: false,
+    preventDefault() {
+      this.prevented = true;
+    },
+  };
+  machine.handleKeyboardInput(e as unknown as KeyboardEvent, () => {});
+  return e;
+}
+
 // 逐词填完（中间用空格的命令前进，不触发提交）。
 function typeWords(machine: Machine, parts: string[]) {
   parts.forEach((part, i) => {
@@ -267,7 +280,7 @@ async function main() {
     eq("整句内容完整", machine.userInputWords.map((w) => w.userInput), ["わたし", "は", "いぬ", "が", "すき"]);
   }
 
-  console.log("\n[11] 回归·问题2：答错后用退格进入修复、改对后再用空格提交");
+  console.log("\n[11] 答错后必须先按空格才进入修复；退格/字母不自动跳转");
   {
     const { machine } = makeInput(TOKENS5);
     machine.initialize();
@@ -277,24 +290,65 @@ async function main() {
     typeWords(machine, ["わたし", "は", "ねこ", "が", "すき"]);
     pressSpace(machine, submit); // 判错，进入 Fix
     eq("判错", wrong, 1);
-    machine.handleKeyboardInput({ code: "Backspace", preventDefault() {} } as KeyboardEvent, submit);
-    eq("退格进入 Fix_Input 并清空第一个错词", [machine.isFixInputMode(), machine.getActiveIndex(), machine.userInputWords[2].userInput], [true, 2, ""]);
+    eq(
+      "提交错误后停在 Fix：无活动错词、原输入保留",
+      [machine.isFixMode(), machine.isFixInputMode(), machine.getActiveIndex(), machine.userInputWords[2].userInput],
+      [true, false, -1, "ねこ"],
+    );
+
+    const bs = {
+      code: "Backspace",
+      key: "Backspace",
+      prevented: false,
+      preventDefault() {
+        this.prevented = true;
+      },
+    };
+    machine.handleKeyboardInput(bs as unknown as KeyboardEvent, submit);
+    eq("Fix 下退格不自动跳转", [machine.isFixInputMode(), machine.getActiveIndex(), machine.userInputWords[2].userInput], [false, -1, "ねこ"]);
+    eq("Fix 下退格不被消费（空输入框默认退格无效果）", bs.prevented, false);
+
+    const letter = {
+      code: "KeyA",
+      key: "a",
+      ctrlKey: false,
+      metaKey: false,
+      altKey: false,
+      prevented: false,
+      preventDefault() {
+        this.prevented = true;
+      },
+    };
+    machine.handleKeyboardInput(letter as unknown as KeyboardEvent, submit);
+    eq("Fix 下字母键不自动跳转、不写入", [machine.getActiveIndex(), machine.userInputWords[2].userInput], [-1, "ねこ"]);
+    eq("Fix 下可打印字母不落字（preventDefault）", letter.prevented, true);
+
+    pressSpace(machine, submit); // 现在用户主动按空格
+    eq("按空格后才进入第一个错词并清空", [machine.isFixInputMode(), machine.getActiveIndex(), machine.userInputWords[2].userInput], [true, 2, ""]);
     machine.applyTypedInput("いぬ");
     pressSpace(machine, submit);
-    eq("退格修复后按空格提交成功", correct, 1);
+    eq("按空格进入修复后改对，再用空格提交成功", correct, 1);
     eq("没有再次判错", wrong, 1);
   }
 
-  console.log("\n[12] 回归·问题2（手机无 keydown 的情况）：Fix 模式下直接敲字也进入修复并保留首字");
+  console.log("\n[12] 手机无 keydown：答错后直接敲字不自动跳转；按空格才进入第一个错词");
   {
     const { machine } = makeInput();
     machine.initialize();
-    typeWords(machine, ["わたし", "は", "ねこ"]);
-    machine.submitAnswer(); // 判错，进入 Fix，expect いぬ
-    machine.applyTypedInput("い");
-    eq("直接敲字进入 Fix_Input", machine.isFixInputMode(), true);
-    eq("下划线锁到第一个错词", machine.getActiveIndex(), 2);
-    eq("敲的字成为错词的开头", machine.userInputWords[2].userInput, "い");
+    typeWords(machine, ["わたし", "は", "ねこ"]); // 词 2 错（应 いぬ）
+    machine.submitAnswer(); // 判错，进入 Fix
+    eq(
+      "Fix 下 input 事件输入字母不跳转、不写入",
+      [machine.applyTypedInput("い"), machine.isFixMode(), machine.isFixInputMode(), machine.getActiveIndex(), machine.userInputWords[2].userInput],
+      [true, true, false, -1, "ねこ"],
+    );
+    eq("空 input 事件不触发跳转", machine.applyTypedInput(""), false);
+    eq("仍停在 Fix 且没有活动词", [machine.isFixMode(), machine.getActiveIndex()], [true, -1]);
+    // 手机按下空格（input 事件里带空格；空格前若有杂字也应丢弃，严格先空格）
+    eq("含空格的 input 事件才进入修复", machine.applyTypedInput("い "), true);
+    eq("进入 Fix_Input 并清空第一个错词（前面的杂字不带入）", [machine.isFixInputMode(), machine.getActiveIndex(), machine.userInputWords[2].userInput], [true, 2, ""]);
+    machine.applyTypedInput("いぬ");
+    eq("进入修复后正常写字", machine.userInputWords[2].userInput, "いぬ");
   }
 
   console.log("\n[13] Input 模式：空/未完成的意群可以按空格跳过，最后一个意群的空格才提交");
@@ -346,6 +400,54 @@ async function main() {
     machine.handleKeyboardInput(submitSpace, submit);
     eq("Fix_Input 下空格被 preventDefault", submitSpace.prevented, true);
     eq("改对后空格提交成功", [correct, wrong], [1, 1]);
+  }
+
+  console.log("\n[15] 退格回删：正常 Input 当前空位按退格 → 回上一个有内容的词并删末字");
+  {
+    const { machine, getCursor } = makeInput(TOKENS5);
+    machine.initialize();
+    machine.setActiveWordInput("ねこ");
+    pressSpace(machine); // 词 1（空）
+    pressSpace(machine); // 词 2（空）
+    eq("当前在第三个空位", machine.getActiveIndex(), 2);
+    const e = pressBackspace(machine);
+    eq("退格被状态机消费（preventDefault）", e.prevented, true);
+    eq("回跳到最近一个非空词（词 0）", machine.getActiveIndex(), 0);
+    eq("上一个词末字被删掉", machine.userInputWords[0].userInput, "ね");
+    await new Promise((r) => setTimeout(r, 0));
+    eq("光标恢复到回删后的词末尾", getCursor(), 1);
+    eq("中间跳过的空词没有被写入", [machine.userInputWords[1].userInput, machine.userInputWords[2].userInput], ["", ""]);
+
+    // 当前词还有内容时不能抢浏览器默认删除
+    const current = makeInput(TOKENS5);
+    current.machine.initialize();
+    current.machine.setActiveWordInput("ねこ");
+    const keep = pressBackspace(current.machine);
+    eq("当前词有内容：不 preventDefault，交给浏览器正常删", keep.prevented, false);
+    eq("状态机不直接改内容（等 input 事件同步）", current.machine.userInputWords[0].userInput, "ねこ");
+  }
+
+  console.log("\n[16] 退格回删：Fix_Input 回到上一个错词并删其末字 + 高亮状态同步");
+  {
+    const { machine } = makeInput(TOKENS5);
+    machine.initialize();
+    let wrong = 0;
+    const submit = () => machine.submitAnswer(() => {}, () => wrong++);
+    typeWords(machine, ["わたし", "は", "ねこ", "が", "にわ"]); // 词 2、4 错
+    pressSpace(machine, submit); // 判错
+    eq("判错", wrong, 1);
+    pressSpace(machine, submit); // Fix → 进入第一个错词（词 2）
+    eq("当前修复中错词同时 incorrect 且 isActive（页面显示蓝色 editing 下划线）",
+      [machine.userInputWords[2].incorrect, machine.userInputWords[2].isActive], [true, true]);
+    machine.applyTypedInput("いぬ"); // 改对词 2
+    pressSpace(machine, submit); // 跳到下一个错词（词 4）并清空
+    eq("已跳到最后一个错词（词 4）", [machine.getActiveIndex(), machine.userInputWords[4].userInput], [4, ""]);
+    const e = pressBackspace(machine);
+    eq("空错词退格被消费", e.prevented, true);
+    eq("退回上一个错词（词 2）", machine.getActiveIndex(), 2);
+    eq("上一个错词末字被删（いぬ → い）", machine.userInputWords[2].userInput, "い");
+    eq("错词标记保持到重新提交", machine.userInputWords[2].incorrect, true);
+    eq("当前活动词确实是词 2", machine.userInputWords.filter((w) => w.isActive).map((w) => w.id), [2]);
   }
 
   const failed = results.filter((r) => !r.ok);

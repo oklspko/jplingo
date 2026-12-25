@@ -10,8 +10,10 @@
 //      el.value.endsWith(" ") 时才当空格命令：答错后修复中间错词，空格插在整串中间 →
 //      判断失效 → 多出一个空词槽、后面的词整体左移，改对了也没法用空格提交，只能点按钮。
 //   3. incorrect 只在 submit 时一次性标记，修复过程中保持不变（不实时推导）。
-//      修复沿用 Input / Fix / Fix_Input 状态机：Fix 下按任意键先进入修复并清空第一个错词，
-//      Fix_Input 下空格跳到下一个错词、最后一个错词的空格重新提交；当前词为空时退格回上一个错词。
+//      修复沿用 Input / Fix / Fix_Input 状态机：答错提交后进入 Fix，**不自动跳转**；
+//      必须先按空格才进入第一个错词（Fix_Input）；之后空格跳到下一个错词、最后一个错词空格重新提交。
+//      Fix 下自动跳转和按字母/退格直接进入修复都已关闭。
+//      Fix_Input 下当前词为空时退格回上一个错词并删其末字；正常 Input 下空位退格回上一个有内容的词并删末字。
 import { computed, nextTick, reactive, ref } from "vue";
 import type { JpToken } from "~/types/jp";
 import { checkToken } from "~/composables/jp/useJpRomaji";
@@ -85,6 +87,59 @@ export function useJpInput(options: JpInputOptions) {
     return activeIndex.value;
   }
 
+  /** 删掉某个词输入的最后一个字符（按 Unicode 码点，避免代理对截断）。 */
+  function deleteLastInputChar(word: JpInputWord) {
+    const chars = Array.from(word.userInput);
+    if (!chars.length) return;
+    chars.pop();
+    word.userInput = chars.join("");
+  }
+
+  /**
+   * Input 模式下当前空位按退格：
+   * 往左找最近一个还有内容的词，把下划线移回去并删掉它的末字；
+   * 如果前面全是空位，只把下划线退回上一个槽（没有可删内容）。
+   * 返回 true 表示已处理（调用方 preventDefault）。
+   */
+  function backspaceInInputMode(): boolean {
+    if (mode.value !== Mode.Input) return false;
+    const current = getActiveWord();
+    if (!current || current.userInput.length > 0) return false; // 有内容：交给浏览器正常删
+    const index = activeIndex.value;
+    for (let i = index - 1; i >= 0; i--) {
+      const previous = userInputWords[i];
+      if (previous.userInput.length > 0) {
+        setActiveWord(i);
+        deleteLastInputChar(previous);
+        restoreCursorNextTick();
+        return true;
+      }
+    }
+    if (index > 0) {
+      setActiveWord(index - 1);
+      restoreCursorNextTick();
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * 统一退格入口（桌面 keydown 与移动端 beforeinput 共用）：
+   *   - Fix：答错提交后不自动跳转，必须先按空格（退格直接忽略，返回 false）
+   *   - Fix_Input 当前修复词为空：回上一个错词并删掉它最后一个字符
+   *   - Input 当前空位为空：回上一个有内容的词并删末字
+   *   - 当前词有内容：返回 false，让浏览器/IME 正常删除一个字符
+   */
+  function handleBackspace(): boolean {
+    if (mode.value === Mode.Fix) return false;
+    if (mode.value === Mode.Fix_Input) {
+      if (!isEmptyOfCurrentEditWord()) return false;
+      void activePreviousIncorrectWord();
+      return true;
+    }
+    return backspaceInInputMode();
+  }
+
   // 把光标交回活动意群末尾（隐藏输入框里只有该意群的文本）。
   function restoreCursor() {
     options.setInputCursorPosition(inputValue.value.length);
@@ -114,23 +169,19 @@ export function useJpInput(options: JpInputOptions) {
   // 光标放末尾（DOM 里残留的空格不能写回模型）。
   function applyTypedInput(val: string, submit?: () => void): boolean {
     const spaceAt = val.indexOf(separator);
+    if (mode.value === Mode.Fix) {
+      // 答错提交后必须先按空格才进入第一个错词；空白/字母/杂字符一律不自动跳转。
+      if (val.length === 0) return false;
+      if (spaceAt >= 0) fixFirstIncorrectWord();
+      // 返回 true：页面把 DOM 里残留的非空格字符复位为空，不能带进错词
+      return true;
+    }
     if (spaceAt >= 0) {
-      const typed = val.slice(0, spaceAt);
-      if (mode.value === Mode.Fix) {
-        // 答错后第一下空格只负责进入修复，不能紧接着又按 Fix_Input 的空格再跳一次
-        fixFirstIncorrectWord();
-        if (typed) setActiveWordInput(typed);
-        return true;
-      }
       // 先把空格前的文本落到当前词（IME 可能与空格同一个 input 事件提交），再执行空格命令
+      const typed = val.slice(0, spaceAt);
       if (typed) setActiveWordInput(typed);
       handleSpace(submit);
       return true;
-    }
-    if (mode.value === Mode.Fix && val.length > 0) {
-      // 手机键盘的 keydown 常是 229 / Unidentified，没走 handleKeyboardInput 的 Fix 分支：
-      // 直接敲字也应进入修复，并把这串字当成该错词的开头（与桌面行为一致）。
-      fixFirstIncorrectWord();
     }
     setActiveWordInput(val);
     return false;
@@ -192,6 +243,8 @@ export function useJpInput(options: JpInputOptions) {
     if (!previous) return;
     currentEditWord = previous;
     setActiveWord(userInputWords.findIndex((w) => w.id === previous.id));
+    // 回到上一个错词时顺手删掉它的末字，符合「退格 = 往回删」的直觉
+    deleteLastInputChar(previous);
     await nextTick();
     restoreCursor();
   }
@@ -276,19 +329,20 @@ export function useJpInput(options: JpInputOptions) {
       return;
     }
 
-    // Fix 模式下按下任意键（含退格/字母）→ 定位第一个错误词并清空；
-    // 字母键不 preventDefault，直接上屏成为该词第一个字符。
-    if (mode.value === Mode.Fix) {
-      if (e.code === "Backspace") e.preventDefault();
-      fixFirstIncorrectWord();
+    // 退格：当前空位才能往回跳并删上一意群末字；当前词有内容时交给浏览器正常删除。
+    // 同时认 e.key，兼容个别 WebView 只给 key 不给 code 的情况。
+    if (e.code === "Backspace" || e.key === "Backspace") {
+      if (handleBackspace()) e.preventDefault();
       options.inputChangedCallback?.(e);
       return;
     }
 
-    // Fix_Input 模式下当前词为空时，退格 = 回到上一个错误词
-    if (mode.value === Mode.Fix_Input && e.code === "Backspace" && isEmptyOfCurrentEditWord()) {
-      e.preventDefault();
-      activePreviousIncorrectWord();
+    // Fix 模式：答错提交后不自动跳转，必须先按空格才进入第一个错词。
+    // 字母/粘贴等可打印输入在 Fix 下不落字；退格也已在上面的分支忽略。
+    if (mode.value === Mode.Fix) {
+      if (e.key && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+      }
       options.inputChangedCallback?.(e);
       return;
     }
@@ -305,6 +359,7 @@ export function useJpInput(options: JpInputOptions) {
     restoreCursor,
     submitAnswer,
     handleKeyboardInput,
+    handleBackspace,
     handleSpace,
     fixIncorrectWord,
     fixFirstIncorrectWord,
