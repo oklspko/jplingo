@@ -62,7 +62,7 @@ jobs:
       - name: Sync APK version from package.json
         run: node scripts/sync-apk-version.cjs
 
-      # 预生成音频（讯飞 mp3，约 72MB）不再进 APK：App 改用内置离线引擎发音。
+      # 预生成音频（Style-Bert-VITS2 合成的 mp3，约 72MB）不再进 APK：App 改用内置离线引擎发音。
       # 只从 APK 载荷里删，仓库与网页端（EdgeOne/自托管）仍保留这些 mp3。
       - name: Strip pre-generated audio from APK payload
         run: |

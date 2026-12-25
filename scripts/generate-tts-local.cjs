@@ -4,7 +4,7 @@
  *
  * 一次性把所有课程词/句的日语假名读音用本地 Style-Bert-VITS2 模型合成，
  * 转成 MP3 写到 public/audio/，并生成 public/audio/manifest.json。
- * 产出物与 generate-tts.cjs（讯飞版）完全一致，前端 useJpSound.ts 无需改动。
+ * 产出物 public/audio/*.mp3 + manifest.json（kana → 文件名）与前端 useJpSound.ts 完全兼容，前端无需改动。
  *
  * 前置：先在本机/GPU 服务器上把 Style-Bert-VITS2 的 server_fastapi.py 跑起来
  * （默认 http://127.0.0.1:5000），详见同目录 README-TTS-local.md。
@@ -71,25 +71,26 @@ async function listModels(baseUrl) {
 }
 
 // ---- 调 /voice 合成一句，返回 WAV 字节或错误 ----
+// 注意：Style-Bert-VITS2 的 server_fastapi.py 的 /voice 用的是 query 参数（GET/POST 均可），
+// 不是 JSON body —— 之前发 JSON 会 422 `text: Field required`（2026-12-25 修正）。
+// 参数名对照：旧脚本的 line_split → 新版叫 auto_split（是否按换行拆分后分别合成）。
 async function sbv2Tts(opts, text) {
-  const body = {
+  const q = new URLSearchParams({
     text,
-    model_id: opts.modelId,
-    speaker_id: opts.speakerId,
+    model_id: String(opts.modelId),
+    speaker_id: String(opts.speakerId),
     language: "JP",
-    sdp_ratio: opts.sdpRatio,
-    noise: opts.noise,
-    noisew: opts.noisew,
-    length: opts.length,
-    line_split: false,
-  };
+    sdp_ratio: String(opts.sdpRatio),
+    noise: String(opts.noise),
+    noisew: String(opts.noisew),
+    length: String(opts.length),
+    auto_split: "false",
+  });
 
   let res;
   try {
-    res = await fetch(base(opts.url) + "/voice", {
+    res = await fetch(base(opts.url) + "/voice?" + q.toString(), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
     });
   } catch (e) {
     return { ok: false, desc: "连接失败：" + e.message };
@@ -128,7 +129,7 @@ function wavToMp3(wavBuf, outFile) {
   }
 }
 
-// 遍历所有课程，按「去掉空白的 kana」去重，得到需要合成的读音集合（与讯飞版一致）
+// 遍历所有课程，按「去掉空白的 kana」去重，得到需要合成的读音集合
 function collectKeys() {
   const packsFile = path.join(COURSES_DIR, "course-packs.json");
   const packs = JSON.parse(fs.readFileSync(packsFile, "utf8")).coursePacks || [];

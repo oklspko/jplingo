@@ -59,7 +59,8 @@ Nuxt 3 日语学习应用：连词成句 + 语法词典 + 答题练习 + 离线�
   App 首次启动调 `installFromAssets()` 一次性拷到 `filesDir/tts-ja`（不联网）。「我的」页那个 123MB 下载入口保留为兜底，装好就不显示。
   `isReady()` 的语义要记牢：**`ready` 只表示 filesDir 里现在就能用**（`initTts()` 只从 filesDir 读模型），`bundled` 只是提示前端去拷贝一次；
   早期把 ready 写成 `downloaded || bundled`，结果新装机报 ready=true 但文件还不在 → 每次合成必失败。
-- **预生成音频不再进 APK**：CI 在 `cap sync` 之前 `rm -rf .output/public/audio`（讯飞 mp3，实测占 APK 71.8MB / 10625 个文件）。
+- **预生成音频不再进 APK**：CI 在 `cap sync` 之前 `rm -rf .output/public/audio`（Style-Bert-VITS2 本地合成的 mp3，实测占 APK 71.8MB / 10625 个文件）。
+- **预生成音频统一用本地 Style-Bert-VITS2**（v1.2.59 起，讯飞方案已清理）：`scripts/generate-tts-local.cjs`（本地服务 `http://127.0.0.1:5000`，用法见 `scripts/README-TTS-local.md`）；`public/audio/manifest.json` 是 `kana → md5(kana).mp3`。`--force` 全量重生成，默认跳过已有；`--test "こんにちは"` 试听。
   **仓库与网页端仍保留这些 mp3**（`public/audio/` 未删除），网页体验不变；APK 里 0 个音频文件，全靠内置引擎发音。
 - 原生插件 `android/app/src/main/java/com/jplingo/app/JpTtsPlugin.java`（Capacitor 名 `JpTts`，`MainActivity` 注册）：
   `isReady` / `installFromAssets`（内置模型拷进 filesDir）/ `installModel`（解压用户下载的 .tar.bz2，兜底路径）/
