@@ -711,6 +711,10 @@ function normalizeLines(pieces) {
     for (const [re, rep] of VOLATILE_RULES) s = s.replace(re, rep);
     s = s.replace(/\s+/g, " ").trim();
     if (!s) continue;
+    // 浏览器语音列表取决于本机安装的语音：本机 Edge 有 6 个日语语音，CI Chromium 0 个。
+    // 语音选项行与「当前可用日语语音 N 个」不参与快照对比（否则 /jp-me 永远因环境不同而红）。
+    s = s.replace(/当前可用日语语音\s*\d+\s*个/g, "当前可用日语语音 <N> 个");
+    if (/ - Japanese \(Japan\)$/.test(s)) continue;
     if (out[out.length - 1] !== s || s.length > 1) out.push(s);
   }
   // 去掉归一化后变成占位符堆叠的空壳行（例如只剩 <BUSY>）
@@ -719,6 +723,8 @@ function normalizeLines(pieces) {
 
 function fingerprint(data) {
   const tags = Object.entries(data.tagCounts || {})
+    // option 数量 = 1 个「自动」+ 7 个语速 + 本机日语语音数（环境相关），忽略
+    .filter(([k]) => k !== "option")
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => `${k}=${v}`)
     .join(" ");
