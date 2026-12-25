@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "安静（简体·现在·肯定）",
+      "chinese": "静か → 安静（简体·现在·肯定）",
       "japanese": "静かだ",
       "kana": "しずかだ",
       "romaji": "shizukada",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "精神好（简体·现在·否定）",
+      "chinese": "元気 → 精神好（简体·现在·否定）",
       "japanese": "元気ではない",
       "kana": "げんきではない",
       "romaji": "genkidehanai",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "空闲（简体·过去·肯定）",
+      "chinese": "暇 → 空闲（简体·过去·肯定）",
       "japanese": "暇だった",
       "kana": "ひまだった",
       "romaji": "himadatta",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "有名（简体·过去·否定）",
+      "chinese": "有名 → 有名（简体·过去·否定）",
       "japanese": "有名ではなかった",
       "kana": "ゆうめいではなかった",
       "romaji": "yuumeidehanakatta",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "热闹（敬体·现在·肯定）",
+      "chinese": "賑やか → 热闹（敬体·现在·肯定）",
       "japanese": "賑やかです",
       "kana": "にぎやかです",
       "romaji": "nigiyakadesu",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "亲切（敬体·现在·否定）",
+      "chinese": "親切 → 亲切（敬体·现在·否定）",
       "japanese": "親切ではありません",
       "kana": "しんせつではありません",
       "romaji": "shinsetsudehaarimasen",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "重要（敬体·过去·肯定）",
+      "chinese": "大切 → 重要（敬体·过去·肯定）",
       "japanese": "大切でした",
       "kana": "たいせつでした",
       "romaji": "taisetsudeshita",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "漂亮 / 干净（敬体·过去·否定）",
+      "chinese": "きれい → 漂亮 / 干净（敬体·过去·否定）",
       "japanese": "きれいではありませんでした",
       "kana": "きれいではありませんでした",
       "romaji": "kireidehaarimasendeshita",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "方便（简体·现在·肯定）",
+      "chinese": "便利 → 方便（简体·现在·肯定）",
       "japanese": "便利だ",
       "kana": "べんりだ",
       "romaji": "benrida",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "擅长（简体·现在·否定）",
+      "chinese": "上手 → 擅长（简体·现在·否定）",
       "japanese": "上手ではない",
       "kana": "じょうずではない",
       "romaji": "jiyouzudehanai",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "安静（简体·过去·肯定）",
+      "chinese": "静か → 安静（简体·过去·肯定）",
       "japanese": "静かだった",
       "kana": "しずかだった",
       "romaji": "shizukadatta",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "精神好（简体·过去·否定）",
+      "chinese": "元気 → 精神好（简体·过去·否定）",
       "japanese": "元気ではなかった",
       "kana": "げんきではなかった",
       "romaji": "genkidehanakatta",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "空闲（敬体·现在·肯定）",
+      "chinese": "暇 → 空闲（敬体·现在·肯定）",
       "japanese": "暇です",
       "kana": "ひまです",
       "romaji": "himadesu",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "有名（敬体·现在·否定）",
+      "chinese": "有名 → 有名（敬体·现在·否定）",
       "japanese": "有名ではありません",
       "kana": "ゆうめいではありません",
       "romaji": "yuumeidehaarimasen",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "热闹（敬体·过去·肯定）",
+      "chinese": "賑やか → 热闹（敬体·过去·肯定）",
       "japanese": "賑やかでした",
       "kana": "にぎやかでした",
       "romaji": "nigiyakadeshita",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "亲切（敬体·过去·否定）",
+      "chinese": "親切 → 亲切（敬体·过去·否定）",
       "japanese": "親切ではありませんでした",
       "kana": "しんせつではありませんでした",
       "romaji": "shinsetsudehaarimasendeshita",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "重要（简体·现在·肯定）",
+      "chinese": "大切 → 重要（简体·现在·肯定）",
       "japanese": "大切だ",
       "kana": "たいせつだ",
       "romaji": "taisetsuda",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "漂亮 / 干净（简体·现在·否定）",
+      "chinese": "きれい → 漂亮 / 干净（简体·现在·否定）",
       "japanese": "きれいではない",
       "kana": "きれいではない",
       "romaji": "kireidehanai",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "方便（简体·过去·肯定）",
+      "chinese": "便利 → 方便（简体·过去·肯定）",
       "japanese": "便利だった",
       "kana": "べんりだった",
       "romaji": "benridatta",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "擅长（简体·过去·否定）",
+      "chinese": "上手 → 擅长（简体·过去·否定）",
       "japanese": "上手ではなかった",
       "kana": "じょうずではなかった",
       "romaji": "jiyouzudehanakatta",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "安静（敬体·现在·肯定）",
+      "chinese": "静か → 安静（敬体·现在·肯定）",
       "japanese": "静かです",
       "kana": "しずかです",
       "romaji": "shizukadesu",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "精神好（敬体·现在·否定）",
+      "chinese": "元気 → 精神好（敬体·现在·否定）",
       "japanese": "元気ではありません",
       "kana": "げんきではありません",
       "romaji": "genkidehaarimasen",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "空闲（敬体·过去·肯定）",
+      "chinese": "暇 → 空闲（敬体·过去·肯定）",
       "japanese": "暇でした",
       "kana": "ひまでした",
       "romaji": "himadeshita",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "有名（敬体·过去·否定）",
+      "chinese": "有名 → 有名（敬体·过去·否定）",
       "japanese": "有名ではありませんでした",
       "kana": "ゆうめいではありませんでした",
       "romaji": "yuumeidehaarimasendeshita",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "热闹（简体·现在·肯定）",
+      "chinese": "賑やか → 热闹（简体·现在·肯定）",
       "japanese": "賑やかだ",
       "kana": "にぎやかだ",
       "romaji": "nigiyakada",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "亲切（简体·现在·否定）",
+      "chinese": "親切 → 亲切（简体·现在·否定）",
       "japanese": "親切ではない",
       "kana": "しんせつではない",
       "romaji": "shinsetsudehanai",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "重要（简体·过去·肯定）",
+      "chinese": "大切 → 重要（简体·过去·肯定）",
       "japanese": "大切だった",
       "kana": "たいせつだった",
       "romaji": "taisetsudatta",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "漂亮 / 干净（简体·过去·否定）",
+      "chinese": "きれい → 漂亮 / 干净（简体·过去·否定）",
       "japanese": "きれいではなかった",
       "kana": "きれいではなかった",
       "romaji": "kireidehanakatta",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "方便（敬体·现在·肯定）",
+      "chinese": "便利 → 方便（敬体·现在·肯定）",
       "japanese": "便利です",
       "kana": "べんりです",
       "romaji": "benridesu",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "擅长（敬体·现在·否定）",
+      "chinese": "上手 → 擅长（敬体·现在·否定）",
       "japanese": "上手ではありません",
       "kana": "じょうずではありません",
       "romaji": "jiyouzudehaarimasen",

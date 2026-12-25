@@ -1,7 +1,7 @@
 {
-  "version": "sha256:5efb9c95bdf29d45a01979f4118e4fdc",
+  "version": "sha256:38e45e9ca3a9eb4fdc723487db34b6e5",
   "base": "https://www.jplingo.cn",
-  "bytes": 7993723,
+  "bytes": 7994488,
   "files": [
     {
       "path": "courses/course-pack.json",
@@ -2320,18 +2320,18 @@
     },
     {
       "path": "courses/jp-transform/course-pack.json",
-      "size": 1071,
-      "sha256": "bbc84ba0858bd529ee40c3e1222943b859538e6d2bdfa26680bb853a1fb1324a"
+      "size": 1104,
+      "sha256": "0e640e280172f4e168a7d2e2824a10c8005df14c9c09ac13e3caab308b3918b7"
     },
     {
       "path": "courses/jp-transform/jp-tr-adj1-01.json",
-      "size": 9734,
-      "sha256": "4005afedc5467159cfbbfde04d8ad46ee0117c381862da0c599116e6b4008f85"
+      "size": 10127,
+      "sha256": "34cf2fdc9f1000adaef3b4c9a83ed42fdfab7d4c26a790714d800bf0bdfa214d"
     },
     {
       "path": "courses/jp-transform/jp-tr-adj2-01.json",
-      "size": 10224,
-      "sha256": "49a617d06eb5acc1e76e58a2f22ba85df4e715475bd3940ed71341f9ab993a9b"
+      "size": 10563,
+      "sha256": "ba4901c8cf33aebe568e1a2c233e07eb0891e97819fbff400bfe9b2c90d4809f"
     },
     {
       "path": "courses/jp-transform/jp-tr-noun-01.json",

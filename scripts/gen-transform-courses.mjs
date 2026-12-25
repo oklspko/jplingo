@@ -72,9 +72,12 @@ function shuffle(arr, seed) {
 
 // ============================================================
 // 三类谓语句课程：8 种变形全覆盖 + 词循环补足 30 题
+//   withDict = true（形容词）→ 提示先给「原型」再给释义：安い → 便宜（简体·现在·肯定）
+//   名词不用（名词的词本身就在释义里）；2026-12-25 按用户要求参照动词给形容词也加原型
 // ============================================================
-function buildPredicateCourse(words, conjFn, id, title, order) {
+function buildPredicateCourse(words, conjFn, id, title, order, { withDict = false } = {}) {
   const nForms = PRED_FORMS.length; // 8
+  const promptOf = (w, label) => (withDict ? `${w.dict} → ${w.chinese}（${label}）` : `${w.chinese}（${label}）`);
   const statements = [];
   const pool = shuffle(words, 777);
   let wi = 0;
@@ -84,9 +87,7 @@ function buildPredicateCourse(words, conjFn, id, title, order) {
     const w = pool[wi % pool.length];
     wi++;
     const r = conjFn(w.dict, w.kana, PRED_FORMS[f].key);
-    statements.push(
-      stmt(statements.length + 1, `${w.chinese}（${PRED_FORMS[f].label}）`, r.form, r.kana),
-    );
+    statements.push(stmt(statements.length + 1, promptOf(w, PRED_FORMS[f].label), r.form, r.kana));
   }
 
   // 第二步：词、变形继续循环补足 30 题（同课内词+变形组合不重复）
@@ -97,9 +98,7 @@ function buildPredicateCourse(words, conjFn, id, title, order) {
     const r = conjFn(w.dict, w.kana, PRED_FORMS[f % nForms].key);
     if (!seen.has(r.form)) {
       seen.add(r.form);
-      statements.push(
-        stmt(statements.length + 1, `${w.chinese}（${PRED_FORMS[f % nForms].label}）`, r.form, r.kana),
-      );
+      statements.push(stmt(statements.length + 1, promptOf(w, PRED_FORMS[f % nForms].label), r.form, r.kana));
     }
     wi++;
     f++;
@@ -146,8 +145,8 @@ function buildVerbCourse(course, order) {
 // ============================================================
 const courses = [];
 courses.push(buildPredicateCourse(SEED_NOUNS, conjugateNoun, "jp-tr-noun-01", "名词谓语句变形", 1));
-courses.push(buildPredicateCourse(SEED_A1, conjugateAdjI, "jp-tr-adj1-01", "一类形容词谓语句变形", 2));
-courses.push(buildPredicateCourse(SEED_A2, conjugateAdjNa, "jp-tr-adj2-01", "二类形容词谓语句变形", 3));
+courses.push(buildPredicateCourse(SEED_A1, conjugateAdjI, "jp-tr-adj1-01", "一类形容词谓语句变形", 2, { withDict: true }));
+courses.push(buildPredicateCourse(SEED_A2, conjugateAdjNa, "jp-tr-adj2-01", "二类形容词谓语句变形", 3, { withDict: true }));
 
 let verbOrder = 10;
 for (const course of VERB_COURSES) {
@@ -176,7 +175,7 @@ const pack = {
   level: "入门",
   description:
     "三类谓语句（名词 / 一类形容词 / 二类形容词）与动词变形专项。动词按变形种类分课，混合各类活用，自行区分，每课 30 题。" +
-    "每道动词题在释义前给出动词原型（辞书形）作参考，括号里的提示与名词谓语句同格式。" +
+    "每道动词题与形容词（一类・二类）题都在释义前给出原型（辞书形）作参考，括号里的提示与名词谓语句同格式。" +
     "敬体（ます形）课练 敬体·现在·肯定（ます）／敬体·现在·否定（ません）／敬体·过去·肯定（ました）／敬体·过去·否定（ませんでした）；" +
     "ない形课 = 简体否定（简体·现在·否定 ない／简体·过去·否定 なかった）；た形课 = 简体过去（简体·过去·肯定 た）。",
   courses: courseIds,

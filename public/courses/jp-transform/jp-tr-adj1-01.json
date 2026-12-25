@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "便宜（简体·现在·肯定）",
+      "chinese": "安い → 便宜（简体·现在·肯定）",
       "japanese": "安い",
       "kana": "やすい",
       "romaji": "yasui",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "大（简体·现在·否定）",
+      "chinese": "大きい → 大（简体·现在·否定）",
       "japanese": "大きくない",
       "kana": "おおきくない",
       "romaji": "ookikunai",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "新（简体·过去·肯定）",
+      "chinese": "新しい → 新（简体·过去·肯定）",
       "japanese": "新しかった",
       "kana": "あたらしかった",
       "romaji": "atarashikatta",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "有趣（简体·过去·否定）",
+      "chinese": "面白い → 有趣（简体·过去·否定）",
       "japanese": "面白くなかった",
       "kana": "おもしろくなかった",
       "romaji": "omoshirokunakatta",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "忙（敬体·现在·肯定）",
+      "chinese": "忙しい → 忙（敬体·现在·肯定）",
       "japanese": "忙しいです",
       "kana": "いそがしいです",
       "romaji": "isogashiidesu",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "小（敬体·现在·否定）",
+      "chinese": "小さい → 小（敬体·现在·否定）",
       "japanese": "小さくないです",
       "kana": "ちいさくないです",
       "romaji": "chiisakunaidesu",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "冷（敬体·过去·肯定）",
+      "chinese": "寒い → 冷（敬体·过去·肯定）",
       "japanese": "寒かったです",
       "kana": "さむかったです",
       "romaji": "samukattadesu",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "高 / 贵（敬体·过去·否定）",
+      "chinese": "高い → 高 / 贵（敬体·过去·否定）",
       "japanese": "高くなかったです",
       "kana": "たかくなかったです",
       "romaji": "takakunakattadesu",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "好吃（简体·现在·肯定）",
+      "chinese": "おいしい → 好吃（简体·现在·肯定）",
       "japanese": "おいしい",
       "kana": "おいしい",
       "romaji": "oishii",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "热（简体·现在·否定）",
+      "chinese": "暑い → 热（简体·现在·否定）",
       "japanese": "暑くない",
       "kana": "あつくない",
       "romaji": "atsukunai",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "便宜（简体·过去·肯定）",
+      "chinese": "安い → 便宜（简体·过去·肯定）",
       "japanese": "安かった",
       "kana": "やすかった",
       "romaji": "yasukatta",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "大（简体·过去·否定）",
+      "chinese": "大きい → 大（简体·过去·否定）",
       "japanese": "大きくなかった",
       "kana": "おおきくなかった",
       "romaji": "ookikunakatta",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "新（敬体·现在·肯定）",
+      "chinese": "新しい → 新（敬体·现在·肯定）",
       "japanese": "新しいです",
       "kana": "あたらしいです",
       "romaji": "atarashiidesu",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "有趣（敬体·现在·否定）",
+      "chinese": "面白い → 有趣（敬体·现在·否定）",
       "japanese": "面白くないです",
       "kana": "おもしろくないです",
       "romaji": "omoshirokunaidesu",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "忙（敬体·过去·肯定）",
+      "chinese": "忙しい → 忙（敬体·过去·肯定）",
       "japanese": "忙しかったです",
       "kana": "いそがしかったです",
       "romaji": "isogashikattadesu",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "小（敬体·过去·否定）",
+      "chinese": "小さい → 小（敬体·过去·否定）",
       "japanese": "小さくなかったです",
       "kana": "ちいさくなかったです",
       "romaji": "chiisakunakattadesu",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "冷（简体·现在·肯定）",
+      "chinese": "寒い → 冷（简体·现在·肯定）",
       "japanese": "寒い",
       "kana": "さむい",
       "romaji": "samui",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "高 / 贵（简体·现在·否定）",
+      "chinese": "高い → 高 / 贵（简体·现在·否定）",
       "japanese": "高くない",
       "kana": "たかくない",
       "romaji": "takakunai",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "好吃（简体·过去·肯定）",
+      "chinese": "おいしい → 好吃（简体·过去·肯定）",
       "japanese": "おいしかった",
       "kana": "おいしかった",
       "romaji": "oishikatta",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "热（简体·过去·否定）",
+      "chinese": "暑い → 热（简体·过去·否定）",
       "japanese": "暑くなかった",
       "kana": "あつくなかった",
       "romaji": "atsukunakatta",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "便宜（敬体·现在·肯定）",
+      "chinese": "安い → 便宜（敬体·现在·肯定）",
       "japanese": "安いです",
       "kana": "やすいです",
       "romaji": "yasuidesu",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "大（敬体·现在·否定）",
+      "chinese": "大きい → 大（敬体·现在·否定）",
       "japanese": "大きくないです",
       "kana": "おおきくないです",
       "romaji": "ookikunaidesu",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "新（敬体·过去·肯定）",
+      "chinese": "新しい → 新（敬体·过去·肯定）",
       "japanese": "新しかったです",
       "kana": "あたらしかったです",
       "romaji": "atarashikattadesu",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "有趣（敬体·过去·否定）",
+      "chinese": "面白い → 有趣（敬体·过去·否定）",
       "japanese": "面白くなかったです",
       "kana": "おもしろくなかったです",
       "romaji": "omoshirokunakattadesu",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "忙（简体·现在·肯定）",
+      "chinese": "忙しい → 忙（简体·现在·肯定）",
       "japanese": "忙しい",
       "kana": "いそがしい",
       "romaji": "isogashii",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "小（简体·现在·否定）",
+      "chinese": "小さい → 小（简体·现在·否定）",
       "japanese": "小さくない",
       "kana": "ちいさくない",
       "romaji": "chiisakunai",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "冷（简体·过去·肯定）",
+      "chinese": "寒い → 冷（简体·过去·肯定）",
       "japanese": "寒かった",
       "kana": "さむかった",
       "romaji": "samukatta",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "高 / 贵（简体·过去·否定）",
+      "chinese": "高い → 高 / 贵（简体·过去·否定）",
       "japanese": "高くなかった",
       "kana": "たかくなかった",
       "romaji": "takakunakatta",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "好吃（敬体·现在·肯定）",
+      "chinese": "おいしい → 好吃（敬体·现在·肯定）",
       "japanese": "おいしいです",
       "kana": "おいしいです",
       "romaji": "oishiidesu",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "热（敬体·现在·否定）",
+      "chinese": "暑い → 热（敬体·现在·否定）",
       "japanese": "暑くないです",
       "kana": "あつくないです",
       "romaji": "atsukunaidesu",

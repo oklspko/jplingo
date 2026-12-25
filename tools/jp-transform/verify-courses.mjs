@@ -34,7 +34,8 @@ function verbClassOf(dict) {
 }
 
 // ---- 谓语句课：8 种变形全覆盖 + 每条与引擎一致 ----
-function checkPredicateCourse(courseId, conjFn, words) {
+// withDict = true（形容词）：提示必须是「原型 → 释义（标签）」
+function checkPredicateCourse(courseId, conjFn, words, withDict = false) {
   const course = JSON.parse(
     fs.readFileSync(path.join(COURSES_DIR, `${courseId}.json`), "utf8"),
   );
@@ -66,6 +67,19 @@ function checkPredicateCourse(courseId, conjFn, words) {
     }
     const m = s.chinese.match(/（(.+?)）$/);
     if (m) labels.add(m[1]);
+    // 提示格式：形容词与动词一样带原型；名词保持「释义（标签）」
+    if (withDict) {
+      const pm = s.chinese.match(PROMPT_RE);
+      chk(`${courseId} 提示为「原型 → 释义（标签）」: ${s.chinese}`, !!pm);
+      if (pm) {
+        const w = words.find((x) => x.dict === pm[1]);
+        chk(`${courseId} 原型在词源表: ${pm[1]}`, !!w);
+        if (w) chk(`${courseId} 释义一致: ${s.chinese}`, pm[2] === w.chinese);
+        chk(`${courseId} 原型后带释义与标签: ${s.chinese}`, !!m && pm[3] === m[1]);
+      }
+    } else {
+      chk(`${courseId} 提示为「释义（标签）」: ${s.chinese}`, /^.+（.+?）$/.test(s.chinese));
+    }
   }
   for (const f of PRED_FORMS) {
     chk(`${courseId} 覆盖「${f.label}」`, labels.has(f.label));
@@ -142,8 +156,8 @@ function expected_form_ok(r, s) {
 // ---- 执行 ----
 console.log("== 谓语句课程 ==");
 checkPredicateCourse("jp-tr-noun-01", conjugateNoun, SEED_NOUNS);
-checkPredicateCourse("jp-tr-adj1-01", conjugateAdjI, SEED_A1);
-checkPredicateCourse("jp-tr-adj2-01", conjugateAdjNa, SEED_A2);
+checkPredicateCourse("jp-tr-adj1-01", conjugateAdjI, SEED_A1, true);
+checkPredicateCourse("jp-tr-adj2-01", conjugateAdjNa, SEED_A2, true);
 
 console.log("== 动词课程 ==");
 for (const id of pack.courses.filter((c) => c.startsWith("jp-tr-verb-"))) {
