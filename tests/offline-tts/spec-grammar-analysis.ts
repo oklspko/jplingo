@@ -31,12 +31,12 @@ function main() {
       }
       for (const t of BANNED) if (a.includes(t)) badTerms.push(`${p.id}:${t}`);
       for (const t of META) if (a.includes(t)) badMeta.push(`${p.id}:${t}`);
-      if (a.length < 120 || a.length > 900) badLen.push(`${p.id}(${a.length})`);
+      if (a.length < 300 || a.length > 800) badLen.push(`${p.id}(${a.length})`);
     }
     check("每条解析恰好 4 行且标签顺序为 构成/语境与时态/接续缘由/位置缘由", badLines.length === 0, badLines.slice(0, 8).join(", "));
     check("解析未使用禁用术语（用言/连体形/格助词/接续助词/终助词等）", badTerms.length === 0, badTerms.slice(0, 8).join(", "));
     check("解析没有夹带「本条实际讲的是/标题里的/输入里」等校勘口吻", badMeta.length === 0, badMeta.slice(0, 8).join(", "));
-    check("解析长度在 120–900 字之间", badLen.length === 0, badLen.slice(0, 8).join(", "));
+    check("解析长度在 300–800 字之间（深度版的约 1/3，保留核心）", badLen.length === 0, badLen.slice(0, 8).join(", "));
   }
 
   console.log("\n[2] 旧「详细解析」字段已移除；N5 仍不写解析");
