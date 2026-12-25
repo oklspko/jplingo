@@ -232,7 +232,7 @@ App 里的课程/词库数据来自打包资源，所以早期「改课程 = 重
 **原理**
 
 - `scripts/gen-data-manifest.cjs` 在每次构建前自动运行（`package.json` 的 `pregenerate` 钩子），
-  扫描 `public/courses/**` 与 `public/dict/words.json`，生成 `public/data/manifest.json`：
+  扫描 `public/courses/**`、`public/dict/words.json` 与 `public/dict/word-examples.json`，生成 `public/data/manifest.json`：
   `{ version: "sha256:<内容哈希>", generatedAt, files: [{ path, size, sha256 }] }`。
   版本是**内容哈希**，所以内容没改时版本不变（CI 里稳定，不会因为构建时间不同而误判）。
 - 这个清单同时打进 APK：App 知道自己「内置的数据是哪一版」，离线也能显示版本。

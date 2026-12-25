@@ -8,7 +8,8 @@
  *  - **文件级 diff**：App 只下载 sha256 与当前不同的文件，所以日常课程更新只传几百 KB。
  *  - 清单里只列「可以热更新的数据」，即：
  *      courses/**       课程包索引与每一课的 JSON
- *      dict/words.json  词库
+ *      dict/words.json         词库
+ *      dict/word-examples.json 词库卡片层的 Tatoeba 例句
  *    不含 audio/（App 走内置离线引擎，音频没进包）与 kuromoji 词典二进制（静态、体积大）。
  *  - 这个文件同时会打进 APK：App 用它知道「我内置的数据是哪一版」，离线也能显示版本。
  *
@@ -28,6 +29,7 @@ const DATA_DIRS = ["courses"];
 /** 额外单列的文件（相对 public/） */
 const DATA_FILES = [
   "dict/words.json",
+  "dict/word-examples.json",
   "data/grammar-points.json", // 语法条库（构建时由 gen-content-json.cjs 从 TS 模块导出）
   "data/grammar-reference.json", // 语法页各标签页的表格/清单数据
 ];

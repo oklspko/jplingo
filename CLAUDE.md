@@ -24,7 +24,7 @@ Nuxt 3 日语学习应用：连词成句 + 语法词典 + 答题练习 + 离线�
 
 ## 前端几处约定（2026-10-01 加）
 - **课程数据热更新（App 不重装更新课程）**：`scripts/gen-data-manifest.cjs`（`pregenerate` 钩子自动跑）扫描
-  `public/courses/**` + `public/dict/words.json` 生成 `public/data/manifest.json`，**版本 = 内容哈希**（内容不变版本不变，CI 稳定）、文件级 `sha256`。
+  `public/courses/**` + `public/dict/words.json` + `public/dict/word-examples.json` 生成 `public/data/manifest.json`，**版本 = 内容哈希**（内容不变版本不变，CI 稳定）、文件级 `sha256`。
   读取层 `app/composables/jp/useJpData.ts`：**本地缓存（`Directory.Data/jp-data/`）→ APK 内置资源**，坏数据自动回退，永不白屏；
   更新引擎 `app/composables/jp/useJpDataUpdate.ts`：原生 `Filesystem.downloadFile`（**不受 CORS 限制**——www.jplingo.cn 不返回 ACAO，WebView fetch 会被拦）
   只下 sha256 变化的文件，校验 size + sha256（≤8MB），**索引 `courses/course-packs.json` 最后写**，失败保留旧版本号；
@@ -33,8 +33,9 @@ Nuxt 3 日语学习应用：连词成句 + 语法词典 + 答题练习 + 离线�
 - **模糊查询**：`app/utils/jpFuzzy.ts`（词库 `jp-words`、语法条库 `jp-grammar` 共用）——归一化（NFKC / 大小写 / 片假名→平假名 / 去空格标点）+ `fieldScore` 分级（完全 1000 > 前缀 760 > 包含 620 > 子序列 380）+ 空格分词 AND + 按分数稳定排序。
   两个坑：① **罗马字转假名只对「纯拉丁且含元音」的词做**，否则 `N5` 会被 wanakana 转成「ん5」，等级搜索直接失效；② 命中面要覆盖 `kanji/kana/meaning/pos/category/等级label`（语法条还要 `setsuzoku/note/analysis/例句`），别只搜 pattern。
   自测：`tests/offline-tts/spec-fuzzy.ts`（含真实数据风格用例）。
-- **词库点击发音**：单词行整行可点（`role="button"` + Enter/Space），走 `speakJapanese(kana)`，因此自动享受「预生成音频 → 内置离线引擎 → 系统 TTS → 浏览器 TTS」四级回退；播放中该行高亮 + 🔈→🔊 脉冲动画。
+- **词库发音**：功能卡与详情卡上的喇叭按钮走 `speakJapanese(audioText)`（`audioText` 是去掉前导 `〜` 后的读音），自动享受「预生成音频 → 内置离线引擎 → 系统 TTS → 浏览器 TTS」四级回退；播放中该卡喇叭短暂高亮。第一层列表行本身用于展开功能卡，不承担发音。
 - **下载页体积不写死**：`app/pages/release/index.vue` 先问 GitHub Releases API（`releases/latest`，有 CORS，能拿 `assets[].size` 与 `tag_name`），失败再对下载地址发 `HEAD` 读 `content-length`，都失败才退化为不含数字的说明文案（别再把「约 95MB」这类写死的数字塞回模板）。
+- **词库三层卡片（/jp-words）**：默认 L1 列表每行只显示写法 + 首条释义；点行原位展开 L2 功能卡；`全部展开` 切换 L2 网格；只有 L2 的「详情」打开 L3 完整单词卡。卡片由 `app/utils/jpWordCards.ts` 从 `words.json` 运行时归并（12,400 行 → 11,022 张，按清洗后写法+读音合并、清 `[假名]`、字段去重保序）；不要再加记忆/复习/掌握/存储状态。L3 例句来自 `public/dict/word-examples.json`（Tatoeba 导出，CC BY 2.0 FR，每卡最多 2 条、中文译文可选），界面必须保留每句的 Tatoeba 链接、作者与许可；重建用 `scripts/fetch-tatoeba-exports.py` + `scripts/build-word-examples.mjs`。设计与验收见 `docs/word-card-design.md`。
 
 ## 语法数据管道
 - 数据 `app/data/jp-grammar-points.ts`；解析脚本在 `.tmp_docx/`（n45_extract → parse → analysis → gen）。

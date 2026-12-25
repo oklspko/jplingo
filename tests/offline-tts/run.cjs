@@ -45,6 +45,7 @@ const specs = [
   "spec-template-bindings.ts",
   "spec-explicit-deps.ts",
   "spec-mastery.ts",
+  "spec-word-cards.ts",
 ];
 const alias = {
   "@capacitor/core": path.join(here, "mocks", "core.ts"),
