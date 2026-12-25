@@ -1135,7 +1135,7 @@
       "chinese": "我唱完歌以后吃蛋糕。",
       "japanese": "私は歌を歌ってからケーキを食べます",
       "kana": "わたしはうたをうたってからけーきをたべます",
-      "romaji": "watashi wa uta を utatte か ら keeki を tabemasu",
+      "romaji": "watashi wa uta を utatte から keeki を tabemasu",
       "tokens": [
         {
           "text": "私",
@@ -1158,12 +1158,8 @@
           "kana": "うたって"
         },
         {
-          "text": "か",
-          "kana": "か"
-        },
-        {
-          "text": "ら",
-          "kana": "ら"
+          "text": "から",
+          "kana": "から"
         },
         {
           "text": "ケーキ",
@@ -1234,7 +1230,7 @@
     },
     {
       "id": "57",
-      "chinese": "……熟练地做蛋糕。",
+      "chinese": "我为生日派对做准备，然后熟练地做蛋糕。",
       "japanese": "私は誕生日パーティーの準備をして上手にケーキを作ります",
       "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてじょうずにけーきをつくります",
       "romaji": "watashi wa tanjoubi paatii の junbi を shite jouzuni keeki を tsukurimasu",
@@ -1291,7 +1287,7 @@
     },
     {
       "id": "58",
-      "chinese": "……熟练地做美味的蛋糕。",
+      "chinese": "我为生日派对做准备，然后熟练地做美味的蛋糕。",
       "japanese": "私は誕生日パーティーの準備をして上手においしいケーキを作ります",
       "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてじょうずにおいしいけーきをつくります",
       "romaji": "watashi wa tanjoubi paatii の junbi を shite jouzuni oishii keeki を tsukurimasu",
@@ -1352,7 +1348,7 @@
     },
     {
       "id": "59",
-      "chinese": "……做好蛋糕后用花装饰。",
+      "chinese": "我为生日派对做准备，熟练地做美味的蛋糕，然后用花装饰。",
       "japanese": "私は誕生日パーティーの準備をして上手においしいケーキを作って花で飾ります",
       "kana": "わたしはたんじょうびぱーてぃーのじゅんびをしてじょうずにおいしいけーきをつくってはなでかざります",
       "romaji": "watashi wa tanjoubi paatii の junbi を shite jouzuni oishii keeki を tsukutte hana で kazarimasu",

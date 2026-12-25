@@ -109,7 +109,7 @@ public/courses/                  # 课程数据（静态 JSON）
 ## 词库卡片与例句
 
 - `/jp-words` 默认是只显示单词与意思的列表层；点击一行原位展开功能层，`全部展开` 切换为功能卡网格，功能卡上的 `详情` 打开第三层的完整单词卡。三层共用 `app/utils/jpWordCards.ts` 生成的卡片数据，不包含记忆/复习/掌握状态。
-- 第三层例句来自公开的 Tatoeba 导出（日文 + 中文译文），按词卡 ID 存放在 `public/dict/word-examples.json`，每卡最多 2 条；没有中文译文时只显示日文并标注。界面保留 Tatoeba 句子链接、作者与 CC BY 2.0 FR 许可，不调用 Tatoeba 在线接口。
+- 第三层例句来自公开的 Tatoeba 导出（日文 + 中文译文），按词卡 ID 存放在 `public/dict/word-examples.json`，每卡最多 2 条；每条例句带整句发音按钮，没有中文译文时只显示日文。Tatoeba 句子链接、作者与 CC BY 2.0 FR 许可收在例句区下方的「来源与作者」折叠区（标题右侧常显来源与许可），不调用 Tatoeba 在线接口。
 - 词条数据维护：`public/dict/words.json`。例句数据维护（仅重建例句时需要；下载使用 Python 3 标准库，匹配使用 kuromoji）：
 
   ```bash

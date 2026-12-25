@@ -43,7 +43,6 @@
                     </template>
                     <template v-else>{{ stmt.japanese }}</template>
                   </div>
-                  <div class="study-romaji">{{ stmt.romaji }}</div>
                   <div v-if="!isSingleKana" class="study-zh">{{ stmt.chinese }}</div>
                 </div>
               </div>
@@ -72,7 +71,7 @@ import {
   isMixedCourse,
   isVocabPack,
 } from "~/composables/jp/useJpCourses";
-import { isSingleKanaCourseId, kanaToInputRomaji } from "~/composables/jp/useJpRomaji";
+import { isSingleKanaCourseId } from "~/composables/jp/useJpRomaji";
 import { preloadJapaneseInOrder, preloadProgress } from "~/composables/jp/useJpSound";
 import type { JpStatement } from "~/types/jp";
 
@@ -129,10 +128,7 @@ onMounted(async () => {
   } catch {}
   try {
     const data = await fetchCourse(packId, id);
-    statements.value = (data.statements || []).map((s) => ({
-      ...s,
-      romaji: kanaToInputRomaji(s.kana),
-    }));
+    statements.value = data.statements || [];
     courseTitle.value = data.title || id;
     // 提前把这一课的语音按练习顺序合成好：APK 里没有预生成音频，练习页要当场合成就得等几秒
     startAudioPreload(packId, data.statements || []);
@@ -368,14 +364,6 @@ const preloadText = computed(() => {
   font-size: 0.42em;
   color: #38bdf8;
   font-weight: 500;
-}
-
-.study-romaji {
-  margin-top: 6px;
-  font-size: 14px;
-  color: #7dd3fc;
-  font-family: ui-monospace, "SF Mono", "Consolas", "Courier New", monospace;
-  letter-spacing: 1px;
 }
 
 .study-zh {

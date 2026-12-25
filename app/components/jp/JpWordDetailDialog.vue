@@ -111,19 +111,49 @@
                   :key="example.jaId"
                   class="word-detail-example"
                 >
-                  <p class="word-detail-example-ja" lang="ja">
-                    <template v-for="(segment, index) in example.segments" :key="index">
-                      <mark v-if="segment.hit">{{ segment.text }}</mark>
-                      <template v-else>{{ segment.text }}</template>
-                    </template>
-                  </p>
+                  <div class="word-detail-example-head">
+                    <p class="word-detail-example-ja" lang="ja">
+                      <template v-for="(segment, index) in example.segments" :key="index">
+                        <mark v-if="segment.hit">{{ segment.text }}</mark>
+                        <template v-else>{{ segment.text }}</template>
+                      </template>
+                    </p>
+                    <button
+                      type="button"
+                      class="word-detail-example-speak"
+                      :class="{ 'is-playing': playingExampleId === example.jaId }"
+                      :aria-label="
+                        playingExampleId === example.jaId
+                          ? `正在播放例句「${example.japanese}」`
+                          : `播放例句「${example.japanese}」`
+                      "
+                      @click="$emit('speak-example', example)"
+                    >
+                      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+                        <path
+                          d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
 
                   <p v-if="example.chinese" class="word-detail-example-zh" lang="zh-CN">
                     {{ example.chinese }}
                   </p>
-                  <p v-else class="word-detail-example-missing">暂无中文译文</p>
+                </li>
+              </ol>
+              <p v-else class="word-detail-examples-empty">暂未匹配到合适的例句。</p>
 
-                  <p class="word-detail-example-credit">
+              <!-- 归属信息保留但默认折叠：例句卡下只留日文、中文与发音 -->
+              <details v-if="displayedExamples.length" class="word-detail-example-credits">
+                <summary>来源与作者</summary>
+                <ul class="word-detail-example-credit-list">
+                  <li v-for="example in displayedExamples" :key="example.jaId">
                     <a
                       :href="example.jaUrl"
                       target="_blank"
@@ -131,13 +161,10 @@
                     >Tatoeba #{{ example.jaId }}</a>
                     <span>日文 {{ authorLabel(example.jaAuthor) }}</span>
                     <span v-if="example.zhId">译文 {{ authorLabel(example.zhAuthor) }}</span>
-                  </p>
-                </li>
-              </ol>
-              <p v-else class="word-detail-examples-empty">暂未匹配到合适的例句。</p>
+                  </li>
+                </ul>
+              </details>
             </section>
-
-            <p class="word-detail-footnote">仅展示词库已有信息</p>
           </div>
         </section>
       </div>
@@ -160,13 +187,15 @@ const props = withDefaults(
     examples?: DictWordExample[];
     source?: DictWordExampleSource | null;
     playing?: boolean;
+    playingExampleId?: number | null;
   }>(),
-  { examples: () => [], source: null, playing: false },
+  { examples: () => [], source: null, playing: false, playingExampleId: null },
 );
 
 const emit = defineEmits<{
   (e: "close"): void;
   (e: "speak", card: DictWordCard): void;
+  (e: "speak-example", example: DictWordExample): void;
 }>();
 
 const TATOEBA_FALLBACK_SOURCE: DictWordExampleSource = {
@@ -210,7 +239,7 @@ function focusableElements(): HTMLElement[] {
   if (!root) return [];
   return Array.from(
     root.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+      'button:not([disabled]), a[href], summary, [tabindex]:not([tabindex="-1"])',
     ),
   ).filter((el) => el.getClientRects().length > 0);
 }
@@ -543,7 +572,7 @@ onBeforeUnmount(cleanup);
 }
 
 .word-detail-examples-source a,
-.word-detail-example-credit a {
+.word-detail-example-credit-list a {
   color: #5f7ea4;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -565,7 +594,15 @@ onBeforeUnmount(cleanup);
   background: #f8fbff;
 }
 
+.word-detail-example-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
 .word-detail-example-ja {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   color: #18273b;
   font-family: "Yu Gothic", "Hiragino Sans", "Noto Sans JP", "Microsoft YaHei", sans-serif;
@@ -590,20 +627,76 @@ onBeforeUnmount(cleanup);
   overflow-wrap: anywhere;
 }
 
-.word-detail-example-missing {
-  margin: 4px 0 0;
-  color: #93a2b4;
-  font-size: 12.5px;
+.word-detail-example-speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  margin-top: 1px;
+  padding: 0;
+  border: 1px solid #d7e7fa;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #225bc4;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.word-detail-example-speak:hover {
+  background: #e9f3ff;
+}
+
+.word-detail-example-speak.is-playing {
+  border-color: #2d6fe8;
+  background: #2d6fe8;
+  color: #ffffff;
+}
+
+.word-detail-example-credits {
+  margin-top: 10px;
+  color: #8b9baf;
+  font-size: 12px;
   line-height: 1.6;
 }
 
-.word-detail-example-credit {
+.word-detail-example-credits > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #6f8aa8;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.word-detail-example-credits > summary::-webkit-details-marker {
+  display: none;
+}
+
+.word-detail-example-credits > summary::before {
+  content: "▸";
+  font-size: 10px;
+}
+
+.word-detail-example-credits[open] > summary::before {
+  content: "▾";
+}
+
+.word-detail-example-credit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word-detail-example-credit-list li {
   display: flex;
   flex-wrap: wrap;
   gap: 3px 9px;
-  margin: 7px 0 0;
-  color: #93a2b4;
-  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -618,15 +711,8 @@ onBeforeUnmount(cleanup);
   line-height: 1.6;
 }
 
-.word-detail-footnote {
-  margin: 20px 0 0;
-  color: #9aa9ba;
-  font-size: 12px;
-  line-height: 1.5;
-  text-align: right;
-}
-
 .word-detail-close:focus-visible,
+.word-detail-example-speak:focus-visible,
 .word-detail-speak:focus-visible,
 .word-detail-examples a:focus-visible {
   outline: 2px solid #5b9af0;
@@ -710,7 +796,8 @@ onBeforeUnmount(cleanup);
   .word-detail-enter-active .word-detail-card,
   .word-detail-leave-active .word-detail-card,
   .word-detail-close,
-  .word-detail-speak {
+  .word-detail-speak,
+  .word-detail-example-speak {
     transition: none;
   }
 }

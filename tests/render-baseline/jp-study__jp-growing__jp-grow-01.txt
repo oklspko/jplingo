@@ -1,10 +1,10 @@
 # route: /jp-study/jp-growing/jp-grow-01
 # source: headless-browser-cdp
-# appVersion: 1.2.53
+# appVersion: 1.2.58
 # title: jp-lingo · 日语连词成句
-# visible-nodes: 683
-# html-bytes-bucket: ~41000
-# tags: a=15 aside=1 body=1 div=264 footer=1 h1=1 header=1 img=1 main=1 nav=2 p=4 rt=252 ruby=252 span=64
+# visible-nodes: 632
+# html-bytes-bucket: ~37000
+# tags: a=15 aside=1 body=1 div=213 footer=1 h1=1 header=1 img=1 main=1 nav=2 p=4 rt=252 ruby=252 span=64
 # ids: #__nuxt=1 #teleports=1
 # --- visible text ---
 📚
@@ -25,145 +25,116 @@
 1
 私
 わたし
-watashi
 我
 2
 ご飯
 ごはん
-gohan
 米饭
 3
 食べます
 たべます
-tabemasu
 吃
 4
 パン
 ぱん
-pan
 面包
 5
 卵
 たまご
-tamago
 鸡蛋
 6
 毎朝
 まいあさ
-maiasa
 每天早上
 7
 七時
 しちじ
-shichiji
 七点
 8
 台所
 だいどころ
-daidokoro
 厨房
 9
 食堂
 しょくどう
-shokudou
 餐厅
 10
 明るい
 あかるい
-akarui
 明亮
 11
 温かい
 あたたかい
-atatakai
 温热
 12
 家族
 かぞく
-kazoku
 家人
 13
 一緒に
 いっしょに
-isshoni
 一起
 14
 味噌汁
 みそしる
-misoshiru
 味噌汤
 15
 大好き
 だいすき
-daisuki
 非常喜欢
 16
 おいしい
-oishii
 好吃
 17
 ゆっくり
-yukkuri
 慢慢地
 18
 毎晩
 まいばん
-maiban
 每天晚上
 19
 八時
 はちじ
-hachiji
 八点
 20
 家
 いえ
-ie
 家
 21
 牛乳
 ぎゅうにゅう
-gyuunyuu
 牛奶
 22
 飲みます
 のみます
-nomimasu
 喝
 23
 今朝
 けさ
-kesa
 今天早上
 24
 静か
 しずか
-shizuka
 安静
 25
 冷たい
 つめたい
-tsumetai
 凉
 26
 お茶
 おちゃ
-ocha
 茶
 27
 昨日
 きのう
-kinou
 昨天
 28
 食べました
 たべました
-tabemashita
 吃了
 29
 飲みました
 のみました
-nomimashita
 喝了
 30
 私
@@ -174,7 +145,6 @@ nomimashita
 を
 食べます
 たべます
-watashihagohanwotabemasu
 我吃米饭。
 31
 私
@@ -185,7 +155,6 @@ watashihagohanwotabemasu
 を
 食べます
 たべます
-watashihapanwotabemasu
 我吃面包。
 32
 私
@@ -196,7 +165,6 @@ watashihapanwotabemasu
 を
 食べます
 たべます
-watashihatamagowotabemasu
 我吃鸡蛋。
 33
 私
@@ -209,7 +177,6 @@ watashihatamagowotabemasu
 を
 食べます
 たべます
-watashihamaiasagohanwotabemasu
 我每天早上吃米饭。
 34
 私
@@ -222,7 +189,6 @@ watashihamaiasagohanwotabemasu
 を
 食べます
 たべます
-watashihamaiasapanwotabemasu
 我每天早上吃面包。
 35
 私
@@ -235,7 +201,6 @@ watashihamaiasapanwotabemasu
 を
 食べます
 たべます
-watashihamaiasatamagowotabemasu
 我每天早上吃鸡蛋。
 36
 私
@@ -248,7 +213,6 @@ watashihamaiasatamagowotabemasu
 を
 飲みます
 のみます
-watashihamaiasagyuunyuuwonomimasu
 我每天早上喝牛奶。
 37
 私
@@ -261,7 +225,6 @@ watashihamaiasagyuunyuuwonomimasu
 を
 飲みます
 のみます
-watashihamaiasaochawonomimasu
 我每天早上喝茶。
 38
 私
@@ -277,7 +240,6 @@ watashihamaiasaochawonomimasu
 を
 食べます
 たべます
-watashihamaiasashichijinigohanwotabemasu
 我每天早上七点吃米饭。
 39
 私
@@ -296,7 +258,6 @@ watashihamaiasashichijinigohanwotabemasu
 を
 食べます
 たべます
-watashihamaiasashichijinidaidokorodegohanwotabemasu
 我每天早上七点在厨房吃米饭。
 40
 私
@@ -315,7 +276,6 @@ watashihamaiasashichijinidaidokorodegohanwotabemasu
 を
 食べます
 たべます
-watashihamaiasashichijinishokudoudegohanwotabemasu
 我每天早上七点在餐厅吃米饭。
 41
 昨日
@@ -335,7 +295,6 @@ watashihamaiasashichijinishokudoudegohanwotabemasu
 を
 食べました
 たべました
-kinouwatashihaakaruidaidokorodeatatakaigohanwotabemashita
 昨天我在明亮的厨房吃了温热的米饭。
 42
 私
@@ -356,7 +315,6 @@ kinouwatashihaakaruidaidokorodeatatakaigohanwotabemashita
 を
 食べます
 たべます
-watashihamaiasashichijiniakaruidaidokorodegohanwotabemasu
 我每天早上七点在明亮的厨房吃米饭。
 43
 私
@@ -377,7 +335,6 @@ watashihamaiasashichijiniakaruidaidokorodegohanwotabemasu
 を
 飲みます
 のみます
-watashihamaibanhachijiniiedeatatakaigyuunyuuwonomimasu
 我每天晚上八点在家喝温牛奶。
 44
 昨日
@@ -398,7 +355,6 @@ watashihamaibanhachijiniiedeatatakaigyuunyuuwonomimasu
 を
 飲みました
 のみました
-kinouwatashihashizukanashokudoudeatatakaiochawonomimashita
 昨天我在安静的餐厅喝了温茶。
 45
 私
@@ -421,7 +377,6 @@ kinouwatashihashizukanashokudoudeatatakaiochawonomimashita
 を
 食べます
 たべます
-watashihamaiasashichijiniakaruidaidokorodeatatakaigohanwotabemasu
 我每天早上七点在明亮的厨房吃温热的米饭。
 46
 今朝
@@ -444,7 +399,6 @@ watashihamaiasashichijiniakaruidaidokorodeatatakaigohanwotabemasu
 ゆっくり
 飲みました
 のみました
-kesawatashihashizukanashokudoudetsumetaiochawoyukkurinomimashita
 今天早上我在安静的食堂慢慢喝了冰茶。
 47
 私
@@ -470,7 +424,6 @@ kesawatashihashizukanashokudoudetsumetaiochawoyukkurinomimashita
 を
 食べます
 たべます
-watashihamaiasashichijiniakaruidaidokorodekazokutoatatakaigohanwotabemasu
 我每天早上七点在明亮的厨房和家人吃温热的米饭。
 48
 私
@@ -498,7 +451,6 @@ watashihamaiasashichijiniakaruidaidokorodekazokutoatatakaigohanwotabemasu
 を
 食べます
 たべます
-watashihamaiasashichijiniakaruidaidokorodekazokutoisshoniatatakaigohanwotabemasu
 我每天早上七点在明亮的厨房和家人一起吃温热的米饭。
 49
 私
@@ -529,7 +481,6 @@ watashihamaiasashichijiniakaruidaidokorodekazokutoisshoniatatakaigohanwotabemasu
 を
 食べます
 たべます
-watashihamaiasashichijiniakaruidaidokorodekazokutoisshoniatatakaigohantomisoshiruwotabemasu
 我每天早上七点在明亮的厨房和家人一起吃温热的米饭和味噌汤。
 50
 私
@@ -563,7 +514,6 @@ watashihamaiasashichijiniakaruidaidokorodekazokutoisshoniatatakaigohantomisoshir
 を
 食べます
 たべます
-watashihamaiasashichijiniakaruidaidokorodedaisukinakazokutoisshoniatatakaigohantomisoshiruwotabemasu
 我每天早上七点在明亮的厨房和最喜欢的家人一起吃温热的米饭和味噌汤。
 51
 私
@@ -599,7 +549,6 @@ watashihamaiasashichijiniakaruidaidokorodedaisukinakazokutoisshoniatatakaigohant
 を
 食べます
 たべます
-watashihamaiasashichijiniakaruidaidokorodedaisukinakazokutoisshoniatatakaigohantooishiimisoshiruwotabemasu
 我每天早上七点在明亮的厨房和最喜欢的家人一起吃温热的米饭和好喝的味噌汤。
 进入练习 <ICON>
 📮 意见反馈：

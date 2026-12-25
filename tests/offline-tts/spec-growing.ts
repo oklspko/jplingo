@@ -15,7 +15,8 @@ function eq(name: string, actual: unknown, expected: unknown) {
   check(name, a === e, `实际 ${a}，期望 ${e}`);
 }
 
-const PARTICLES = new Set("をでにはとものなへがよりからまで".split(""));
+// 复合格助词（から / まで / より）是整体，不能按单字拆（与 scripts/build-grow.cjs 的口径一致）
+const PARTICLES = new Set([..."をでにはとものなへがてかよ".split(""), "から", "まで", "より"]);
 
 function w(text: string, kana = text) {
   return { id: text, chinese: text, japanese: text, kana, romaji: text, tokens: [{ text, kana }] };
@@ -150,6 +151,66 @@ async function main() {
         `${(terminator.tokens || []).length} vs ${Math.max(...lens)}`,
       );
     }
+  }
+
+  console.log("\n[4] 真实课程：多字助词整体成 token；运动会课先练「最後まで」；中文译文不省略");
+  {
+    const dir = join(process.env.JPLINGO_ROOT || process.cwd(), "public/courses/jp-growing");
+    const files = readdirSync(dir)
+      .filter((f) => f.startsWith("jp-grow-") && f.endsWith(".json"))
+      .sort();
+    const splitParticles: string[] = [];
+    const ellipses: string[] = [];
+    for (const f of files) {
+      const course = JSON.parse(readFileSync(join(dir, f), "utf8"));
+      for (const s of course.statements as Array<{
+        id: string;
+        chinese?: string;
+        tokens?: Array<{ text: string }>;
+      }>) {
+        const toks = (s.tokens || []).map((t) => t.text);
+        for (let i = 0; i < toks.length - 1; i++) {
+          if (
+            (toks[i] === "か" && toks[i + 1] === "ら") ||
+            (toks[i] === "ま" && toks[i + 1] === "で") ||
+            (toks[i] === "よ" && toks[i + 1] === "り")
+          ) {
+            splitParticles.push(`${f}:${s.id}「${toks[i]}」「${toks[i + 1]}」`);
+          }
+        }
+        if (/…|\.\.\.|‥/.test(s.chinese || "")) ellipses.push(`${f}:${s.id}`);
+      }
+    }
+    eq("没有把 から / まで / より 拆成单字 token", splitParticles, []);
+    eq("中文译文没有「……」之类的省略", ellipses, []);
+
+    const course = JSON.parse(readFileSync(join(dir, "jp-grow-14.json"), "utf8"));
+    const word = (course.statements as Array<{ japanese: string; chinese: string; tokens: unknown[] }>).find(
+      (s) => s.japanese === "最後まで" && (s.tokens || []).length === 1,
+    );
+    check("运动会课把「最後まで」作为单词先练", !!word, "找不到单词「最後まで」");
+    eq("「最後まで」的中文是「到最后」", word?.chinese, "到最后");
+    const order = buildPracticeOrder("jp-growing", course.statements);
+    const wordAt = order.findIndex((s) => s.japanese === "最後まで" && (s.tokens || []).length === 1);
+    const sentenceAt = order.findIndex(
+      (s) =>
+        (s.tokens || []).length > 1 &&
+        (s.tokens || []).some((t: { text: string }) => t.text === "最後まで"),
+    );
+    check(
+      "含「最後まで」的句子之前已单练该词",
+      wordAt >= 0 && sentenceAt > wordAt,
+      `wordAt=${wordAt} sentenceAt=${sentenceAt}`,
+    );
+    const sentence = order[sentenceAt];
+    const sentenceTokens = (sentence?.tokens || []).map((t: { text: string }) => t.text);
+    check(
+      "含「最後まで」的句子 token 是整体（不是「最後」+「ま」+「で」）",
+      sentenceTokens.includes("最後まで") &&
+        !sentenceTokens.includes("最後") &&
+        !sentenceTokens.includes("ま"),
+      JSON.stringify(sentenceTokens),
+    );
   }
 
   const failed = results.filter((r) => !r.ok);

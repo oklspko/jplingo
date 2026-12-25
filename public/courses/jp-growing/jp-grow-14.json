@@ -305,14 +305,14 @@
     },
     {
       "id": "24",
-      "chinese": "最后",
-      "japanese": "最後",
-      "kana": "さいご",
-      "romaji": "saigo",
+      "chinese": "到最后",
+      "japanese": "最後まで",
+      "kana": "さいごまで",
+      "romaji": "saigo made",
       "tokens": [
         {
-          "text": "最後",
-          "kana": "さいご"
+          "text": "最後まで",
+          "kana": "さいごまで"
         }
       ]
     },
@@ -1054,10 +1054,10 @@
     },
     {
       "id": "57",
-      "chinese": "我在学校的运动会上快速跑完一百米到最后。",
+      "chinese": "我在学校的运动会上快速跑完一百米，一直跑到最后。",
       "japanese": "私は学校の運動会で百メートルを最後まで速く走ります",
       "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしります",
-      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashirimasu",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo made hayaku hashirimasu",
       "tokens": [
         {
           "text": "私",
@@ -1092,16 +1092,8 @@
           "kana": "を"
         },
         {
-          "text": "最後",
-          "kana": "さいご"
-        },
-        {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "最後まで",
+          "kana": "さいごまで"
         },
         {
           "text": "速く",
@@ -1115,10 +1107,10 @@
     },
     {
       "id": "58",
-      "chinese": "……跑到终点。",
+      "chinese": "我在学校的运动会上快速跑完一百米，一直跑到最后，到达终点。",
       "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着きます",
       "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるにつきます",
-      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsukimasu",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo made hayaku hashitte gooru に tsukimasu",
       "tokens": [
         {
           "text": "私",
@@ -1153,16 +1145,8 @@
           "kana": "を"
         },
         {
-          "text": "最後",
-          "kana": "さいご"
-        },
-        {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "最後まで",
+          "kana": "さいごまで"
         },
         {
           "text": "速く",
@@ -1188,10 +1172,10 @@
     },
     {
       "id": "59",
-      "chinese": "……到达终点后哭。",
+      "chinese": "我在学校的运动会上快速跑完一百米，一直跑到最后，到达终点后哭了。",
       "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて泣きます",
       "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてなきます",
-      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite nakimasu",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo made hayaku hashitte gooru に tsuite nakimasu",
       "tokens": [
         {
           "text": "私",
@@ -1226,16 +1210,8 @@
           "kana": "を"
         },
         {
-          "text": "最後",
-          "kana": "さいご"
-        },
-        {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "最後まで",
+          "kana": "さいごまで"
         },
         {
           "text": "速く",
@@ -1265,10 +1241,10 @@
     },
     {
       "id": "60",
-      "chinese": "……到达终点后高兴得哭。",
+      "chinese": "我在学校的运动会上快速跑完一百米，一直跑到最后，到达终点后高兴得哭了。",
       "japanese": "私は学校の運動会で百メートルを最後まで速く走ってゴールに着いて嬉しく泣きます",
       "kana": "わたしはがっこうのうんどうかいでひゃくめーとるをさいごまではやくはしってごーるについてうれしくなきます",
-      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo ま で hayaku hashitte gooru に tsuite ureshiku nakimasu",
+      "romaji": "watashi wa gakkou の undoukai で hyaku meetoru を saigo made hayaku hashitte gooru に tsuite ureshiku nakimasu",
       "tokens": [
         {
           "text": "私",
@@ -1303,16 +1279,8 @@
           "kana": "を"
         },
         {
-          "text": "最後",
-          "kana": "さいご"
-        },
-        {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "最後まで",
+          "kana": "さいごまで"
         },
         {
           "text": "速く",

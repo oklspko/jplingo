@@ -234,8 +234,10 @@
       :examples="detailExamples"
       :source="examplesSource"
       :playing="speakingId === detailCard.id"
+      :playing-example-id="speakingExampleId"
       @close="closeDetail"
       @speak="speakCard"
+      @speak-example="speakExample"
     />
   </div>
 </template>
@@ -253,6 +255,7 @@ import {
   filterDictWordCards,
   type DictLevel,
   type DictWordCard,
+  type DictWordExample,
   type DictWordExampleFile,
   type DictWordExampleSource,
   type DictWordRow,
@@ -278,6 +281,7 @@ const viewMode = ref<ViewMode>("list");
 const expandedId = ref<string | null>(null);
 const detailId = ref<string | null>(null);
 const speakingId = ref("");
+const speakingExampleId = ref<number | null>(null);
 
 const cards = computed(() => buildDictWordCards(words.value, levels.value));
 
@@ -377,23 +381,46 @@ function onWindowKeydown(event: KeyboardEvent): void {
 
 let speakingTimer: ReturnType<typeof setTimeout> | null = null;
 
-async function speakCard(card: DictWordCard): Promise<void> {
+function clearSpeakingTimer(): void {
   if (speakingTimer) {
     clearTimeout(speakingTimer);
     speakingTimer = null;
   }
+}
+
+async function speakCard(card: DictWordCard): Promise<void> {
+  clearSpeakingTimer();
+  speakingExampleId.value = null;
   speakingId.value = card.id;
   try {
     // 和旧词库行一致：预生成音频 → 离线引擎 → 系统 TTS → 浏览器 TTS。
     await speakJapanese(card.audioText || card.reading);
   } catch (err) {
     console.warn("播放词库发音失败：", err);
-  } finally {
-    speakingTimer = setTimeout(() => {
-      if (speakingId.value === card.id) speakingId.value = "";
-      speakingTimer = null;
-    }, 600);
   }
+  if (speakingId.value !== card.id) return; // 已被另一次播放接管
+  speakingTimer = setTimeout(() => {
+    if (speakingId.value === card.id) speakingId.value = "";
+    speakingTimer = null;
+  }, 600);
+}
+
+async function speakExample(example: DictWordExample): Promise<void> {
+  const exampleId = example.jaId;
+  clearSpeakingTimer();
+  speakingId.value = "";
+  speakingExampleId.value = exampleId;
+  try {
+    // 例句按整句发音（日文原文），同样走四级回退链
+    await speakJapanese(example.japanese);
+  } catch (err) {
+    console.warn("播放例句发音失败：", err);
+  }
+  if (speakingExampleId.value !== exampleId) return; // 已被另一次播放接管
+  speakingTimer = setTimeout(() => {
+    if (speakingExampleId.value === exampleId) speakingExampleId.value = null;
+    speakingTimer = null;
+  }, 600);
 }
 
 async function load(): Promise<void> {

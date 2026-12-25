@@ -585,6 +585,35 @@
     },
     {
       "id": "40",
+      "chinese": "我走到山顶。",
+      "japanese": "私は頂上まで歩きます",
+      "kana": "わたしはちょうじょうまであるきます",
+      "romaji": "watashi wa choujou まで arukimasu",
+      "tokens": [
+        {
+          "text": "私",
+          "kana": "わたし"
+        },
+        {
+          "text": "は",
+          "kana": "は"
+        },
+        {
+          "text": "頂上",
+          "kana": "ちょうじょう"
+        },
+        {
+          "text": "まで",
+          "kana": "まで"
+        },
+        {
+          "text": "歩きます",
+          "kana": "あるきます"
+        }
+      ]
+    },
+    {
+      "id": "41",
       "chinese": "我做便当然后吃。",
       "japanese": "私はお弁当を作って食べます",
       "kana": "わたしはおべんとうをつくってたべます",
@@ -617,7 +646,7 @@
       ]
     },
     {
-      "id": "41",
+      "id": "42",
       "chinese": "我拍照然后回去。",
       "japanese": "私は写真を撮って帰ります",
       "kana": "わたしはしゃしんをとってかえります",
@@ -650,7 +679,7 @@
       ]
     },
     {
-      "id": "42",
+      "id": "43",
       "chinese": "我愉快地在山里走。",
       "japanese": "私は楽しく山を歩きます",
       "kana": "わたしはたのしくやまをあるきます",
@@ -683,7 +712,7 @@
       ]
     },
     {
-      "id": "43",
+      "id": "44",
       "chinese": "我和朋友登山后回家。",
       "japanese": "私は友達と登って帰ります",
       "kana": "わたしはともだちとのぼってかえります",
@@ -712,39 +741,6 @@
         {
           "text": "帰ります",
           "kana": "かえります"
-        }
-      ]
-    },
-    {
-      "id": "44",
-      "chinese": "我走到山顶。",
-      "japanese": "私は頂上まで歩きます",
-      "kana": "わたしはちょうじょうまであるきます",
-      "romaji": "watashi wa choujou ま で arukimasu",
-      "tokens": [
-        {
-          "text": "私",
-          "kana": "わたし"
-        },
-        {
-          "text": "は",
-          "kana": "は"
-        },
-        {
-          "text": "頂上",
-          "kana": "ちょうじょう"
-        },
-        {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
-        },
-        {
-          "text": "歩きます",
-          "kana": "あるきます"
         }
       ]
     },
@@ -1224,7 +1220,7 @@
       "chinese": "我星期日和朋友去山里愉快地登到山顶。",
       "japanese": "私は日曜日に友達と山へ行って頂上まで楽しく登ります",
       "kana": "わたしはにちようびにともだちとやまへいってちょうじょうまでたのしくのぼります",
-      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou ま で tanoshiku noborimasu",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou まで tanoshiku noborimasu",
       "tokens": [
         {
           "text": "私",
@@ -1267,12 +1263,8 @@
           "kana": "ちょうじょう"
         },
         {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "まで",
+          "kana": "まで"
         },
         {
           "text": "楽しく",
@@ -1286,10 +1278,10 @@
     },
     {
       "id": "57",
-      "chinese": "……登到山顶后看风景。",
+      "chinese": "我星期日和朋友去山里，愉快地登到山顶，然后看风景。",
       "japanese": "私は日曜日に友達と山へ行って頂上まで楽しく登って景色を見ます",
       "kana": "わたしはにちようびにともだちとやまへいってちょうじょうまでたのしくのぼってけしきをみます",
-      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou ま で tanoshiku nobotte keshiki を mimasu",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou まで tanoshiku nobotte keshiki を mimasu",
       "tokens": [
         {
           "text": "私",
@@ -1332,12 +1324,8 @@
           "kana": "ちょうじょう"
         },
         {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "まで",
+          "kana": "まで"
         },
         {
           "text": "楽しく",
@@ -1363,10 +1351,10 @@
     },
     {
       "id": "58",
-      "chinese": "……登到山顶后慢慢看风景。",
+      "chinese": "我星期日和朋友去山里，愉快地登到山顶，然后慢慢看风景。",
       "japanese": "私は日曜日に友達と山へ行って頂上まで楽しく登って景色をゆっくり見ます",
       "kana": "わたしはにちようびにともだちとやまへいってちょうじょうまでたのしくのぼってけしきをゆっくりみます",
-      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou ま で tanoshiku nobotte keshiki を yukkuri mimasu",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou まで tanoshiku nobotte keshiki を yukkuri mimasu",
       "tokens": [
         {
           "text": "私",
@@ -1409,12 +1397,8 @@
           "kana": "ちょうじょう"
         },
         {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "まで",
+          "kana": "まで"
         },
         {
           "text": "楽しく",
@@ -1444,10 +1428,10 @@
     },
     {
       "id": "59",
-      "chinese": "……登到山顶后慢慢看美丽的风景。",
+      "chinese": "我星期日和朋友去山里，愉快地登到山顶，然后慢慢看美丽的风景。",
       "japanese": "私は日曜日に友達と山へ行って頂上まで楽しく登ってきれいな景色をゆっくり見ます",
       "kana": "わたしはにちようびにともだちとやまへいってちょうじょうまでたのしくのぼってきれいなけしきをゆっくりみます",
-      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou ま で tanoshiku nobotte kirei な keshiki を yukkuri mimasu",
+      "romaji": "watashi wa nichiyoubi に tomodachi と yama e itte choujou まで tanoshiku nobotte kirei な keshiki を yukkuri mimasu",
       "tokens": [
         {
           "text": "私",
@@ -1490,12 +1474,8 @@
           "kana": "ちょうじょう"
         },
         {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "まで",
+          "kana": "まで"
         },
         {
           "text": "楽しく",
@@ -1536,7 +1516,7 @@
       "chinese": "我星期日和朋友一起去山里，愉快地登到山顶，慢慢看美丽的风景。",
       "japanese": "私は日曜日に友達と一緒に山へ行って頂上まで楽しく登ってきれいな景色をゆっくり見ます",
       "kana": "わたしはにちようびにともだちといっしょにやまへいってちょうじょうまでたのしくのぼってきれいなけしきをゆっくりみます",
-      "romaji": "watashi wa nichiyoubi に tomodachi と isshoni yama e itte choujou ま で tanoshiku nobotte kirei な keshiki を yukkuri mimasu",
+      "romaji": "watashi wa nichiyoubi に tomodachi と isshoni yama e itte choujou まで tanoshiku nobotte kirei な keshiki を yukkuri mimasu",
       "tokens": [
         {
           "text": "私",
@@ -1583,12 +1563,8 @@
           "kana": "ちょうじょう"
         },
         {
-          "text": "ま",
-          "kana": "ま"
-        },
-        {
-          "text": "で",
-          "kana": "で"
+          "text": "まで",
+          "kana": "まで"
         },
         {
           "text": "楽しく",
