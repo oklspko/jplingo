@@ -1,21 +1,27 @@
-// 动词变形（10 种基础形）——供生成脚本与校验脚本共用。
-// 时态（过去）与肯否（否定）已在三类谓语句课程中覆盖，动词课只按基础变形种类分课，
-// 每种基础形直接由 verb-conjugate 引擎产出，无派生形。
+// 动词变形 —— 供生成脚本与校验脚本共用。
+// engine（verb-conjugate 的 formKey）：
+//   masu / masen / mashita / masendeshita   — 敬体（ます形）的 现在过去 × 肯定否定
+//   nai / nakatta                           — 简体否定 现在 / 过去
+//   te / ta / ba / volitional / potential / passive / causative / imperative
 import { conjugateVerb } from "./verb-conjugate.mjs";
 import { toRomaji } from "./romaji.mjs";
-import { VERB_FORMS } from "./seeds.mjs";
+
+/** 引擎支持的全部 formKey（与 verb-conjugate.mjs 的 VERB_FORMS 一致） */
+const VALID_ENGINES = new Set([
+  "masu", "masen", "mashita", "masendeshita",
+  "nai", "nakatta",
+  "te", "ta", "ba", "volitional", "potential", "passive", "causative", "imperative",
+]);
 
 /**
- * 按课程变形类型对动词变形。
+ * 按变形类型对动词变形。
  * @param {string} dict 辞书形（含汉字）
  * @param {string} kana 读音（平假名）
- * @param {string} formKey VERB_FORMS 中的 key（masu/nai/te/ta/ba/ishi/kanou/ukemi/shieki/meirei）
+ * @param {string} engine 变形引擎的 formKey（如 masu / masen / mashita / masendeshita / nai / nakatta / te / ta …）
  * @returns {{japanese:string, kana:string, romaji:string}}
  */
-export function conjugateVerbForm(dict, kana, formKey) {
-  const form = VERB_FORMS.find((f) => f.key === formKey);
-  if (!form) throw new Error(`未知动词变形类型：${formKey}`);
-
-  const base = conjugateVerb(dict, kana, form.engine);
+export function conjugateVerbForm(dict, kana, engine) {
+  if (!VALID_ENGINES.has(engine)) throw new Error(`未知动词变形类型：${engine}`);
+  const base = conjugateVerb(dict, kana, engine);
   return { japanese: base.form, kana: base.kana, romaji: toRomaji(base.kana) };
 }

@@ -111,18 +111,39 @@ export const SEED_A2 = [
   { dict: "暇", kana: "ひま", chinese: "空闲" },
 ];
 
-// 动词变形课程清单（10 门）：engine 对应 verb-conjugate 的 formKey。
-// 时态（过去）与肯否（否定）已在三类谓语句课程中覆盖，这里只列基础变形种类，
-// 不再单列 ません / ました / ませんでした / なかった 等派生形。
-export const VERB_FORMS = [
-  { key: "masu", engine: "masu", label: "ます形" },
-  { key: "nai", engine: "nai", label: "ない形" },
-  { key: "te", engine: "te", label: "て形" },
-  { key: "ta", engine: "ta", label: "た形" },
-  { key: "ba", engine: "ba", label: "ば形" },
-  { key: "ishi", engine: "volitional", label: "意志形" },
-  { key: "kanou", engine: "potential", label: "可能形" },
-  { key: "ukemi", engine: "passive", label: "被动形" },
-  { key: "shieki", engine: "causative", label: "使役形" },
-  { key: "meirei", engine: "imperative", label: "命令形" },
+// 动词变形课程清单（10 门）：key = 课程 id 后缀；forms = 该课实际练的变形（engine 对应 verb-conjugate 的 formKey）。
+// 2026-12-25 按用户要求调整：
+//  · ます形 = 动词的「敬体」形式 —— 这一课练 敬体 的 现在/过去 × 肯定/否定 四种：
+//      ます（敬体·现在·肯定）／ません（敬体·现在·否定）／ました（敬体·过去·肯定）／ませんでした（敬体·过去·否定）
+//  · ない形 = 「简体否定」—— 同时练 现在否定（ない）与 过去否定（なかった）
+//  · た形 = 「简体过去」（简体·过去·肯定）
+//  · 提示标签沿用名词谓语句课程的格式（敬体·现在·肯定 / 简体·过去·否定 …）
+//  · 每道动词题的提示是「原型（辞书形） → 释义（标签）」，先给原型作参考
+export const VERB_COURSES = [
+  {
+    key: "masu",
+    title: "敬体",
+    forms: [
+      { engine: "masu", label: "敬体·现在·肯定" },
+      { engine: "masen", label: "敬体·现在·否定" },
+      { engine: "mashita", label: "敬体·过去·肯定" },
+      { engine: "masendeshita", label: "敬体·过去·否定" },
+    ],
+  },
+  {
+    key: "nai",
+    title: "简体否定",
+    forms: [
+      { engine: "nai", label: "简体·现在·否定" },
+      { engine: "nakatta", label: "简体·过去·否定" },
+    ],
+  },
+  { key: "te", title: "て形", forms: [{ engine: "te", label: "て形" }] },
+  { key: "ta", title: "简体过去", forms: [{ engine: "ta", label: "简体·过去·肯定" }] },
+  { key: "ba", title: "ば形", forms: [{ engine: "ba", label: "ば形" }] },
+  { key: "ishi", title: "意志形", forms: [{ engine: "volitional", label: "意志形" }] },
+  { key: "kanou", title: "可能形", forms: [{ engine: "potential", label: "可能形" }] },
+  { key: "ukemi", title: "被动形", forms: [{ engine: "passive", label: "被动形" }] },
+  { key: "shieki", title: "使役形", forms: [{ engine: "causative", label: "使役形" }] },
+  { key: "meirei", title: "命令形", forms: [{ engine: "imperative", label: "命令形" }] },
 ];

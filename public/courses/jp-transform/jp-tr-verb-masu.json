@@ -1,12 +1,12 @@
 {
   "id": "jp-tr-verb-masu",
   "coursePackId": "jp-transform",
-  "title": "动词变形 · ます形",
+  "title": "动词变形 · 敬体",
   "order": 10,
   "statements": [
     {
       "id": "01",
-      "chinese": "游泳（ます形）",
+      "chinese": "泳ぐ → 游泳（敬体·现在·肯定）",
       "japanese": "泳ぎます",
       "kana": "およぎます",
       "romaji": "oyogimasu",
@@ -19,46 +19,46 @@
     },
     {
       "id": "02",
-      "chinese": "买（ます形）",
-      "japanese": "買います",
-      "kana": "かいます",
-      "romaji": "kaimasu",
+      "chinese": "買う → 买（敬体·现在·否定）",
+      "japanese": "買いません",
+      "kana": "かいません",
+      "romaji": "kaimasen",
       "tokens": [
         {
-          "text": "買います",
-          "kana": "かいます"
+          "text": "買いません",
+          "kana": "かいません"
         }
       ]
     },
     {
       "id": "03",
-      "chinese": "读（ます形）",
-      "japanese": "読みます",
-      "kana": "よみます",
-      "romaji": "yomimasu",
+      "chinese": "読む → 读（敬体·过去·肯定）",
+      "japanese": "読みました",
+      "kana": "よみました",
+      "romaji": "yomimashita",
       "tokens": [
         {
-          "text": "読みます",
-          "kana": "よみます"
+          "text": "読みました",
+          "kana": "よみました"
         }
       ]
     },
     {
       "id": "04",
-      "chinese": "玩（ます形）",
-      "japanese": "遊びます",
-      "kana": "あそびます",
-      "romaji": "asobimasu",
+      "chinese": "遊ぶ → 玩（敬体·过去·否定）",
+      "japanese": "遊びませんでした",
+      "kana": "あそびませんでした",
+      "romaji": "asobimasendeshita",
       "tokens": [
         {
-          "text": "遊びます",
-          "kana": "あそびます"
+          "text": "遊びませんでした",
+          "kana": "あそびませんでした"
         }
       ]
     },
     {
       "id": "05",
-      "chinese": "回（家）（ます形）",
+      "chinese": "帰る → 回（家）（敬体·现在·肯定）",
       "japanese": "帰ります",
       "kana": "かえります",
       "romaji": "kaerimasu",
@@ -71,46 +71,46 @@
     },
     {
       "id": "06",
-      "chinese": "死（ます形）",
-      "japanese": "死にます",
-      "kana": "しにます",
-      "romaji": "shinimasu",
+      "chinese": "死ぬ → 死（敬体·现在·否定）",
+      "japanese": "死にません",
+      "kana": "しにません",
+      "romaji": "shinimasen",
       "tokens": [
         {
-          "text": "死にます",
-          "kana": "しにます"
+          "text": "死にません",
+          "kana": "しにません"
         }
       ]
     },
     {
       "id": "07",
-      "chinese": "说（ます形）",
-      "japanese": "話します",
-      "kana": "はなします",
-      "romaji": "hanashimasu",
+      "chinese": "話す → 说（敬体·过去·肯定）",
+      "japanese": "話しました",
+      "kana": "はなしました",
+      "romaji": "hanashimashita",
       "tokens": [
         {
-          "text": "話します",
-          "kana": "はなします"
+          "text": "話しました",
+          "kana": "はなしました"
         }
       ]
     },
     {
       "id": "08",
-      "chinese": "吃（ます形）",
-      "japanese": "食べます",
-      "kana": "たべます",
-      "romaji": "tabemasu",
+      "chinese": "食べる → 吃（敬体·过去·否定）",
+      "japanese": "食べませんでした",
+      "kana": "たべませんでした",
+      "romaji": "tabemasendeshita",
       "tokens": [
         {
-          "text": "食べます",
-          "kana": "たべます"
+          "text": "食べませんでした",
+          "kana": "たべませんでした"
         }
       ]
     },
     {
       "id": "09",
-      "chinese": "学习（ます形）",
+      "chinese": "勉強する → 学习（敬体·现在·肯定）",
       "japanese": "勉強します",
       "kana": "べんきょうします",
       "romaji": "benkiyoushimasu",
@@ -123,46 +123,46 @@
     },
     {
       "id": "10",
-      "chinese": "知道（ます形）",
-      "japanese": "知ります",
-      "kana": "しります",
-      "romaji": "shirimasu",
+      "chinese": "知る → 知道（敬体·现在·否定）",
+      "japanese": "知りません",
+      "kana": "しりません",
+      "romaji": "shirimasen",
       "tokens": [
         {
-          "text": "知ります",
-          "kana": "しります"
+          "text": "知りません",
+          "kana": "しりません"
         }
       ]
     },
     {
       "id": "11",
-      "chinese": "做（ます形）",
-      "japanese": "します",
-      "kana": "します",
-      "romaji": "shimasu",
+      "chinese": "する → 做（敬体·过去·肯定）",
+      "japanese": "しました",
+      "kana": "しました",
+      "romaji": "shimashita",
       "tokens": [
         {
-          "text": "します",
-          "kana": "します"
+          "text": "しました",
+          "kana": "しました"
         }
       ]
     },
     {
       "id": "12",
-      "chinese": "写（ます形）",
-      "japanese": "書きます",
-      "kana": "かきます",
-      "romaji": "kakimasu",
+      "chinese": "書く → 写（敬体·过去·否定）",
+      "japanese": "書きませんでした",
+      "kana": "かきませんでした",
+      "romaji": "kakimasendeshita",
       "tokens": [
         {
-          "text": "書きます",
-          "kana": "かきます"
+          "text": "書きませんでした",
+          "kana": "かきませんでした"
         }
       ]
     },
     {
       "id": "13",
-      "chinese": "看（ます形）",
+      "chinese": "見る → 看（敬体·现在·肯定）",
       "japanese": "見ます",
       "kana": "みます",
       "romaji": "mimasu",
@@ -175,46 +175,46 @@
     },
     {
       "id": "14",
-      "chinese": "等（ます形）",
-      "japanese": "待ちます",
-      "kana": "まちます",
-      "romaji": "machimasu",
+      "chinese": "待つ → 等（敬体·现在·否定）",
+      "japanese": "待ちません",
+      "kana": "まちません",
+      "romaji": "machimasen",
       "tokens": [
         {
-          "text": "待ちます",
-          "kana": "まちます"
+          "text": "待ちません",
+          "kana": "まちません"
         }
       ]
     },
     {
       "id": "15",
-      "chinese": "去（ます形）",
-      "japanese": "行きます",
-      "kana": "いきます",
-      "romaji": "ikimasu",
+      "chinese": "行く → 去（敬体·过去·肯定）",
+      "japanese": "行きました",
+      "kana": "いきました",
+      "romaji": "ikimashita",
       "tokens": [
         {
-          "text": "行きます",
-          "kana": "いきます"
+          "text": "行きました",
+          "kana": "いきました"
         }
       ]
     },
     {
       "id": "16",
-      "chinese": "来（ます形）",
-      "japanese": "来ます",
-      "kana": "きます",
-      "romaji": "kimasu",
+      "chinese": "来る → 来（敬体·过去·否定）",
+      "japanese": "来ませんでした",
+      "kana": "きませんでした",
+      "romaji": "kimasendeshita",
       "tokens": [
         {
-          "text": "来ます",
-          "kana": "きます"
+          "text": "来ませんでした",
+          "kana": "きませんでした"
         }
       ]
     },
     {
       "id": "17",
-      "chinese": "卖（ます形）",
+      "chinese": "売る → 卖（敬体·现在·肯定）",
       "japanese": "売ります",
       "kana": "うります",
       "romaji": "urimasu",
@@ -227,46 +227,46 @@
     },
     {
       "id": "18",
-      "chinese": "拿（ます形）",
-      "japanese": "持ちます",
-      "kana": "もちます",
-      "romaji": "mochimasu",
+      "chinese": "持つ → 拿（敬体·现在·否定）",
+      "japanese": "持ちません",
+      "kana": "もちません",
+      "romaji": "mochimasen",
       "tokens": [
         {
-          "text": "持ちます",
-          "kana": "もちます"
+          "text": "持ちません",
+          "kana": "もちません"
         }
       ]
     },
     {
       "id": "19",
-      "chinese": "走路（ます形）",
-      "japanese": "歩きます",
-      "kana": "あるきます",
-      "romaji": "arukimasu",
+      "chinese": "歩く → 走路（敬体·过去·肯定）",
+      "japanese": "歩きました",
+      "kana": "あるきました",
+      "romaji": "arukimashita",
       "tokens": [
         {
-          "text": "歩きます",
-          "kana": "あるきます"
+          "text": "歩きました",
+          "kana": "あるきました"
         }
       ]
     },
     {
       "id": "20",
-      "chinese": "叫（ます形）",
-      "japanese": "呼びます",
-      "kana": "よびます",
-      "romaji": "yobimasu",
+      "chinese": "呼ぶ → 叫（敬体·过去·否定）",
+      "japanese": "呼びませんでした",
+      "kana": "よびませんでした",
+      "romaji": "yobimasendeshita",
       "tokens": [
         {
-          "text": "呼びます",
-          "kana": "よびます"
+          "text": "呼びませんでした",
+          "kana": "よびませんでした"
         }
       ]
     },
     {
       "id": "21",
-      "chinese": "拿出（ます形）",
+      "chinese": "出す → 拿出（敬体·现在·肯定）",
       "japanese": "出します",
       "kana": "だします",
       "romaji": "dashimasu",
@@ -279,46 +279,46 @@
     },
     {
       "id": "22",
-      "chinese": "笑（ます形）",
-      "japanese": "笑います",
-      "kana": "わらいます",
-      "romaji": "waraimasu",
+      "chinese": "笑う → 笑（敬体·现在·否定）",
+      "japanese": "笑いません",
+      "kana": "わらいません",
+      "romaji": "waraimasen",
       "tokens": [
         {
-          "text": "笑います",
-          "kana": "わらいます"
+          "text": "笑いません",
+          "kana": "わらいません"
         }
       ]
     },
     {
       "id": "23",
-      "chinese": "睡（ます形）",
-      "japanese": "寝ます",
-      "kana": "ねます",
-      "romaji": "nemasu",
+      "chinese": "寝る → 睡（敬体·过去·肯定）",
+      "japanese": "寝ました",
+      "kana": "ねました",
+      "romaji": "nemashita",
       "tokens": [
         {
-          "text": "寝ます",
-          "kana": "ねます"
+          "text": "寝ました",
+          "kana": "ねました"
         }
       ]
     },
     {
       "id": "24",
-      "chinese": "教（ます形）",
-      "japanese": "教えます",
-      "kana": "おしえます",
-      "romaji": "oshiemasu",
+      "chinese": "教える → 教（敬体·过去·否定）",
+      "japanese": "教えませんでした",
+      "kana": "おしえませんでした",
+      "romaji": "oshiemasendeshita",
       "tokens": [
         {
-          "text": "教えます",
-          "kana": "おしえます"
+          "text": "教えませんでした",
+          "kana": "おしえませんでした"
         }
       ]
     },
     {
       "id": "25",
-      "chinese": "洗衣服（ます形）",
+      "chinese": "洗濯する → 洗衣服（敬体·现在·肯定）",
       "japanese": "洗濯します",
       "kana": "せんたくします",
       "romaji": "sentakushimasu",
@@ -331,46 +331,46 @@
     },
     {
       "id": "26",
-      "chinese": "赶（时间）（ます形）",
-      "japanese": "急ぎます",
-      "kana": "いそぎます",
-      "romaji": "isogimasu",
+      "chinese": "急ぐ → 赶（时间）（敬体·现在·否定）",
+      "japanese": "急ぎません",
+      "kana": "いそぎません",
+      "romaji": "isogimasen",
       "tokens": [
         {
-          "text": "急ぎます",
-          "kana": "いそぎます"
+          "text": "急ぎません",
+          "kana": "いそぎません"
         }
       ]
     },
     {
       "id": "27",
-      "chinese": "站（ます形）",
-      "japanese": "立ちます",
-      "kana": "たちます",
-      "romaji": "tachimasu",
+      "chinese": "立つ → 站（敬体·过去·肯定）",
+      "japanese": "立ちました",
+      "kana": "たちました",
+      "romaji": "tachimashita",
       "tokens": [
         {
-          "text": "立ちます",
-          "kana": "たちます"
+          "text": "立ちました",
+          "kana": "たちました"
         }
       ]
     },
     {
       "id": "28",
-      "chinese": "跑（ます形）",
-      "japanese": "走ります",
-      "kana": "はしります",
-      "romaji": "hashirimasu",
+      "chinese": "走る → 跑（敬体·过去·否定）",
+      "japanese": "走りませんでした",
+      "kana": "はしりませんでした",
+      "romaji": "hashirimasendeshita",
       "tokens": [
         {
-          "text": "走ります",
-          "kana": "はしります"
+          "text": "走りませんでした",
+          "kana": "はしりませんでした"
         }
       ]
     },
     {
       "id": "29",
-      "chinese": "打开（ます形）",
+      "chinese": "開ける → 打开（敬体·现在·肯定）",
       "japanese": "開けます",
       "kana": "あけます",
       "romaji": "akemasu",
@@ -383,14 +383,14 @@
     },
     {
       "id": "30",
-      "chinese": "起床（ます形）",
-      "japanese": "起きます",
-      "kana": "おきます",
-      "romaji": "okimasu",
+      "chinese": "起きる → 起床（敬体·现在·否定）",
+      "japanese": "起きません",
+      "kana": "おきません",
+      "romaji": "okimasen",
       "tokens": [
         {
-          "text": "起きます",
-          "kana": "おきます"
+          "text": "起きません",
+          "kana": "おきません"
         }
       ]
     }

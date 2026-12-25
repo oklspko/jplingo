@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "死（命令形）",
+      "chinese": "死ぬ → 死（命令形）",
       "japanese": "死ね",
       "kana": "しね",
       "romaji": "shine",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "买（命令形）",
+      "chinese": "買う → 买（命令形）",
       "japanese": "買え",
       "kana": "かえ",
       "romaji": "kae",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "去（命令形）",
+      "chinese": "行く → 去（命令形）",
       "japanese": "行け",
       "kana": "いけ",
       "romaji": "ike",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "玩（命令形）",
+      "chinese": "遊ぶ → 玩（命令形）",
       "japanese": "遊べ",
       "kana": "あそべ",
       "romaji": "asobe",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "回（家）（命令形）",
+      "chinese": "帰る → 回（家）（命令形）",
       "japanese": "帰れ",
       "kana": "かえれ",
       "romaji": "kaere",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "看（命令形）",
+      "chinese": "見る → 看（命令形）",
       "japanese": "見ろ",
       "kana": "みろ",
       "romaji": "miro",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "游泳（命令形）",
+      "chinese": "泳ぐ → 游泳（命令形）",
       "japanese": "泳げ",
       "kana": "およげ",
       "romaji": "oyoge",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "吃（命令形）",
+      "chinese": "食べる → 吃（命令形）",
       "japanese": "食べろ",
       "kana": "たべろ",
       "romaji": "tabero",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "学习（命令形）",
+      "chinese": "勉強する → 学习（命令形）",
       "japanese": "勉強しろ",
       "kana": "べんきょうしろ",
       "romaji": "benkiyoushiro",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "读（命令形）",
+      "chinese": "読む → 读（命令形）",
       "japanese": "読め",
       "kana": "よめ",
       "romaji": "yome",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "做（命令形）",
+      "chinese": "する → 做（命令形）",
       "japanese": "しろ",
       "kana": "しろ",
       "romaji": "shiro",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "写（命令形）",
+      "chinese": "書く → 写（命令形）",
       "japanese": "書け",
       "kana": "かけ",
       "romaji": "kake",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "来（命令形）",
+      "chinese": "来る → 来（命令形）",
       "japanese": "来い",
       "kana": "こい",
       "romaji": "koi",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "说（命令形）",
+      "chinese": "話す → 说（命令形）",
       "japanese": "話せ",
       "kana": "はなせ",
       "romaji": "hanase",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "知道（命令形）",
+      "chinese": "知る → 知道（命令形）",
       "japanese": "知れ",
       "kana": "しれ",
       "romaji": "shire",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "等（命令形）",
+      "chinese": "待つ → 等（命令形）",
       "japanese": "待て",
       "kana": "まて",
       "romaji": "mate",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "使用（命令形）",
+      "chinese": "使う → 使用（命令形）",
       "japanese": "使え",
       "kana": "つかえ",
       "romaji": "tsukae",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "赶（时间）（命令形）",
+      "chinese": "急ぐ → 赶（时间）（命令形）",
       "japanese": "急げ",
       "kana": "いそげ",
       "romaji": "isoge",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "洗衣服（命令形）",
+      "chinese": "洗濯する → 洗衣服（命令形）",
       "japanese": "洗濯しろ",
       "kana": "せんたくしろ",
       "romaji": "sentakushiro",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "叫（命令形）",
+      "chinese": "呼ぶ → 叫（命令形）",
       "japanese": "呼べ",
       "kana": "よべ",
       "romaji": "yobe",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "教（命令形）",
+      "chinese": "教える → 教（命令形）",
       "japanese": "教えろ",
       "kana": "おしえろ",
       "romaji": "oshiero",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "卖（命令形）",
+      "chinese": "売る → 卖（命令形）",
       "japanese": "売れ",
       "kana": "うれ",
       "romaji": "ure",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "走路（命令形）",
+      "chinese": "歩く → 走路（命令形）",
       "japanese": "歩け",
       "kana": "あるけ",
       "romaji": "aruke",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "起床（命令形）",
+      "chinese": "起きる → 起床（命令形）",
       "japanese": "起きろ",
       "kana": "おきろ",
       "romaji": "okiro",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "笑（命令形）",
+      "chinese": "笑う → 笑（命令形）",
       "japanese": "笑え",
       "kana": "わらえ",
       "romaji": "warae",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "睡（命令形）",
+      "chinese": "寝る → 睡（命令形）",
       "japanese": "寝ろ",
       "kana": "ねろ",
       "romaji": "nero",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "打开（命令形）",
+      "chinese": "開ける → 打开（命令形）",
       "japanese": "開けろ",
       "kana": "あけろ",
       "romaji": "akero",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "记住（命令形）",
+      "chinese": "覚える → 记住（命令形）",
       "japanese": "覚えろ",
       "kana": "おぼえろ",
       "romaji": "oboero",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "跑（命令形）",
+      "chinese": "走る → 跑（命令形）",
       "japanese": "走れ",
       "kana": "はしれ",
       "romaji": "hashire",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "工作（命令形）",
+      "chinese": "働く → 工作（命令形）",
       "japanese": "働け",
       "kana": "はたらけ",
       "romaji": "hatarake",

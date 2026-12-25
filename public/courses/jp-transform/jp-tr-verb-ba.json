@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "读（ば形）",
+      "chinese": "読む → 读（ば形）",
       "japanese": "読めば",
       "kana": "よめば",
       "romaji": "yomeba",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "做（ば形）",
+      "chinese": "する → 做（ば形）",
       "japanese": "すれば",
       "kana": "すれば",
       "romaji": "sureba",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "来（ば形）",
+      "chinese": "来る → 来（ば形）",
       "japanese": "来れば",
       "kana": "くれば",
       "romaji": "kureba",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "回（家）（ば形）",
+      "chinese": "帰る → 回（家）（ば形）",
       "japanese": "帰れば",
       "kana": "かえれば",
       "romaji": "kaereba",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "说（ば形）",
+      "chinese": "話す → 说（ば形）",
       "japanese": "話せば",
       "kana": "はなせば",
       "romaji": "hanaseba",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "知道（ば形）",
+      "chinese": "知る → 知道（ば形）",
       "japanese": "知れば",
       "kana": "しれば",
       "romaji": "shireba",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "死（ば形）",
+      "chinese": "死ぬ → 死（ば形）",
       "japanese": "死ねば",
       "kana": "しねば",
       "romaji": "shineba",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "吃（ば形）",
+      "chinese": "食べる → 吃（ば形）",
       "japanese": "食べれば",
       "kana": "たべれば",
       "romaji": "tabereba",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "游泳（ば形）",
+      "chinese": "泳ぐ → 游泳（ば形）",
       "japanese": "泳げば",
       "kana": "およげば",
       "romaji": "oyogeba",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "等（ば形）",
+      "chinese": "待つ → 等（ば形）",
       "japanese": "待てば",
       "kana": "まてば",
       "romaji": "mateba",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "玩（ば形）",
+      "chinese": "遊ぶ → 玩（ば形）",
       "japanese": "遊べば",
       "kana": "あそべば",
       "romaji": "asobeba",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "学习（ば形）",
+      "chinese": "勉強する → 学习（ば形）",
       "japanese": "勉強すれば",
       "kana": "べんきょうすれば",
       "romaji": "benkiyousureba",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "看（ば形）",
+      "chinese": "見る → 看（ば形）",
       "japanese": "見れば",
       "kana": "みれば",
       "romaji": "mireba",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "去（ば形）",
+      "chinese": "行く → 去（ば形）",
       "japanese": "行けば",
       "kana": "いけば",
       "romaji": "ikeba",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "写（ば形）",
+      "chinese": "書く → 写（ば形）",
       "japanese": "書けば",
       "kana": "かけば",
       "romaji": "kakeba",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "买（ば形）",
+      "chinese": "買う → 买（ば形）",
       "japanese": "買えば",
       "kana": "かえば",
       "romaji": "kaeba",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "打扫（ば形）",
+      "chinese": "掃除する → 打扫（ば形）",
       "japanese": "掃除すれば",
       "kana": "そうじすれば",
       "romaji": "soujisureba",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "洗（ば形）",
+      "chinese": "洗う → 洗（ば形）",
       "japanese": "洗えば",
       "kana": "あらえば",
       "romaji": "araeba",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "走路（ば形）",
+      "chinese": "歩く → 走路（ば形）",
       "japanese": "歩けば",
       "kana": "あるけば",
       "romaji": "arukeba",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "笑（ば形）",
+      "chinese": "笑う → 笑（ば形）",
       "japanese": "笑えば",
       "kana": "わらえば",
       "romaji": "waraeba",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "跑（ば形）",
+      "chinese": "走る → 跑（ば形）",
       "japanese": "走れば",
       "kana": "はしれば",
       "romaji": "hashireba",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "站（ば形）",
+      "chinese": "立つ → 站（ば形）",
       "japanese": "立てば",
       "kana": "たてば",
       "romaji": "tateba",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "进入（ば形）",
+      "chinese": "入る → 进入（ば形）",
       "japanese": "入れば",
       "kana": "はいれば",
       "romaji": "haireba",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "起床（ば形）",
+      "chinese": "起きる → 起床（ば形）",
       "japanese": "起きれば",
       "kana": "おきれば",
       "romaji": "okireba",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "住（ば形）",
+      "chinese": "住む → 住（ば形）",
       "japanese": "住めば",
       "kana": "すめば",
       "romaji": "sumeba",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "工作（ば形）",
+      "chinese": "働く → 工作（ば形）",
       "japanese": "働けば",
       "kana": "はたらけば",
       "romaji": "hatarakeba",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "拿出（ば形）",
+      "chinese": "出す → 拿出（ば形）",
       "japanese": "出せば",
       "kana": "だせば",
       "romaji": "daseba",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "教（ば形）",
+      "chinese": "教える → 教（ば形）",
       "japanese": "教えれば",
       "kana": "おしえれば",
       "romaji": "oshiereba",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "叫（ば形）",
+      "chinese": "呼ぶ → 叫（ば形）",
       "japanese": "呼べば",
       "kana": "よべば",
       "romaji": "yobeba",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "打开（ば形）",
+      "chinese": "開ける → 打开（ば形）",
       "japanese": "開ければ",
       "kana": "あければ",
       "romaji": "akereba",

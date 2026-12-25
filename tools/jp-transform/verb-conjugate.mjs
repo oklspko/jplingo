@@ -55,6 +55,28 @@ export function conjugateVerb(dict, kana, formKey) {
       }
       break;
     }
+    // ---- 敬体（ます形）的时态·肯否变体（2026-12-25 加入：ます形 = 动词敬体形式）----
+    case "masen": {
+      const m = conjugateVerb(dict, k, "masu");
+      kanji = m.form.replace(/ます$/, "ません"); kanaOut = m.kana.replace(/ます$/, "ません");
+      break;
+    }
+    case "mashita": {
+      const m = conjugateVerb(dict, k, "masu");
+      kanji = m.form.replace(/ます$/, "ました"); kanaOut = m.kana.replace(/ます$/, "ました");
+      break;
+    }
+    case "masendeshita": {
+      const m = conjugateVerb(dict, k, "masu");
+      kanji = m.form.replace(/ます$/, "ませんでした"); kanaOut = m.kana.replace(/ます$/, "ませんでした");
+      break;
+    }
+    // ---- 简体否定的过去式（2026-12-25：なかった 并入 ない形 训练）----
+    case "nakatta": {
+      const n = conjugateVerb(dict, k, "nai");
+      kanji = n.form.replace(/ない$/, "なかった"); kanaOut = n.kana.replace(/ない$/, "なかった");
+      break;
+    }
     case "nai": {
       if (type === "godan") {
         const t = toMizen(tailKana) || tailKanji;
@@ -185,6 +207,8 @@ export function conjugateVerb(dict, kana, formKey) {
 }
 
 export const VERB_FORMS = [
-  "masu", "nai", "te", "ta", "ba", "volitional",
+  "masu", "masen", "mashita", "masendeshita",
+  "nai", "nakatta",
+  "te", "ta", "ba", "volitional",
   "potential", "passive", "causative", "imperative",
 ];

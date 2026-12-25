@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { conjugateVerbForm } from "./conjugate.mjs";
 import { conjugateNoun, conjugateAdjI, conjugateAdjNa, PRED_FORMS } from "./predicate.mjs";
-import { SEED_VERBS, SEED_NOUNS, SEED_A1, SEED_A2, MANDATORY_VERBS } from "./seeds.mjs";
+import { SEED_VERBS, SEED_NOUNS, SEED_A1, SEED_A2, MANDATORY_VERBS, VERB_COURSES } from "./seeds.mjs";
 import { classify } from "./verb-class.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -73,12 +73,18 @@ function checkPredicateCourse(courseId, conjFn, words) {
 }
 
 // ---- 动词课：30 题 + 全部活用类别 + 必修动词（音便/例外）+ 引擎一致 ----
+// 2026-12-25：提示 = 「原型 → 释义（变形标签）」；一门课含 1~4 种变形（敬体 4 种、简体否定 2 种）
+const PROMPT_RE = /^(.+?) → (.+)（(.+?)）$/;
+
 function checkVerbCourse(courseId) {
   const course = JSON.parse(
     fs.readFileSync(path.join(COURSES_DIR, `${courseId}.json`), "utf8"),
   );
   const stmts = course.statements || [];
   const formKey = courseId.replace(/^jp-tr-verb-/, "");
+  const def = VERB_COURSES.find((c) => c.key === formKey);
+  chk(`${courseId} 有课程定义`, !!def);
+  if (!def) return;
 
   chk(`${courseId} 题量=30`, stmts.length === 30);
 
@@ -88,21 +94,34 @@ function checkVerbCourse(courseId) {
   const uniq = new Set(stmts.map((s) => s.japanese));
   chk(`${courseId} 无重复`, uniq.size === stmts.length);
 
-  // 引擎重算对照
-  const expected = new Map(); // japanese -> verb
-  for (const v of SEED_VERBS) {
-    const r = conjugateVerbForm(v.dict, v.kana, formKey);
-    expected.set(r.japanese, v);
-  }
+  const engineByLabel = new Map(def.forms.map((f) => [f.label, f.engine]));
+  const labels = new Set();
+  const dicts = new Set();
   const classes = new Set();
+
   for (const s of stmts) {
-    chk(`${courseId} 正确变形: ${s.japanese}`, expected.has(s.japanese));
-    const v = expected.get(s.japanese);
-    if (v) {
-      const r = conjugateVerbForm(v.dict, v.kana, formKey);
-      chk(`${courseId} kana 一致: ${s.japanese}`, s.kana === r.kana);
-      classes.add(verbClassOf(v.dict));
-    }
+    const m = (s.chinese || "").match(PROMPT_RE);
+    chk(`${courseId} 提示为「原型 → 释义（标签）」: ${s.chinese}`, !!m);
+    if (!m) continue;
+    const [, dict, zh, label] = m;
+    const v = SEED_VERBS.find((x) => x.dict === dict);
+    chk(`${courseId} 原型在词源表: ${dict}`, !!v);
+    if (!v) continue;
+    chk(`${courseId} 释义一致: ${s.chinese}`, zh === v.chinese);
+    chk(`${courseId} 标签属于本课: ${label}`, engineByLabel.has(label));
+    if (!engineByLabel.has(label)) continue;
+
+    const engine = engineByLabel.get(label);
+    const r = conjugateVerbForm(v.dict, v.kana, engine);
+    chk(`${courseId} 正确变形: ${s.japanese}`, expected_form_ok(r, s));
+    labels.add(label);
+    dicts.add(dict);
+    classes.add(verbClassOf(dict));
+  }
+
+  // 本课定义的每种变形都要出现
+  for (const f of def.forms) {
+    chk(`${courseId} 覆盖「${f.label}」`, labels.has(f.label));
   }
 
   // 覆盖全部活用类别
@@ -110,12 +129,14 @@ function checkVerbCourse(courseId) {
     chk(`${courseId} 覆盖「${c}」`, classes.has(c));
   }
 
-  // 必修动词全覆盖（音便 / 行く 例外 / る 结尾五段例外）
-  const jpSet = new Set(stmts.map((s) => s.japanese));
+  // 必修动词全覆盖（音便 / 行く 例外 / る 结尾五段例外）—— 按原型判断（同课可能练不同变形）
   for (const mv of SEED_VERBS.filter((v) => MANDATORY_VERBS.has(v.dict))) {
-    const r = conjugateVerbForm(mv.dict, mv.kana, formKey).japanese;
-    chk(`${courseId} 含必修「${mv.dict}」(${r})`, jpSet.has(r));
+    chk(`${courseId} 含必修「${mv.dict}」`, dicts.has(mv.dict));
   }
+}
+
+function expected_form_ok(r, s) {
+  return s.japanese === r.japanese && s.kana === r.kana;
 }
 
 // ---- 执行 ----

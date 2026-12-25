@@ -10,6 +10,9 @@
  * 4) 动词「不按活用类别分课」，只按「变形种类」分课（10 门）：
  *    同一课内混合 五段/一段/サ変/カ変，让学习者自行区分活用类型。
  *    每课 30 题由「必修动词（覆盖全部音便与活用类别）」+ 其余词补足，保证全覆盖。
+ * 5) 2026-12-25：每题提示先给动词原型（辞书形）再给释义，括号里的标签与名词谓语句同格式
+ *    （敬体·现在·肯定 …）；ます形课 = 敬体（ます・ません・ました・ませんでした），
+ *    ない形课 = 简体否定（ない・なかった），た形课 = 简体过去。
  *
  * 运行：node scripts/gen-transform-courses.mjs
  * 输出：public/courses/jp-transform/*.json（课程 + course-pack.json）
@@ -30,7 +33,7 @@ import {
   SEED_NOUNS,
   SEED_A1,
   SEED_A2,
-  VERB_FORMS,
+  VERB_COURSES,
   MANDATORY_VERBS,
 } from "../tools/jp-transform/seeds.mjs";
 
@@ -107,8 +110,10 @@ function buildPredicateCourse(words, conjFn, id, title, order) {
 
 // ============================================================
 // 动词课程：必修动词（覆盖全部活用类别 + 音便）在前，其余词补足 30 题
+//   · 一门课可以含多种变形（forms）：30 题里按 i % forms.length 轮换，保证每种都覆盖
+//   · 提示格式：『原型（辞书形） → 释义（变形标签）』（标签同名词谓语句写法）
 // ============================================================
-function buildVerbCourse(form, order) {
+function buildVerbCourse(course, order) {
   const mandatory = shuffle(
     SEED_VERBS.filter((v) => MANDATORY_VERBS.has(v.dict)),
     100 + order,
@@ -122,14 +127,15 @@ function buildVerbCourse(form, order) {
   const statements = [];
   for (let i = 0; i < PER_COURSE; i++) {
     const v = picked[i];
-    const r = conjugateVerbForm(v.dict, v.kana, form.key);
-    statements.push(stmt(i + 1, `${v.chinese}（${form.label}）`, r.japanese, r.kana));
+    const f = course.forms[i % course.forms.length];
+    const r = conjugateVerbForm(v.dict, v.kana, f.engine);
+    statements.push(stmt(i + 1, `${v.dict} → ${v.chinese}（${f.label}）`, r.japanese, r.kana));
   }
 
   return {
-    id: `jp-tr-verb-${form.key}`,
+    id: `jp-tr-verb-${course.key}`,
     coursePackId: PACK_ID,
-    title: `动词变形 · ${form.label}`,
+    title: `动词变形 · ${course.title}`,
     order,
     statements,
   };
@@ -144,8 +150,8 @@ courses.push(buildPredicateCourse(SEED_A1, conjugateAdjI, "jp-tr-adj1-01", "一�
 courses.push(buildPredicateCourse(SEED_A2, conjugateAdjNa, "jp-tr-adj2-01", "二类形容词谓语句变形", 3));
 
 let verbOrder = 10;
-for (const form of VERB_FORMS) {
-  courses.push(buildVerbCourse(form, verbOrder++));
+for (const course of VERB_COURSES) {
+  courses.push(buildVerbCourse(course, verbOrder++));
 }
 
 // ============================================================
@@ -169,7 +175,10 @@ const pack = {
   language: "ja",
   level: "入门",
   description:
-    "三类谓语句（名词 / 一类形容词 / 二类形容词）与动词变形专项。动词按变形种类分课，混合各类活用，自行区分。每课 30 题。",
+    "三类谓语句（名词 / 一类形容词 / 二类形容词）与动词变形专项。动词按变形种类分课，混合各类活用，自行区分，每课 30 题。" +
+    "每道动词题在释义前给出动词原型（辞书形）作参考，括号里的提示与名词谓语句同格式。" +
+    "敬体（ます形）课练 敬体·现在·肯定（ます）／敬体·现在·否定（ません）／敬体·过去·肯定（ました）／敬体·过去·否定（ませんでした）；" +
+    "ない形课 = 简体否定（简体·现在·否定 ない／简体·过去·否定 なかった）；た形课 = 简体过去（简体·过去·肯定 た）。",
   courses: courseIds,
 };
 fs.writeFileSync(

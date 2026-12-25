@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "去（被动形）",
+      "chinese": "行く → 去（被动形）",
       "japanese": "行かれる",
       "kana": "いかれる",
       "romaji": "ikareru",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "做（被动形）",
+      "chinese": "する → 做（被动形）",
       "japanese": "される",
       "kana": "される",
       "romaji": "sareru",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "看（被动形）",
+      "chinese": "見る → 看（被动形）",
       "japanese": "見られる",
       "kana": "みられる",
       "romaji": "mirareru",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "回（家）（被动形）",
+      "chinese": "帰る → 回（家）（被动形）",
       "japanese": "帰られる",
       "kana": "かえられる",
       "romaji": "kaerareru",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "买（被动形）",
+      "chinese": "買う → 买（被动形）",
       "japanese": "買われる",
       "kana": "かわれる",
       "romaji": "kawareru",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "学习（被动形）",
+      "chinese": "勉強する → 学习（被动形）",
       "japanese": "勉強される",
       "kana": "べんきょうされる",
       "romaji": "benkiyousareru",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "死（被动形）",
+      "chinese": "死ぬ → 死（被动形）",
       "japanese": "死なれる",
       "kana": "しなれる",
       "romaji": "shinareru",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "来（被动形）",
+      "chinese": "来る → 来（被动形）",
       "japanese": "来られる",
       "kana": "こられる",
       "romaji": "korareru",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "说（被动形）",
+      "chinese": "話す → 说（被动形）",
       "japanese": "話される",
       "kana": "はなされる",
       "romaji": "hanasareru",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "读（被动形）",
+      "chinese": "読む → 读（被动形）",
       "japanese": "読まれる",
       "kana": "よまれる",
       "romaji": "yomareru",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "吃（被动形）",
+      "chinese": "食べる → 吃（被动形）",
       "japanese": "食べられる",
       "kana": "たべられる",
       "romaji": "taberareru",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "写（被动形）",
+      "chinese": "書く → 写（被动形）",
       "japanese": "書かれる",
       "kana": "かかれる",
       "romaji": "kakareru",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "游泳（被动形）",
+      "chinese": "泳ぐ → 游泳（被动形）",
       "japanese": "泳がれる",
       "kana": "およがれる",
       "romaji": "oyogareru",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "等（被动形）",
+      "chinese": "待つ → 等（被动形）",
       "japanese": "待たれる",
       "kana": "またれる",
       "romaji": "matareru",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "玩（被动形）",
+      "chinese": "遊ぶ → 玩（被动形）",
       "japanese": "遊ばれる",
       "kana": "あそばれる",
       "romaji": "asobareru",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "知道（被动形）",
+      "chinese": "知る → 知道（被动形）",
       "japanese": "知られる",
       "kana": "しられる",
       "romaji": "shirareru",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "跑（被动形）",
+      "chinese": "走る → 跑（被动形）",
       "japanese": "走られる",
       "kana": "はしられる",
       "romaji": "hashirareru",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "拿出（被动形）",
+      "chinese": "出す → 拿出（被动形）",
       "japanese": "出される",
       "kana": "だされる",
       "romaji": "dasareru",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "打开（被动形）",
+      "chinese": "開ける → 打开（被动形）",
       "japanese": "開けられる",
       "kana": "あけられる",
       "romaji": "akerareru",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "笑（被动形）",
+      "chinese": "笑う → 笑（被动形）",
       "japanese": "笑われる",
       "kana": "わらわれる",
       "romaji": "warawareru",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "工作（被动形）",
+      "chinese": "働く → 工作（被动形）",
       "japanese": "働かれる",
       "kana": "はたらかれる",
       "romaji": "hatarakareru",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "拿（被动形）",
+      "chinese": "持つ → 拿（被动形）",
       "japanese": "持たれる",
       "kana": "もたれる",
       "romaji": "motareru",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "睡（被动形）",
+      "chinese": "寝る → 睡（被动形）",
       "japanese": "寝られる",
       "kana": "ねられる",
       "romaji": "nerareru",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "走路（被动形）",
+      "chinese": "歩く → 走路（被动形）",
       "japanese": "歩かれる",
       "kana": "あるかれる",
       "romaji": "arukareru",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "使用（被动形）",
+      "chinese": "使う → 使用（被动形）",
       "japanese": "使われる",
       "kana": "つかわれる",
       "romaji": "tsukawareru",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "站（被动形）",
+      "chinese": "立つ → 站（被动形）",
       "japanese": "立たれる",
       "kana": "たたれる",
       "romaji": "tatareru",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "卖（被动形）",
+      "chinese": "売る → 卖（被动形）",
       "japanese": "売られる",
       "kana": "うられる",
       "romaji": "urareru",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "起床（被动形）",
+      "chinese": "起きる → 起床（被动形）",
       "japanese": "起きられる",
       "kana": "おきられる",
       "romaji": "okirareru",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "洗（被动形）",
+      "chinese": "洗う → 洗（被动形）",
       "japanese": "洗われる",
       "kana": "あらわれる",
       "romaji": "arawareru",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "住（被动形）",
+      "chinese": "住む → 住（被动形）",
       "japanese": "住まれる",
       "kana": "すまれる",
       "romaji": "sumareru",

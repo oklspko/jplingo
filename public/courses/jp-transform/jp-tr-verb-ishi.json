@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "游泳（意志形）",
+      "chinese": "泳ぐ → 游泳（意志形）",
       "japanese": "泳ごう",
       "kana": "およごう",
       "romaji": "oyogou",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "说（意志形）",
+      "chinese": "話す → 说（意志形）",
       "japanese": "話そう",
       "kana": "はなそう",
       "romaji": "hanasou",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "去（意志形）",
+      "chinese": "行く → 去（意志形）",
       "japanese": "行こう",
       "kana": "いこう",
       "romaji": "ikou",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "死（意志形）",
+      "chinese": "死ぬ → 死（意志形）",
       "japanese": "死のう",
       "kana": "しのう",
       "romaji": "shinou",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "买（意志形）",
+      "chinese": "買う → 买（意志形）",
       "japanese": "買おう",
       "kana": "かおう",
       "romaji": "kaou",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "学习（意志形）",
+      "chinese": "勉強する → 学习（意志形）",
       "japanese": "勉強しよう",
       "kana": "べんきょうしよう",
       "romaji": "benkiyoushiyou",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "玩（意志形）",
+      "chinese": "遊ぶ → 玩（意志形）",
       "japanese": "遊ぼう",
       "kana": "あそぼう",
       "romaji": "asobou",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "吃（意志形）",
+      "chinese": "食べる → 吃（意志形）",
       "japanese": "食べよう",
       "kana": "たべよう",
       "romaji": "tabeyou",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "做（意志形）",
+      "chinese": "する → 做（意志形）",
       "japanese": "しよう",
       "kana": "しよう",
       "romaji": "shiyou",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "读（意志形）",
+      "chinese": "読む → 读（意志形）",
       "japanese": "読もう",
       "kana": "よもう",
       "romaji": "yomou",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "回（家）（意志形）",
+      "chinese": "帰る → 回（家）（意志形）",
       "japanese": "帰ろう",
       "kana": "かえろう",
       "romaji": "kaerou",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "来（意志形）",
+      "chinese": "来る → 来（意志形）",
       "japanese": "来よう",
       "kana": "こよう",
       "romaji": "koyou",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "看（意志形）",
+      "chinese": "見る → 看（意志形）",
       "japanese": "見よう",
       "kana": "みよう",
       "romaji": "miyou",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "知道（意志形）",
+      "chinese": "知る → 知道（意志形）",
       "japanese": "知ろう",
       "kana": "しろう",
       "romaji": "shirou",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "等（意志形）",
+      "chinese": "待つ → 等（意志形）",
       "japanese": "待とう",
       "kana": "まとう",
       "romaji": "matou",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "写（意志形）",
+      "chinese": "書く → 写（意志形）",
       "japanese": "書こう",
       "kana": "かこう",
       "romaji": "kakou",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "使用（意志形）",
+      "chinese": "使う → 使用（意志形）",
       "japanese": "使おう",
       "kana": "つかおう",
       "romaji": "tsukaou",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "叫（意志形）",
+      "chinese": "呼ぶ → 叫（意志形）",
       "japanese": "呼ぼう",
       "kana": "よぼう",
       "romaji": "yobou",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "打开（意志形）",
+      "chinese": "開ける → 打开（意志形）",
       "japanese": "開けよう",
       "kana": "あけよう",
       "romaji": "akeyou",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "站（意志形）",
+      "chinese": "立つ → 站（意志形）",
       "japanese": "立とう",
       "kana": "たとう",
       "romaji": "tatou",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "打扫（意志形）",
+      "chinese": "掃除する → 打扫（意志形）",
       "japanese": "掃除しよう",
       "kana": "そうじしよう",
       "romaji": "soujishiyou",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "走路（意志形）",
+      "chinese": "歩く → 走路（意志形）",
       "japanese": "歩こう",
       "kana": "あるこう",
       "romaji": "arukou",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "出门（意志形）",
+      "chinese": "出かける → 出门（意志形）",
       "japanese": "出かけよう",
       "kana": "でかけよう",
       "romaji": "dekakeyou",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "起床（意志形）",
+      "chinese": "起きる → 起床（意志形）",
       "japanese": "起きよう",
       "kana": "おきよう",
       "romaji": "okiyou",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "洗（意志形）",
+      "chinese": "洗う → 洗（意志形）",
       "japanese": "洗おう",
       "kana": "あらおう",
       "romaji": "araou",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "教（意志形）",
+      "chinese": "教える → 教（意志形）",
       "japanese": "教えよう",
       "kana": "おしえよう",
       "romaji": "oshieyou",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "跑（意志形）",
+      "chinese": "走る → 跑（意志形）",
       "japanese": "走ろう",
       "kana": "はしろう",
       "romaji": "hashirou",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "拿（意志形）",
+      "chinese": "持つ → 拿（意志形）",
       "japanese": "持とう",
       "kana": "もとう",
       "romaji": "motou",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "赶（时间）（意志形）",
+      "chinese": "急ぐ → 赶（时间）（意志形）",
       "japanese": "急ごう",
       "kana": "いそごう",
       "romaji": "isogou",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "住（意志形）",
+      "chinese": "住む → 住（意志形）",
       "japanese": "住もう",
       "kana": "すもう",
       "romaji": "sumou",

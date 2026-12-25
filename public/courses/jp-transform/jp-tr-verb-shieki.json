@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "知道（使役形）",
+      "chinese": "知る → 知道（使役形）",
       "japanese": "知らせる",
       "kana": "しらせる",
       "romaji": "shiraseru",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "说（使役形）",
+      "chinese": "話す → 说（使役形）",
       "japanese": "話させる",
       "kana": "はなさせる",
       "romaji": "hanasaseru",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "去（使役形）",
+      "chinese": "行く → 去（使役形）",
       "japanese": "行かせる",
       "kana": "いかせる",
       "romaji": "ikaseru",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "死（使役形）",
+      "chinese": "死ぬ → 死（使役形）",
       "japanese": "死なせる",
       "kana": "しなせる",
       "romaji": "shinaseru",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "游泳（使役形）",
+      "chinese": "泳ぐ → 游泳（使役形）",
       "japanese": "泳がせる",
       "kana": "およがせる",
       "romaji": "oyogaseru",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "来（使役形）",
+      "chinese": "来る → 来（使役形）",
       "japanese": "来させる",
       "kana": "こさせる",
       "romaji": "kosaseru",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "回（家）（使役形）",
+      "chinese": "帰る → 回（家）（使役形）",
       "japanese": "帰らせる",
       "kana": "かえらせる",
       "romaji": "kaeraseru",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "写（使役形）",
+      "chinese": "書く → 写（使役形）",
       "japanese": "書かせる",
       "kana": "かかせる",
       "romaji": "kakaseru",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "买（使役形）",
+      "chinese": "買う → 买（使役形）",
       "japanese": "買わせる",
       "kana": "かわせる",
       "romaji": "kawaseru",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "吃（使役形）",
+      "chinese": "食べる → 吃（使役形）",
       "japanese": "食べさせる",
       "kana": "たべさせる",
       "romaji": "tabesaseru",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "做（使役形）",
+      "chinese": "する → 做（使役形）",
       "japanese": "させる",
       "kana": "させる",
       "romaji": "saseru",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "看（使役形）",
+      "chinese": "見る → 看（使役形）",
       "japanese": "見させる",
       "kana": "みさせる",
       "romaji": "misaseru",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "读（使役形）",
+      "chinese": "読む → 读（使役形）",
       "japanese": "読ませる",
       "kana": "よませる",
       "romaji": "yomaseru",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "等（使役形）",
+      "chinese": "待つ → 等（使役形）",
       "japanese": "待たせる",
       "kana": "またせる",
       "romaji": "mataseru",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "学习（使役形）",
+      "chinese": "勉強する → 学习（使役形）",
       "japanese": "勉強させる",
       "kana": "べんきょうさせる",
       "romaji": "benkiyousaseru",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "玩（使役形）",
+      "chinese": "遊ぶ → 玩（使役形）",
       "japanese": "遊ばせる",
       "kana": "あそばせる",
       "romaji": "asobaseru",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "走路（使役形）",
+      "chinese": "歩く → 走路（使役形）",
       "japanese": "歩かせる",
       "kana": "あるかせる",
       "romaji": "arukaseru",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "赶（时间）（使役形）",
+      "chinese": "急ぐ → 赶（时间）（使役形）",
       "japanese": "急がせる",
       "kana": "いそがせる",
       "romaji": "isogaseru",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "叫（使役形）",
+      "chinese": "呼ぶ → 叫（使役形）",
       "japanese": "呼ばせる",
       "kana": "よばせる",
       "romaji": "yobaseru",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "跑（使役形）",
+      "chinese": "走る → 跑（使役形）",
       "japanese": "走らせる",
       "kana": "はしらせる",
       "romaji": "hashiraseru",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "住（使役形）",
+      "chinese": "住む → 住（使役形）",
       "japanese": "住ませる",
       "kana": "すませる",
       "romaji": "sumaseru",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "教（使役形）",
+      "chinese": "教える → 教（使役形）",
       "japanese": "教えさせる",
       "kana": "おしえさせる",
       "romaji": "oshiesaseru",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "出门（使役形）",
+      "chinese": "出かける → 出门（使役形）",
       "japanese": "出かけさせる",
       "kana": "でかけさせる",
       "romaji": "dekakesaseru",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "卖（使役形）",
+      "chinese": "売る → 卖（使役形）",
       "japanese": "売らせる",
       "kana": "うらせる",
       "romaji": "uraseru",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "使用（使役形）",
+      "chinese": "使う → 使用（使役形）",
       "japanese": "使わせる",
       "kana": "つかわせる",
       "romaji": "tsukawaseru",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "站（使役形）",
+      "chinese": "立つ → 站（使役形）",
       "japanese": "立たせる",
       "kana": "たたせる",
       "romaji": "tataseru",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "笑（使役形）",
+      "chinese": "笑う → 笑（使役形）",
       "japanese": "笑わせる",
       "kana": "わらわせる",
       "romaji": "warawaseru",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "打开（使役形）",
+      "chinese": "開ける → 打开（使役形）",
       "japanese": "開けさせる",
       "kana": "あけさせる",
       "romaji": "akesaseru",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "起床（使役形）",
+      "chinese": "起きる → 起床（使役形）",
       "japanese": "起きさせる",
       "kana": "おきさせる",
       "romaji": "okisaseru",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "洗（使役形）",
+      "chinese": "洗う → 洗（使役形）",
       "japanese": "洗わせる",
       "kana": "あらわせる",
       "romaji": "arawaseru",

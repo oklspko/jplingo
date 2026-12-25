@@ -1,12 +1,12 @@
 {
   "id": "jp-tr-verb-ta",
   "coursePackId": "jp-transform",
-  "title": "动词变形 · た形",
+  "title": "动词变形 · 简体过去",
   "order": 13,
   "statements": [
     {
       "id": "01",
-      "chinese": "游泳（た形）",
+      "chinese": "泳ぐ → 游泳（简体·过去·肯定）",
       "japanese": "泳いだ",
       "kana": "およいだ",
       "romaji": "oyoida",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "等（た形）",
+      "chinese": "待つ → 等（简体·过去·肯定）",
       "japanese": "待った",
       "kana": "まった",
       "romaji": "matta",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "做（た形）",
+      "chinese": "する → 做（简体·过去·肯定）",
       "japanese": "した",
       "kana": "した",
       "romaji": "shita",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "去（た形）",
+      "chinese": "行く → 去（简体·过去·肯定）",
       "japanese": "行った",
       "kana": "いった",
       "romaji": "itta",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "回（家）（た形）",
+      "chinese": "帰る → 回（家）（简体·过去·肯定）",
       "japanese": "帰った",
       "kana": "かえった",
       "romaji": "kaetta",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "知道（た形）",
+      "chinese": "知る → 知道（简体·过去·肯定）",
       "japanese": "知った",
       "kana": "しった",
       "romaji": "shitta",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "买（た形）",
+      "chinese": "買う → 买（简体·过去·肯定）",
       "japanese": "買った",
       "kana": "かった",
       "romaji": "katta",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "写（た形）",
+      "chinese": "書く → 写（简体·过去·肯定）",
       "japanese": "書いた",
       "kana": "かいた",
       "romaji": "kaita",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "看（た形）",
+      "chinese": "見る → 看（简体·过去·肯定）",
       "japanese": "見た",
       "kana": "みた",
       "romaji": "mita",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "玩（た形）",
+      "chinese": "遊ぶ → 玩（简体·过去·肯定）",
       "japanese": "遊んだ",
       "kana": "あそんだ",
       "romaji": "asonda",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "吃（た形）",
+      "chinese": "食べる → 吃（简体·过去·肯定）",
       "japanese": "食べた",
       "kana": "たべた",
       "romaji": "tabeta",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "读（た形）",
+      "chinese": "読む → 读（简体·过去·肯定）",
       "japanese": "読んだ",
       "kana": "よんだ",
       "romaji": "yonda",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "说（た形）",
+      "chinese": "話す → 说（简体·过去·肯定）",
       "japanese": "話した",
       "kana": "はなした",
       "romaji": "hanashita",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "来（た形）",
+      "chinese": "来る → 来（简体·过去·肯定）",
       "japanese": "来た",
       "kana": "きた",
       "romaji": "kita",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "学习（た形）",
+      "chinese": "勉強する → 学习（简体·过去·肯定）",
       "japanese": "勉強した",
       "kana": "べんきょうした",
       "romaji": "benkiyoushita",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "死（た形）",
+      "chinese": "死ぬ → 死（简体·过去·肯定）",
       "japanese": "死んだ",
       "kana": "しんだ",
       "romaji": "shinda",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "走路（た形）",
+      "chinese": "歩く → 走路（简体·过去·肯定）",
       "japanese": "歩いた",
       "kana": "あるいた",
       "romaji": "aruita",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "洗（た形）",
+      "chinese": "洗う → 洗（简体·过去·肯定）",
       "japanese": "洗った",
       "kana": "あらった",
       "romaji": "aratta",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "使用（た形）",
+      "chinese": "使う → 使用（简体·过去·肯定）",
       "japanese": "使った",
       "kana": "つかった",
       "romaji": "tsukatta",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "叫（た形）",
+      "chinese": "呼ぶ → 叫（简体·过去·肯定）",
       "japanese": "呼んだ",
       "kana": "よんだ",
       "romaji": "yonda",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "洗衣服（た形）",
+      "chinese": "洗濯する → 洗衣服（简体·过去·肯定）",
       "japanese": "洗濯した",
       "kana": "せんたくした",
       "romaji": "sentakushita",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "笑（た形）",
+      "chinese": "笑う → 笑（简体·过去·肯定）",
       "japanese": "笑った",
       "kana": "わらった",
       "romaji": "waratta",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "记住（た形）",
+      "chinese": "覚える → 记住（简体·过去·肯定）",
       "japanese": "覚えた",
       "kana": "おぼえた",
       "romaji": "oboeta",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "进入（た形）",
+      "chinese": "入る → 进入（简体·过去·肯定）",
       "japanese": "入った",
       "kana": "はいった",
       "romaji": "haitta",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "赶（时间）（た形）",
+      "chinese": "急ぐ → 赶（时间）（简体·过去·肯定）",
       "japanese": "急いだ",
       "kana": "いそいだ",
       "romaji": "isoida",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "打扫（た形）",
+      "chinese": "掃除する → 打扫（简体·过去·肯定）",
       "japanese": "掃除した",
       "kana": "そうじした",
       "romaji": "soujishita",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "拿出（た形）",
+      "chinese": "出す → 拿出（简体·过去·肯定）",
       "japanese": "出した",
       "kana": "だした",
       "romaji": "dashita",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "工作（た形）",
+      "chinese": "働く → 工作（简体·过去·肯定）",
       "japanese": "働いた",
       "kana": "はたらいた",
       "romaji": "hataraita",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "教（た形）",
+      "chinese": "教える → 教（简体·过去·肯定）",
       "japanese": "教えた",
       "kana": "おしえた",
       "romaji": "oshieta",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "出门（た形）",
+      "chinese": "出かける → 出门（简体·过去·肯定）",
       "japanese": "出かけた",
       "kana": "でかけた",
       "romaji": "dekaketa",

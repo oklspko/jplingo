@@ -1,7 +1,7 @@
 {
-  "version": "sha256:4ecc67c34ca4c78434fea95e3b6c79bf",
+  "version": "sha256:5efb9c95bdf29d45a01979f4118e4fdc",
   "base": "https://www.jplingo.cn",
-  "bytes": 7987393,
+  "bytes": 7993723,
   "files": [
     {
       "path": "courses/course-pack.json",
@@ -2320,8 +2320,8 @@
     },
     {
       "path": "courses/jp-transform/course-pack.json",
-      "size": 595,
-      "sha256": "122cc29107f4a5da9e82b058e1404520a7962fa21f487241323afe3845ec6482"
+      "size": 1071,
+      "sha256": "bbc84ba0858bd529ee40c3e1222943b859538e6d2bdfa26680bb853a1fb1324a"
     },
     {
       "path": "courses/jp-transform/jp-tr-adj1-01.json",
@@ -2340,53 +2340,53 @@
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-ba.json",
-      "size": 8141,
-      "sha256": "40840b046d13fc2af767274d340a6430b76d19271f37907a77ff3002ddf9aadc"
+      "size": 8495,
+      "sha256": "ae8dba19c28afecdccdfb2664dddab1176d60dbdb298c869b9514ab10eaddc06"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-ishi.json",
-      "size": 8231,
-      "sha256": "310c850c945d5491d1e88b37d8aab5a3b85abac57f91ff86bad9a0bae26cded9"
+      "size": 8591,
+      "sha256": "f4fada6d75f4f93862a31bb9ba3637516310be7550f1df62cd0c8430584df9ba"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-kanou.json",
-      "size": 8336,
-      "sha256": "6590494dc399445d152aa3a6768a05ecd57773146d38a65cf9acdc5d987a2219"
+      "size": 8693,
+      "sha256": "62dd0d86f54faa3cbcad742bc9c053ecde07f8484ea3b2c81060085b0184eec0"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-masu.json",
-      "size": 8518,
-      "sha256": "2d2785ad65c720d2d437fc2e5f9c2a54b6fe1e0d8e1958b45b2a0428c4c2e415"
+      "size": 9860,
+      "sha256": "c4c0b48470c7d3dbc9f234c4d79cb7d6b5ceca2ccdb0b81edb9cafc9c973e67e"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-meirei.json",
-      "size": 7864,
-      "sha256": "6f07ca2debf138005a6f6275773b5ae7f37bcfe680cf52efc049d8a0234bc5e1"
+      "size": 8221,
+      "sha256": "4dd49ef3c8205a829c0a5424c7bf652c1954e3a0ab78afc5bc8e0c55377ea64d"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-nai.json",
-      "size": 8507,
-      "sha256": "e891358b586e718ef11010b962cad22829c7bee3df01c88d20bcfc58380193da"
+      "size": 9677,
+      "sha256": "f4ded42a0af14086df15640fdb0225829ca3d8ccf7cb4d5e2769d205d01744a2"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-shieki.json",
-      "size": 8624,
-      "sha256": "87c0ab9d2d532e4914fc838a12002c6c48fdc1eb7bbc3f23be32f1a56593901f"
+      "size": 8978,
+      "sha256": "b8681639a3caad054fb2ecc4702891a329a22a189951a314e0471a9e24cdf759"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-ta.json",
-      "size": 8085,
-      "sha256": "b93c60fedd2d03635e57c0b9a8ae0c8f498ed4b94103dd1931ee891654a7d7d0"
+      "size": 8934,
+      "sha256": "40d7adee88814d125ed5a59c7614fcf323faede4e55198b0d77073e67747dcef"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-te.json",
-      "size": 8062,
-      "sha256": "a57554b4da8446cd708d1334649f5dd7255640feebdb83b1fb92af0ee6fb1e15"
+      "size": 8428,
+      "sha256": "61015ceac2bfd8fbce006a19f6e63f3fb67bc18761015dda8d478ce48879d585"
     },
     {
       "path": "courses/jp-transform/jp-tr-verb-ukemi.json",
-      "size": 8574,
-      "sha256": "fa4f1ec2d8c025387a17c7c74183d360f93cc39e93149491d21c8f5aee3a823b"
+      "size": 8919,
+      "sha256": "117bf7b8fd3e33313de87e010abe55a7af38a8d988f51d8d642a97e91cd8b36d"
     },
     {
       "path": "data/grammar-points.json",

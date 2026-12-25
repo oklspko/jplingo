@@ -6,7 +6,7 @@
   "statements": [
     {
       "id": "01",
-      "chinese": "来（て形）",
+      "chinese": "来る → 来（て形）",
       "japanese": "来て",
       "kana": "きて",
       "romaji": "kite",
@@ -19,7 +19,7 @@
     },
     {
       "id": "02",
-      "chinese": "买（て形）",
+      "chinese": "買う → 买（て形）",
       "japanese": "買って",
       "kana": "かって",
       "romaji": "katte",
@@ -32,7 +32,7 @@
     },
     {
       "id": "03",
-      "chinese": "回（家）（て形）",
+      "chinese": "帰る → 回（家）（て形）",
       "japanese": "帰って",
       "kana": "かえって",
       "romaji": "kaette",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04",
-      "chinese": "死（て形）",
+      "chinese": "死ぬ → 死（て形）",
       "japanese": "死んで",
       "kana": "しんで",
       "romaji": "shinde",
@@ -58,7 +58,7 @@
     },
     {
       "id": "05",
-      "chinese": "做（て形）",
+      "chinese": "する → 做（て形）",
       "japanese": "して",
       "kana": "して",
       "romaji": "shite",
@@ -71,7 +71,7 @@
     },
     {
       "id": "06",
-      "chinese": "说（て形）",
+      "chinese": "話す → 说（て形）",
       "japanese": "話して",
       "kana": "はなして",
       "romaji": "hanashite",
@@ -84,7 +84,7 @@
     },
     {
       "id": "07",
-      "chinese": "知道（て形）",
+      "chinese": "知る → 知道（て形）",
       "japanese": "知って",
       "kana": "しって",
       "romaji": "shitte",
@@ -97,7 +97,7 @@
     },
     {
       "id": "08",
-      "chinese": "吃（て形）",
+      "chinese": "食べる → 吃（て形）",
       "japanese": "食べて",
       "kana": "たべて",
       "romaji": "tabete",
@@ -110,7 +110,7 @@
     },
     {
       "id": "09",
-      "chinese": "玩（て形）",
+      "chinese": "遊ぶ → 玩（て形）",
       "japanese": "遊んで",
       "kana": "あそんで",
       "romaji": "asonde",
@@ -123,7 +123,7 @@
     },
     {
       "id": "10",
-      "chinese": "等（て形）",
+      "chinese": "待つ → 等（て形）",
       "japanese": "待って",
       "kana": "まって",
       "romaji": "matte",
@@ -136,7 +136,7 @@
     },
     {
       "id": "11",
-      "chinese": "读（て形）",
+      "chinese": "読む → 读（て形）",
       "japanese": "読んで",
       "kana": "よんで",
       "romaji": "yonde",
@@ -149,7 +149,7 @@
     },
     {
       "id": "12",
-      "chinese": "写（て形）",
+      "chinese": "書く → 写（て形）",
       "japanese": "書いて",
       "kana": "かいて",
       "romaji": "kaite",
@@ -162,7 +162,7 @@
     },
     {
       "id": "13",
-      "chinese": "学习（て形）",
+      "chinese": "勉強する → 学习（て形）",
       "japanese": "勉強して",
       "kana": "べんきょうして",
       "romaji": "benkiyoushite",
@@ -175,7 +175,7 @@
     },
     {
       "id": "14",
-      "chinese": "看（て形）",
+      "chinese": "見る → 看（て形）",
       "japanese": "見て",
       "kana": "みて",
       "romaji": "mite",
@@ -188,7 +188,7 @@
     },
     {
       "id": "15",
-      "chinese": "游泳（て形）",
+      "chinese": "泳ぐ → 游泳（て形）",
       "japanese": "泳いで",
       "kana": "およいで",
       "romaji": "oyoide",
@@ -201,7 +201,7 @@
     },
     {
       "id": "16",
-      "chinese": "去（て形）",
+      "chinese": "行く → 去（て形）",
       "japanese": "行って",
       "kana": "いって",
       "romaji": "itte",
@@ -214,7 +214,7 @@
     },
     {
       "id": "17",
-      "chinese": "站（て形）",
+      "chinese": "立つ → 站（て形）",
       "japanese": "立って",
       "kana": "たって",
       "romaji": "tatte",
@@ -227,7 +227,7 @@
     },
     {
       "id": "18",
-      "chinese": "赶（时间）（て形）",
+      "chinese": "急ぐ → 赶（时间）（て形）",
       "japanese": "急いで",
       "kana": "いそいで",
       "romaji": "isoide",
@@ -240,7 +240,7 @@
     },
     {
       "id": "19",
-      "chinese": "拿出（て形）",
+      "chinese": "出す → 拿出（て形）",
       "japanese": "出して",
       "kana": "だして",
       "romaji": "dashite",
@@ -253,7 +253,7 @@
     },
     {
       "id": "20",
-      "chinese": "走路（て形）",
+      "chinese": "歩く → 走路（て形）",
       "japanese": "歩いて",
       "kana": "あるいて",
       "romaji": "aruite",
@@ -266,7 +266,7 @@
     },
     {
       "id": "21",
-      "chinese": "教（て形）",
+      "chinese": "教える → 教（て形）",
       "japanese": "教えて",
       "kana": "おしえて",
       "romaji": "oshiete",
@@ -279,7 +279,7 @@
     },
     {
       "id": "22",
-      "chinese": "笑（て形）",
+      "chinese": "笑う → 笑（て形）",
       "japanese": "笑って",
       "kana": "わらって",
       "romaji": "waratte",
@@ -292,7 +292,7 @@
     },
     {
       "id": "23",
-      "chinese": "进入（て形）",
+      "chinese": "入る → 进入（て形）",
       "japanese": "入って",
       "kana": "はいって",
       "romaji": "haitte",
@@ -305,7 +305,7 @@
     },
     {
       "id": "24",
-      "chinese": "起床（て形）",
+      "chinese": "起きる → 起床（て形）",
       "japanese": "起きて",
       "kana": "おきて",
       "romaji": "okite",
@@ -318,7 +318,7 @@
     },
     {
       "id": "25",
-      "chinese": "洗衣服（て形）",
+      "chinese": "洗濯する → 洗衣服（て形）",
       "japanese": "洗濯して",
       "kana": "せんたくして",
       "romaji": "sentakushite",
@@ -331,7 +331,7 @@
     },
     {
       "id": "26",
-      "chinese": "住（て形）",
+      "chinese": "住む → 住（て形）",
       "japanese": "住んで",
       "kana": "すんで",
       "romaji": "sunde",
@@ -344,7 +344,7 @@
     },
     {
       "id": "27",
-      "chinese": "出门（て形）",
+      "chinese": "出かける → 出门（て形）",
       "japanese": "出かけて",
       "kana": "でかけて",
       "romaji": "dekakete",
@@ -357,7 +357,7 @@
     },
     {
       "id": "28",
-      "chinese": "工作（て形）",
+      "chinese": "働く → 工作（て形）",
       "japanese": "働いて",
       "kana": "はたらいて",
       "romaji": "hataraite",
@@ -370,7 +370,7 @@
     },
     {
       "id": "29",
-      "chinese": "打开（て形）",
+      "chinese": "開ける → 打开（て形）",
       "japanese": "開けて",
       "kana": "あけて",
       "romaji": "akete",
@@ -383,7 +383,7 @@
     },
     {
       "id": "30",
-      "chinese": "打扫（て形）",
+      "chinese": "掃除する → 打扫（て形）",
       "japanese": "掃除して",
       "kana": "そうじして",
       "romaji": "soujishite",
