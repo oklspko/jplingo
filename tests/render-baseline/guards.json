@@ -39,12 +39,15 @@
   },
   "/jp-editor/": {
     "mustContain": [
-      "日语课程编辑器",
-      "创建、编辑、导出日语课程",
-      "课程信息",
-      "句子列表"
+      "AI 日语课程制作",
+      "AI 制作课程",
+      "复制提示词",
+      "粘贴 AI 生成的 JSON"
     ],
-    "mustNotContain": []
+    "mustNotContain": [
+      "日语课程编辑器",
+      "创建、编辑、导出日语课程"
+    ]
   },
   "/jp-grammar/": {
     "mustContain": [

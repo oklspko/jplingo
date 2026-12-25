@@ -23,7 +23,10 @@ export interface CourseOption {
  * 因此页面里「谁先调用本 composable」会决定它与其它 onMounted 的先后 —— 目前由页面在其它
  * onMounted 之后调用（见 index.vue 编排区）。
  */
-export function useJpEditorPicker(course: Ref<JpCourse | null>) {
+export function useJpEditorPicker(
+  course: Ref<JpCourse | null>,
+  options: { autoLoad?: boolean } = {},
+) {
   // 课程选择器：列出「内置 + 已导入」的所有课程
   const packs = ref<JpCoursePack[]>([]);
   const selectedKey = ref("");
@@ -141,7 +144,8 @@ export function useJpEditorPicker(course: Ref<JpCourse | null>) {
   }
 
   // ===== 加载已有课程 =====
-  onMounted(loadCourseOptions);
+  // 手机端只保留 AI 制作导入：不自动加载课程列表/第一课（导入后刷新选项仍可正常工作）
+  if (options.autoLoad !== false) onMounted(loadCourseOptions);
 
   return {
     packs,

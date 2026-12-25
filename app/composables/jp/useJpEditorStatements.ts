@@ -12,7 +12,10 @@ import type { JpCourse, JpStatement } from "~/types/jp";
  * 单一数据源：句子数据本身（`course.statements`）由页面持有的 `course` ref 承载，
  * 本 composable 只**接收**它（不自己 ref 一份课程）；`showHelp` / `aiPrompt` / 词典状态归本 composable。
  */
-export function useJpEditorStatements(course: Ref<JpCourse | null>) {
+export function useJpEditorStatements(
+  course: Ref<JpCourse | null>,
+  options: { enableTokenizer?: boolean } = {},
+) {
   // 使用说明：默认展开，便于首次使用快速上手
   const showHelp = ref(true);
 
@@ -65,15 +68,20 @@ export function useJpEditorStatements(course: Ref<JpCourse | null>) {
 4. 句子要地道、实用，适合目标水平，避免生僻或超纲表达。
 5. 只输出 JSON，不要输出 Markdown 代码块或多余说明。`;
 
-  const {
-    ready: tokenizerReady,
-    error: tokenizerError,
-    retry: retryTokenizer,
-    analyzeSegment,
-  } = useJpTokenizer();
+  // 手机端只保留 AI 制作导入：不加载 ~18MB 分词词典（手动编辑界面也不会显示）
+  const tokenizer = options.enableTokenizer === false ? null : useJpTokenizer();
+  const tokenizerReady = tokenizer?.ready ?? ref(false);
+  const tokenizerError = tokenizer?.error ?? ref("");
+  const retryTokenizer = tokenizer?.retry ?? (async () => false);
+  const analyzeSegment: (seg: string) => { text: string; kana: string; romaji: string } =
+    tokenizer?.analyzeSegment ??
+    ((seg: string) => {
+      const kana = toHiragana(seg);
+      return { text: seg, kana, romaji: kanaToInputRomaji(kana) };
+    });
 
   async function onRetryTokenizer() {
-    await retryTokenizer();
+    if (tokenizer) await retryTokenizer();
   }
 
   // ===== 句子操作 =====

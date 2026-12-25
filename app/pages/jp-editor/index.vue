@@ -6,45 +6,49 @@
         <!-- ===== 顶部工具栏 ===== -->
         <header class="editor-header">
           <div>
-            <h1>日语课程编辑器</h1>
-            <p class="editor-subtitle">创建、编辑、导出日语课程</p>
+            <h1>{{ isMobile ? "AI 日语课程制作" : "日语课程编辑器" }}</h1>
+            <p class="editor-subtitle">
+              {{ isMobile ? "复制提示词给 AI → 粘贴/导入生成的课程 JSON" : "创建、编辑、导出日语课程" }}
+            </p>
           </div>
           <div class="editor-actions">
-            <div ref="pickerEl" class="course-picker">
-              <button class="editor-btn course-picker-trigger" @click="togglePicker">
-                <span class="picker-trigger-label">{{ selectedLabel || "📂 选择课程…" }}</span>
-                <span class="picker-caret">{{ pickerOpen ? "▴" : "▾" }}</span>
-              </button>
-              <transition name="picker">
-                <div v-if="pickerOpen" class="picker-panel">
-                  <div v-for="g in courseGroups" :key="g.packId" class="picker-group">
-                    <button class="picker-group-head" @click="toggleGroup(g.packId)">
-                      <span class="picker-group-arrow">{{ isGroupOpen(g.packId) ? "▾" : "▸" }}</span>
-                      <span class="picker-group-title">📁 {{ g.title }}</span>
-                      <span class="picker-group-count">{{ g.options.length }}</span>
-                    </button>
-                    <div v-if="isGroupOpen(g.packId)" class="picker-group-body">
-                      <button
-                        v-for="opt in g.options"
-                        :key="opt.key"
-                        class="picker-option"
-                        :class="{ active: opt.key === selectedKey }"
-                        @click="selectCourse(opt)"
-                      >
-                        {{ opt.label }}
+            <template v-if="!isMobile">
+              <div ref="pickerEl" class="course-picker">
+                <button class="editor-btn course-picker-trigger" @click="togglePicker">
+                  <span class="picker-trigger-label">{{ selectedLabel || "📂 选择课程…" }}</span>
+                  <span class="picker-caret">{{ pickerOpen ? "▴" : "▾" }}</span>
+                </button>
+                <transition name="picker">
+                  <div v-if="pickerOpen" class="picker-panel">
+                    <div v-for="g in courseGroups" :key="g.packId" class="picker-group">
+                      <button class="picker-group-head" @click="toggleGroup(g.packId)">
+                        <span class="picker-group-arrow">{{ isGroupOpen(g.packId) ? "▾" : "▸" }}</span>
+                        <span class="picker-group-title">📁 {{ g.title }}</span>
+                        <span class="picker-group-count">{{ g.options.length }}</span>
                       </button>
+                      <div v-if="isGroupOpen(g.packId)" class="picker-group-body">
+                        <button
+                          v-for="opt in g.options"
+                          :key="opt.key"
+                          class="picker-option"
+                          :class="{ active: opt.key === selectedKey }"
+                          @click="selectCourse(opt)"
+                        >
+                          {{ opt.label }}
+                        </button>
+                      </div>
                     </div>
+                    <div v-if="!courseGroups.length" class="picker-empty">暂无课程</div>
                   </div>
-                  <div v-if="!courseGroups.length" class="picker-empty">暂无课程</div>
-                </div>
-              </transition>
-            </div>
-            <button class="editor-btn" @click="loadSelectedCourse">加载</button>
-            <button class="editor-btn" @click="showCreateModal = true">
-              ➕ 新建
-            </button>
-            <label class="editor-btn">
-              📂 导入
+                </transition>
+              </div>
+              <button class="editor-btn" @click="loadSelectedCourse">加载</button>
+              <button class="editor-btn" @click="showCreateModal = true">
+                ➕ 新建
+              </button>
+            </template>
+            <label class="editor-btn" :class="{ primary: isMobile }">
+              📂 {{ isMobile ? "导入 JSON 文件" : "导入" }}
               <input
                 type="file"
                 accept=".json"
@@ -52,35 +56,37 @@
                 @change="importJson"
               />
             </label>
-            <button class="editor-btn" @click="openPasteModal">
-              📋 粘贴导入
+            <button class="editor-btn" :class="{ primary: isMobile }" @click="openPasteModal">
+              📋 {{ isMobile ? "粘贴 AI 生成的 JSON" : "粘贴导入" }}
             </button>
-            <button
-              class="editor-btn primary"
-              @click="exportJson"
-              :disabled="!course"
-            >
-              导出 JSON
-            </button>
-            <button
-              class="editor-btn"
-              @click="exportCoursePack"
-              :disabled="!course"
-            >
-              📦 导出课程包
-            </button>
-            <button
-              class="editor-btn primary"
-              @click="exportAllCourses"
-              :disabled="exportingAll"
-            >
-              {{ exportingAll ? "导出中…" : "📦 导出全部课程" }}
-            </button>
+            <template v-if="!isMobile">
+              <button
+                class="editor-btn primary"
+                @click="exportJson"
+                :disabled="!course"
+              >
+                导出 JSON
+              </button>
+              <button
+                class="editor-btn"
+                @click="exportCoursePack"
+                :disabled="!course"
+              >
+                📦 导出课程包
+              </button>
+              <button
+                class="editor-btn primary"
+                @click="exportAllCourses"
+                :disabled="exportingAll"
+              >
+                {{ exportingAll ? "导出中…" : "📦 导出全部课程" }}
+              </button>
+            </template>
           </div>
         </header>
 
-        <!-- ===== 使用说明 ===== -->
-        <section class="editor-help">
+        <!-- ===== 使用说明（桌面端） ===== -->
+        <section v-if="!isMobile" class="editor-help">
           <button class="help-toggle" @click="showHelp = !showHelp">
             <span>📖 使用说明：编辑器 + AI 制作自定义课程包</span>
             <span class="help-toggle-arrow">{{ showHelp ? "▲ 收起" : "▼ 展开" }}</span>
@@ -113,6 +119,38 @@
           </div>
         </section>
 
+        <!-- ===== 手机端：只保留 AI 制作导入 ===== -->
+        <section v-else class="editor-help mobile-ai-guide">
+          <button class="help-toggle" @click="showHelp = !showHelp">
+            <span>🤖 AI 制作课程</span>
+            <span class="help-toggle-arrow">{{ showHelp ? "▲ 收起" : "▼ 展开" }}</span>
+          </button>
+          <div v-if="showHelp" class="help-body">
+            <div class="help-step">
+              <h3>① 复制提示词给 AI</h3>
+              <p>
+                复制下面的提示词，发给 Claude / ChatGPT 等 AI，让它按格式生成课程 JSON。
+              </p>
+              <div class="prompt-box">
+                <pre>{{ aiPrompt }}</pre>
+                <button class="editor-btn small primary" @click="copyPrompt">📋 复制提示词</button>
+              </div>
+            </div>
+            <div class="help-step">
+              <h3>② 粘贴或导入生成的 JSON</h3>
+              <p>
+                点上方「📋 粘贴 AI 生成的 JSON」，或把 JSON 保存为文件后点「📂 导入 JSON 文件」。
+                导入成功后会直接出现在首页课程列表，可立即学习。
+              </p>
+            </div>
+            <p class="mobile-editor-note">
+              手机端只支持 AI 制作导入，不再提供手动逐句编辑。
+            </p>
+          </div>
+        </section>
+
+        <!-- ===== 桌面端：词典状态 + 手动编辑主体 ===== -->
+        <template v-if="!isMobile">
         <!-- ===== 词典状态（不阻塞编辑） ===== -->
         <div v-if="tokenizerError" class="dict-warning">
           <span>⚠️ 词典加载失败：自动「生成假名」不可用，请手动填写假名/罗马字。</span>
@@ -286,6 +324,7 @@
           <p>从上方下拉选择一个课程点「加载」，或点「➕ 新建」创建新课程</p>
           <p class="hint">支持编辑内置课程、已导入课程，也可新建自定义课程</p>
         </div>
+        </template>
       </div>
     </main>
 
@@ -353,8 +392,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
+import { MOBILE_MAX_WIDTH } from "~/utils/jpViewport";
 import { useJpEditorPicker } from "~/composables/jp/useJpEditorPicker";
 import { useJpEditorCreate } from "~/composables/jp/useJpEditorCreate";
 import { useJpEditorImport } from "~/composables/jp/useJpEditorImport";
@@ -365,6 +405,38 @@ import type { JpCourse } from "~/types/jp";
 // 编辑器当前编辑的课程：**唯一一份**，由页面建 ref 后注入各 composable
 // （课程选择器 / 新建 / 导入 / 句子编辑 / 导出都要读写它，各建一份就会分家）。
 const course = ref<JpCourse | null>(null);
+
+// 手机端（与全站 @media (max-width: 768px) 同一断点）只保留 AI 制作导入：
+// 不渲染手动编辑界面、不加载分词词典、不自动加载课程列表。
+const mobileQuery = `(max-width: ${MOBILE_MAX_WIDTH}px)`;
+const isMobile = ref(
+  typeof window !== "undefined" && typeof window.matchMedia === "function"
+    ? window.matchMedia(mobileQuery).matches
+    : false,
+);
+let mobileMediaQuery: MediaQueryList | null = null;
+function onMobileMediaChange(e: MediaQueryListEvent) {
+  // 跨断点缩放/旋转时整页重载，保证「是否加载词典/课程列表」与界面模式一致
+  if (e.matches !== isMobile.value) window.location.reload();
+}
+onMounted(() => {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+  mobileMediaQuery = window.matchMedia(mobileQuery);
+  isMobile.value = mobileMediaQuery.matches;
+  if (typeof mobileMediaQuery.addEventListener === "function") {
+    mobileMediaQuery.addEventListener("change", onMobileMediaChange);
+  } else {
+    mobileMediaQuery.addListener?.(onMobileMediaChange);
+  }
+});
+onBeforeUnmount(() => {
+  if (!mobileMediaQuery) return;
+  if (typeof mobileMediaQuery.removeEventListener === "function") {
+    mobileMediaQuery.removeEventListener("change", onMobileMediaChange);
+  } else {
+    mobileMediaQuery.removeListener?.(onMobileMediaChange);
+  }
+});
 
 // ===== 句子与分词编辑（含词典状态、使用说明、AI 提示词模板） =====
 const {
@@ -383,7 +455,7 @@ const {
   autoSplitTokens,
   isStatementValid,
   getValidationMessage,
-} = useJpEditorStatements(course);
+} = useJpEditorStatements(course, { enableTokenizer: !isMobile.value });
 
 // ===== 课程选择器（含 onMounted(loadCourseOptions) 与 document click 监听注册） =====
 // ⚠️ 它必须在上面几个 composable 之后调用：原页面里 tokenizer（`useJpTokenizer` 的 onMounted）
@@ -404,7 +476,7 @@ const {
   loadSelectedCourse,
   refreshCourseOptions,
   loadCourse,
-} = useJpEditorPicker(course);
+} = useJpEditorPicker(course, { autoLoad: !isMobile.value });
 
 // ===== 新建课程 =====
 const { showCreateModal, newCourse, closeCreateModal, createCourse } =
@@ -454,6 +526,32 @@ async function copyPrompt() {
 @media (max-width: 768px) {
   .jp-page-main {
     margin-left: 0;
+  }
+
+  .editor-container {
+    padding: 28px 16px;
+  }
+
+  .editor-header {
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+
+  .editor-header h1 {
+    font-size: 24px;
+  }
+
+  .editor-actions {
+    width: 100%;
+  }
+
+  .editor-actions .editor-btn {
+    flex: 1 1 auto;
+    padding: 12px 16px;
+  }
+
+  .prompt-box pre {
+    max-height: 260px;
   }
 }
 
@@ -849,6 +947,16 @@ async function copyPrompt() {
   border-radius: 4px;
   font-size: 13px;
   color: #0284c7;
+}
+
+.mobile-editor-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .prompt-box {
