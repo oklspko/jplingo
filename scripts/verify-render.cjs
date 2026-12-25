@@ -715,6 +715,9 @@ function normalizeLines(pieces) {
     // 语音选项行与「当前可用日语语音 N 个」不参与快照对比（否则 /jp-me 永远因环境不同而红）。
     s = s.replace(/当前可用日语语音\s*\d+\s*个/g, "当前可用日语语音 <N> 个");
     if (/ - Japanese \(Japan\)$/.test(s)) continue;
+    // CI 出口访问 GitHub API 会被限流（HTTP 403），本机通常成功；错误提示行不参与快照，
+    // 否则「检查更新失败（HTTP 403）」会让 /jp-me 在某些环境下多出一行。
+    if (/失败（HTTP \d+）$/.test(s)) continue;
     if (out[out.length - 1] !== s || s.length > 1) out.push(s);
   }
   // 去掉归一化后变成占位符堆叠的空壳行（例如只剩 <BUSY>）
