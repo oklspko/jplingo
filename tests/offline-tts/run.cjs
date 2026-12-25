@@ -32,6 +32,7 @@ const specs = [
   "spec.ts",
   "spec-sound.ts",
   "spec-tts-text.ts",
+  "spec-pitch-accent.ts",
   "spec-bundled.ts",
   "spec-bundled-fail.ts",
   "spec-viewport.ts",

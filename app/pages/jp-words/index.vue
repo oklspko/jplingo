@@ -195,6 +195,7 @@
                     :card="card"
                     layout="inline"
                     :playing="speakingId === card.id"
+                    :accents="pitchAccentsFor(card)"
                     @speak="speakCard"
                     @details="openDetail"
                   />
@@ -209,6 +210,7 @@
                 :card="card"
                 layout="grid"
                 :playing="speakingId === card.id"
+                :accents="pitchAccentsFor(card)"
                 @speak="speakCard"
                 @details="openDetail"
               />
@@ -235,6 +237,7 @@
       :source="examplesSource"
       :playing="speakingId === detailCard.id"
       :playing-example-id="speakingExampleId"
+      :accents="pitchAccentsFor(detailCard)"
       @close="closeDetail"
       @speak="speakCard"
       @speak-example="speakExample"
@@ -250,6 +253,7 @@ import JpWordFunctionalCard from "~/components/jp/JpWordFunctionalCard.vue";
 import JpWordDetailDialog from "~/components/jp/JpWordDetailDialog.vue";
 import { speakJapanese } from "~/composables/jp/useJpSound";
 import { fetchDataJson } from "~/composables/jp/useJpData";
+import { lookupPitchAccents, type PitchAccentFile } from "~/utils/jpPitchAccent";
 import {
   buildDictWordCards,
   filterDictWordCards,
@@ -272,6 +276,12 @@ const categories = ref<string[]>([]);
 const words = ref<DictWordRow[]>([]);
 const examplesByCard = ref<Record<string, DictWordExampleFile["examples"][string]>>({});
 const examplesSource = ref<DictWordExampleSource | null>(null);
+const pitchAccentFile = ref<PitchAccentFile | null>(null);
+
+/** 一张词卡的高低声调数据（没有匹配到时为空数组，界面不显示） */
+function pitchAccentsFor(card: DictWordCard): number[] {
+  return lookupPitchAccents(pitchAccentFile.value, card.surface, card.reading);
+}
 
 const query = ref("");
 const activeLevel = ref("");
@@ -393,7 +403,7 @@ async function speakCard(card: DictWordCard): Promise<void> {
   speakingExampleId.value = null;
   speakingId.value = card.id;
   try {
-    // 和旧词库行一致：预生成音频 → 离线引擎 → 系统 TTS → 浏览器 TTS。
+    // 和旧词库行一致：离线引擎 → 系统 TTS → 浏览器 TTS。
     await speakJapanese(card.audioText || card.reading);
   } catch (err) {
     console.warn("播放词库发音失败：", err);
@@ -427,7 +437,7 @@ async function load(): Promise<void> {
   loading.value = true;
   loadError.value = "";
   try {
-    const [wordsData, examplesData] = await Promise.all([
+    const [wordsData, examplesData, accentsData] = await Promise.all([
       fetchDataJson<{
         levels?: DictLevel[];
         categories?: string[];
@@ -438,6 +448,11 @@ async function load(): Promise<void> {
         console.warn("例句数据加载失败，词库仍可浏览：", err);
         return null;
       }),
+      fetchDataJson<PitchAccentFile>("dict/word-accents.json").catch((err) => {
+        // 音调是增强信息：加载失败时词库照常展示，只是不显示高低音。
+        console.warn("高低音数据加载失败，词库仍可浏览：", err);
+        return null;
+      }),
     ]);
 
     levels.value = wordsData.levels || [];
@@ -445,6 +460,7 @@ async function load(): Promise<void> {
     words.value = wordsData.words || [];
     examplesByCard.value = examplesData?.examples || {};
     examplesSource.value = examplesData?.source || null;
+    pitchAccentFile.value = accentsData || null;
     viewMode.value = "list";
     resetBrowsingState();
   } catch (err) {

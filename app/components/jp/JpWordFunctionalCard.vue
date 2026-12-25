@@ -44,6 +44,12 @@
       <span v-if="card.showReading" class="word-func-card__reading">{{ card.reading }}</span>
     </div>
 
+    <JpPitchAccent
+      v-if="accents.length"
+      :reading="card.reading"
+      :accents="accents"
+    />
+
     <p class="word-func-card__meaning">{{ primaryMeaning }}</p>
 
     <footer class="word-func-card__footer">
@@ -72,6 +78,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import JpPitchAccent from "~/components/jp/JpPitchAccent.vue";
 import type { DictWordCard } from "~/utils/jpWordCards";
 
 const props = withDefaults(
@@ -79,8 +86,9 @@ const props = withDefaults(
     card: DictWordCard;
     layout?: "inline" | "grid";
     playing?: boolean;
+    accents?: number[];
   }>(),
-  { layout: "grid", playing: false },
+  { layout: "grid", playing: false, accents: () => [] },
 );
 
 defineEmits<{

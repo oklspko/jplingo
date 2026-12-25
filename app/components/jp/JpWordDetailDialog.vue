@@ -58,6 +58,13 @@
 
             <div class="word-detail-divider"></div>
 
+            <JpPitchAccent
+              v-if="accents.length"
+              :reading="card.reading"
+              :accents="accents"
+              detailed
+            />
+
             <div class="word-detail-columns">
               <section class="word-detail-section">
                 <h3 class="word-detail-label">全部释义</h3>
@@ -174,6 +181,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import JpPitchAccent from "~/components/jp/JpPitchAccent.vue";
 import {
   splitExampleHighlight,
   type DictWordCard,
@@ -188,8 +196,9 @@ const props = withDefaults(
     source?: DictWordExampleSource | null;
     playing?: boolean;
     playingExampleId?: number | null;
+    accents?: number[];
   }>(),
-  { examples: () => [], source: null, playing: false, playingExampleId: null },
+  { examples: () => [], source: null, playing: false, playingExampleId: null, accents: () => [] },
 );
 
 const emit = defineEmits<{
