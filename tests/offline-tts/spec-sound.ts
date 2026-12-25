@@ -270,6 +270,20 @@ async function main() {
   eq("无 baseUrl 时不发远程请求",
     trace.some((t) => t.includes("/tts/word?")), false);
 
+  trace.length = 0;
+  pluginState.calls.length = 0;
+  mockState.native = false;
+  eq("网页/电脑端：即使有 baseUrl + accent，也不请求远程 WAV，直接走浏览器 TTS",
+    await speakJapaneseWord("はし", {
+      baseUrl: "https://api.jplingo.cn/tts/word", accent: 2,
+    }), "web-speech");
+  await settle();
+  eq("网页端没有请求 /tts/word", trace.some((t) => t.includes("/tts/word?")), false);
+  eq("网页端没有调用离线合成", pluginState.calls.filter((c) => c.startsWith("speak:")).length, 0);
+  check("网页端直接用了浏览器 speechSynthesis",
+    trace.some((t) => t.startsWith("webSpeech.speak:")), trace.join(" | "));
+  mockState.native = true;
+
   const failed = results.filter((r) => !r.ok);
   console.log(`\n合计 ${results.length} 项，失败 ${failed.length} 项`);
   if (failed.length) {

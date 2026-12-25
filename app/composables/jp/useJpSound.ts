@@ -394,6 +394,7 @@ async function playRemoteWordAudio(url: string, timeoutMs = 3000): Promise<boole
  *   配置了 NUXT_PUBLIC_WORD_TTS_URL 且有音调数据时，优先播放服务端按字典音调
  *   调整过的单词音频（保音色，F0 按一声/三声档位调整）；失败/超时/未配置则
  *   无缝回退 speakJapanese 原链（内置离线 → 系统 TTS → 浏览器 TTS）。
+ *   仅原生 App 使用：电脑/手机网页端不请求服务端生成的音频，直接走浏览器自带 TTS。
  *   句子不使用这个函数（句调仍交给原引擎自然处理）。
  */
 export async function speakJapaneseWord(
@@ -402,6 +403,11 @@ export async function speakJapaneseWord(
 ): Promise<SpeakSource> {
   if (!reading) return "none";
   if (typeof window === "undefined") return "none";
+  // 网页/电脑端不使用离线语音生成的音频：直接走浏览器自带 speechSynthesis。
+  // 只有 Capacitor 原生 App（手机端）才保留远程高低音 WAV / 内置离线引擎。
+  if (!Capacitor.isNativePlatform()) {
+    return speakJapanese(reading, 1.0);
+  }
   const url = wordPitchAudioUrl(opts?.baseUrl, reading, opts?.accent);
   if (!url) {
     // 没配置服务 / 没有音调数据 / 参数非法：直接走原来的发音链
@@ -417,7 +423,7 @@ export async function speakJapaneseWord(
 
 /**
  * 发音实际走了哪条路。
- * - word-pitch：词卡高低音远程音频（第二期，仅词卡单词、配置了服务时）
+ * - word-pitch：词卡高低音远程音频（第二期，仅原生 App 词卡单词、配置了服务时）
  * - offline：内置离线引擎
  * - system-tts：系统 TTS（安卓缺日语音色时会「静默无声」）
  * - web-speech：浏览器 TTS（WebView 里通常拿不到日语语音）
