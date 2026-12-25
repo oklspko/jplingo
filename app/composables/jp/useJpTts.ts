@@ -268,7 +268,7 @@ const inflight = new Map<string, Promise<string | null>>();
 
 /**
  * 合成一句话，返回本地 WAV 绝对路径（失败返回 null）。
- * 作为发音链里「预生成音频」之后的兜底，见 useJpSound.speakJapanese。
+ * 发音链第一梯队（原生端），见 useJpSound.speakJapanese。
  */
 export async function synthesizeOffline(
   text: string,

@@ -33,7 +33,7 @@ Nuxt 3 日语学习应用：连词成句 + 语法词典 + 答题练习 + 离线�
 - **模糊查询**：`app/utils/jpFuzzy.ts`（词库 `jp-words`、语法条库 `jp-grammar` 共用）——归一化（NFKC / 大小写 / 片假名→平假名 / 去空格标点）+ `fieldScore` 分级（完全 1000 > 前缀 760 > 包含 620 > 子序列 380）+ 空格分词 AND + 按分数稳定排序。
   两个坑：① **罗马字转假名只对「纯拉丁且含元音」的词做**，否则 `N5` 会被 wanakana 转成「ん5」，等级搜索直接失效；② 命中面要覆盖 `kanji/kana/meaning/pos/category/等级label`（语法条还要 `setsuzoku/note/analysis/例句`），别只搜 pattern。
   自测：`tests/offline-tts/spec-fuzzy.ts`（含真实数据风格用例）。
-- **词库发音**：功能卡与详情卡上的喇叭按钮走 `speakJapanese(audioText)`（`audioText` 是去掉前导 `〜` 后的读音），自动享受「预生成音频 → 内置离线引擎 → 系统 TTS → 浏览器 TTS」四级回退；播放中该卡喇叭短暂高亮。第一层列表行本身用于展开功能卡，不承担发音。
+- **词库发音**：功能卡与详情卡上的喇叭按钮走 `speakJapanese(audioText)`（`audioText` 是去掉前导 `〜` 后的读音），自动享受「内置离线引擎 → 系统 TTS → 浏览器 TTS」三级回退（2026-12-26 已取消预生成 mp3）；播放中该卡喇叭短暂高亮。第一层列表行本身用于展开功能卡，不承担发音。
 - **下载页体积不写死**：`app/pages/release/index.vue` 先问 GitHub Releases API（`releases/latest`，有 CORS，能拿 `assets[].size` 与 `tag_name`），失败再对下载地址发 `HEAD` 读 `content-length`，都失败才退化为不含数字的说明文案（别再把「约 95MB」这类写死的数字塞回模板）。
 - **词库三层卡片（/jp-words）**：默认 L1 列表每行只显示写法 + 首条释义；点行原位展开 L2 功能卡；`全部展开` 切换 L2 网格；只有 L2 的「详情」打开 L3 完整单词卡。卡片由 `app/utils/jpWordCards.ts` 从 `words.json` 运行时归并（12,400 行 → 11,022 张，按清洗后写法+读音合并、清 `[假名]`、字段去重保序）；不要再加记忆/复习/掌握/存储状态。L3 例句来自 `public/dict/word-examples.json`（Tatoeba 导出，CC BY 2.0 FR，每卡最多 2 条、中文译文可选），界面必须保留每句的 Tatoeba 链接、作者与许可；重建用 `scripts/fetch-tatoeba-exports.py` + `scripts/build-word-examples.mjs`。设计与验收见 `docs/word-card-design.md`。
 
@@ -59,9 +59,8 @@ Nuxt 3 日语学习应用：连词成句 + 语法词典 + 答题练习 + 离线�
   App 首次启动调 `installFromAssets()` 一次性拷到 `filesDir/tts-ja`（不联网）。「我的」页那个 123MB 下载入口保留为兜底，装好就不显示。
   `isReady()` 的语义要记牢：**`ready` 只表示 filesDir 里现在就能用**（`initTts()` 只从 filesDir 读模型），`bundled` 只是提示前端去拷贝一次；
   早期把 ready 写成 `downloaded || bundled`，结果新装机报 ready=true 但文件还不在 → 每次合成必失败。
-- **预生成音频不再进 APK**：CI 在 `cap sync` 之前 `rm -rf .output/public/audio`（Style-Bert-VITS2 本地合成的 mp3，实测占 APK 71.8MB / 10625 个文件）。
-- **预生成音频统一用本地 Style-Bert-VITS2**（v1.2.59 起，讯飞方案已清理）：`scripts/generate-tts-local.cjs`（本地服务 `http://127.0.0.1:5000`，用法见 `scripts/README-TTS-local.md`）；`public/audio/manifest.json` 是 `kana → md5(kana).mp3`。`--force` 全量重生成，默认跳过已有；`--test "こんにちは"` 试听。
-  **仓库与网页端仍保留这些 mp3**（`public/audio/` 未删除），网页体验不变；APK 里 0 个音频文件，全靠内置引擎发音。
+- **预生成音频已全部取消（2026-12-26）**：`public/audio/` 整目录删除（原先预生成的 mp3 + manifest），生成脚本 `generate-tts-local.cjs` / `README-TTS-local.md` 也删了；CI 里 `rm -rf .output/public/audio` 已无对象（保留无害）。
+- **网页端靠浏览器自带 TTS（speechSynthesis）发声**：`useJpSound.speakJapanese` 的链变为 **内置离线引擎（原生）→ 系统 TTS（原生）→ 浏览器 TTS（网页）**（`audio` 这一档没有了）。「我的 → 🗣️ 发音设置（浏览器）」可选浏览器日语语音 + 语速（localStorage：`jp-web-voice` / `jp-web-rate`；`browserVoiceOptions` 来自 `getVoices()` 的 ja-* 语音）。
 - 原生插件 `android/app/src/main/java/com/jplingo/app/JpTtsPlugin.java`（Capacitor 名 `JpTts`，`MainActivity` 注册）：
   `isReady` / `installFromAssets`（内置模型拷进 filesDir）/ `installModel`（解压用户下载的 .tar.bz2，兜底路径）/
   `prepare`（预热）/ `speak`（WAV 写到 `cacheDir/tts/<md5(text|sid|speed|steps)>.wav`，回传音频 `duration`）/ `release`。`initTts` 必须保持 `synchronized`。
@@ -72,12 +71,12 @@ Nuxt 3 日语学习应用：连词成句 + 语法词典 + 答题练习 + 离线�
 - 模型 `sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2`（128,774,318 B ≈ 123MiB，GitHub Release `tts-models`）：
   `lang=ja`、语者 sid 0–9、采样率 44100（实测；官方文档页写的 24000 已过时）；7 个文件 = duration_predictor / text_encoder / vector_estimator / vocoder 的 `.int8.onnx` + `tts.json` + `unicode_indexer.bin` + `voice.bin`（按顶层目录整体解压，插件会剥掉包内第一层目录）。
 - 前端：`app/composables/jp/useJpTts.ts`（插件桥接：内置模型拷贝优先、`@capacitor/filesystem` 原生下载为兜底——镜像优先/官方兜底、进度事件、大小校验 → `installModel`；合成结果按句缓存）；
-  发音链在 `app/composables/jp/useJpSound.ts` 的 `speakJapanese`：**预生成音频 → 内置离线引擎 → 系统 TTS → 浏览器 TTS**（APK 里没有 mp3 了，实际是后三级）；
+  发音链在 `app/composables/jp/useJpSound.ts` 的 `speakJapanese`：**内置离线引擎 → 系统 TTS → 浏览器 TTS**（2026-12-26 取消预生成 mp3 后为三级）；
   UI 在「我的」页「离线发音」卡片（内置准备中 / 已就绪（APK 内置）/ 试听 / 语者·步数 / 兜底下载）。
 - 兜底下载地址默认官方 Release，可用 `NUXT_TTS_MODEL_URL` 覆盖为自托管（如 `https://api.jplingo.cn/tts/...`，见 DEPLOY.md）。
 - 排查：装 APK 后首启会自动把内置语音拷到应用目录（「我的 → 离线发音」会显示「正在准备内置语音…」，需约 170MB 空闲）；装完点「试听」；无声先看该卡片的状态/报错。
 - 自测（改发音链或课程顺序后必跑）：`node tests/offline-tts/run.cjs` —— 用 esbuild 把 `tests/offline-tts/` 下的 spec 与 mock 的 Capacitor 插件打包后在 Node 里跑，
-  共 235 项断言：`spec`（下载/解压/缓存/并发/状态自愈）、`spec-sound`（四级发音回退）、`spec-bundled` 与 `spec-bundled-fail`（内置模型拷贝成功/失败）、
+  共 235 项断言：`spec`（下载/解压/缓存/并发/状态自愈）、`spec-sound`（三级发音回退（预生成 mp3 已取消））、`spec-bundled` 与 `spec-bundled-fail`（内置模型拷贝成功/失败）、
   `spec-viewport`（强制移动端布局）、`spec-preload`（学习页按序预加载）、`spec-growing`（**短句在前长句在后 + 五条不变量 + 「と」≤3 + 不重复内容词**，直接读 `public/courses/jp-growing/*.json` 校验真实课程）、
   `spec-fuzzy`（模糊查询）、`spec-datapack`（数据热更新：只下变化文件、索引最后、截断中止、缓存优先与回退）（不进 CI）。
 - 音质与延迟实测（2026-10-01，本机桌面，`scripts/tts-quality-poc.py` 可复现）：采样率 **44100**（文档写的 24000 已过时）、语者 10 个；

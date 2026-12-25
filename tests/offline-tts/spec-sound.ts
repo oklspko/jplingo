@@ -1,7 +1,7 @@
 // useJpSound.speakJapanese 的发音回退链测试（真实代码 + mock 插件/浏览器 API）
 // 运行：node tests/offline-tts/run.cjs
 //
-// 发音链：预生成音频 → 内置离线引擎（装了模型）→ 系统 TTS → 浏览器 TTS
+// 发音链（2026-12-26 起已取消预生成 mp3）：内置离线引擎（装了模型）→ 系统 TTS → 浏览器 TTS
 // 这里不仅断言各级是否被调用，还断言 speakJapanese 返回的「实际走了哪条路」，
 // 以及据此给出的「去下载内置语音」提示判定。
 import { Capacitor, mockState, pluginState, speakHook } from "@capacitor/core";
@@ -98,20 +98,7 @@ async function main() {
   // 预生成音频清单：只有「こんにちは」有 mp3
   installGlobals({ こんにちは: "abc123.mp3" });
 
-  console.log("\n[1] 有预生成音频：只放 mp3，不该动用任何 TTS");
-  trace.length = 0;
-  pluginState.calls.length = 0;
-  ttsState.calls.length = 0;
-  audioState.playResults = ["ok"];
-  eq("返回 audio（走了预生成音频）", await speakJapanese("こんにちは"), "audio");
-  await settle();
-  check("播放了 /audio/abc123.mp3", trace.includes("audio.play(/audio/abc123.mp3)"), trace.join(" | "));
-  eq("没调内置离线引擎 speak", pluginState.calls.filter((c) => c.startsWith("speak:")).length, 0);
-  eq("没调系统 TTS", ttsState.calls.filter((c) => c.startsWith("speak:")).length, 0);
-  eq("没走浏览器 TTS", trace.filter((t) => t.startsWith("webSpeech.speak")).length, 0);
-  eq("有音频不提示装内置语音", shouldSuggestOfflineEngine("audio"), false);
-
-  console.log("\n[2] 没有音频 + 装了模型：走内置离线引擎");
+  console.log("\n[2] 已无预生成音频 + 装了模型：走内置离线引擎");
   pluginState.ready = true;
   await downloadOfflineTtsModel(); // 让 installed=true（走真实的下载+安装流程）
   trace.length = 0;
@@ -160,23 +147,6 @@ async function main() {
   );
   ttsState.failSpeak = false;
 
-  console.log("\n[5] 预生成音频播不出来：降级到内置离线引擎（且只合成一遍）");
-  pluginState.ready = true;
-  await downloadOfflineTtsModel();
-  trace.length = 0;
-  pluginState.calls.length = 0;
-  ttsState.calls.length = 0;
-  audioState.playResults = ["fail", "ok"]; // mp3 播放失败 → 后面的 WAV 成功
-  eq("返回 offline（降级成功）", await speakJapanese("こんにちは"), "offline");
-  await settle();
-  check(
-    "mp3 播失败后仍发出声音",
-    trace.some((t) => t.startsWith("audio.play(https://localhost/_capacitor_file_")),
-    trace.join(" | "),
-  );
-  eq("同一个只合成一遍（error 事件 + play 拒绝只算一次）", pluginState.calls.filter((c) => c.startsWith("speak:")).length, 1);
-  eq("没退到系统 TTS（离线引擎已够）", ttsState.calls.filter((c) => c.startsWith("speak:")).length, 0);
-
   console.log("\n[6] 网页端（非原生）：不应调用任何原生插件、也不提示");
   mockState.native = false;
   trace.length = 0;
@@ -201,10 +171,10 @@ async function main() {
   trace.length = 0;
   pluginState.calls.length = 0;
   audioState.playResults = ["ok"];
-  prefetchJapanese("いただきます"); // 没有预生成音频、也没合成过 → 提前合成
-  prefetchJapanese("こんにちは"); // 清单里有 mp3 → 不该浪费算力
+  prefetchJapanese("いただきます"); // 没合成过 → 提前合成
+  prefetchJapanese("こんにちは"); // 已无 mp3 清单 → 同样要预合成
   await settle();
-  eq("只对没音频的那句做了预合成", pluginState.calls.filter((c) => c.startsWith("speak:")).length, 1);
+  eq("两句都做了预合成（不再有 mp3 清单可跳过）", pluginState.calls.filter((c) => c.startsWith("speak:")).length, 2);
   eq("预合成不播放", trace.filter((t) => t.startsWith("audio.play")).length, 0);
   trace.length = 0;
   pluginState.calls.length = 0;

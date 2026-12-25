@@ -1,6 +1,5 @@
 import { Capacitor } from "@capacitor/core";
 import { ref } from "vue";
-import { cacheBustUrl } from "~/composables/jp/useJpBuildId";
 import {
   offlineTtsInstalled,
   refreshOfflineTtsStatus,
@@ -109,43 +108,66 @@ export function playErrorSound() {
 }
 
 /* ============================================================
-   日语发音 —— 优先播放预生成的音频（public/audio，Style-Bert-VITS2 本地合成）；
-   没有音频时依次退回：内置离线引擎（装了模型）→ 系统 TTS → 浏览器 TTS
+   日语发音 —— 2026-12-26 起取消所有预生成 mp3：
+   内置离线引擎（原生、装了模型）→ 系统 TTS（原生）→ 浏览器 TTS（网页）
    ============================================================ */
 
-// 音频静态目录。若以后把音频挪到自托管服务器，改这里即可（如 https://api.jplingo.cn/audio）
-const AUDIO_BASE = "/audio";
+/* ============================================================
+   网页端发音设置：浏览器自带语音（speechSynthesis）的语速 / 语音选择
+   2026-12-26：取消所有预生成 mp3（public/audio 已删），网页端直接用浏览器自己的 TTS 发声
+   ============================================================ */
+export const BROWSER_RATE_CHOICES = [0.6, 0.75, 0.9, 1.0, 1.1, 1.25, 1.5];
+const BROWSER_VOICE_KEY = "jp-web-voice";
+const BROWSER_RATE_KEY = "jp-web-rate";
 
-let manifest: Record<string, string> | null = null;
-let manifestPromise: Promise<Record<string, string> | null> | null = null;
-let audioEl: HTMLAudioElement | null = null;
-
-// 懒加载 public/audio/manifest.json（kana → 文件名），失败返回 null
-function loadManifest(): Promise<Record<string, string> | null> {
-  if (manifest) return Promise.resolve(manifest);
-  if (!manifestPromise) {
-    manifestPromise = fetch(cacheBustUrl(`${AUDIO_BASE}/manifest.json`))
-      .then((r) => (r.ok ? r.json() : null))
-      .catch(() => null)
-      .then((m) => {
-        manifest = m && typeof m === "object" ? (m as Record<string, string>) : null;
-        return manifest;
-      });
-  }
-  return manifestPromise;
+function loadBrowserVoice(): string {
+  try { return localStorage.getItem(BROWSER_VOICE_KEY) || ""; } catch { return ""; }
+}
+function loadBrowserRate(): number {
+  try { const r = Number(localStorage.getItem(BROWSER_RATE_KEY)); if (Number.isFinite(r) && r >= 0.5 && r <= 2) return r; } catch {}
+  return 1.0;
 }
 
-// 与生成脚本保持一致：去掉所有空白后的假名串作为查表键
+export type BrowserVoiceOption = { uri: string; name: string; lang: string };
+/** 浏览器里可用的日语语音（getVoices() 异步就绪，voiceschanged 时刷新） */
+export const browserVoiceOptions = ref<BrowserVoiceOption[]>([]);
+/** 选中的浏览器语音 voiceURI（空 = 自动挑最合适的日语语音） */
+export const browserVoiceURI = ref(loadBrowserVoice());
+export const browserSpeechRate = ref(loadBrowserRate());
+
+export function refreshBrowserVoiceOptions() {
+  if (typeof window === "undefined" || !window.speechSynthesis) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  browserVoiceOptions.value = all
+    .filter((v) => (v.lang || "").toLowerCase().startsWith("ja"))
+    .map((v) => ({ uri: v.voiceURI || v.name, name: v.name, lang: v.lang }));
+}
+
+export function setBrowserVoice(uri: string) {
+  browserVoiceURI.value = uri || "";
+  try { localStorage.setItem(BROWSER_VOICE_KEY, browserVoiceURI.value); } catch {}
+}
+
+export function setBrowserSpeechRate(rate: number) {
+  const n = Number(rate);
+  if (!Number.isFinite(n)) return;
+  browserSpeechRate.value = Math.round(Math.min(2, Math.max(0.5, n)) * 100) / 100;
+  try { localStorage.setItem(BROWSER_RATE_KEY, String(browserSpeechRate.value)); } catch {}
+}
+
+// 去掉所有空白后的假名串作为查表键（与旧 mp3 manifest 保持一致的习惯，浏览器 TTS 用不到也无妨）
 function normalizeKey(text: string): string {
   return text.replace(/\s+/g, "");
 }
 
+/* ---- 兜底：浏览器自带 TTS ---- */
+
+// 唯一还在用的 <audio>：播内置离线引擎合成出来的本地 WAV（原生端）
+let audioEl: HTMLAudioElement | null = null;
 function ensureAudioEl(): HTMLAudioElement {
   if (!audioEl) audioEl = new Audio();
   return audioEl;
 }
-
-/* ---- 兜底：浏览器自带 TTS ---- */
 
 // 优先级列表：越靠前越优先
 const PREFERRED_VOICES = [
@@ -202,9 +224,11 @@ function pickBestJapaneseVoice(): SpeechSynthesisVoice | null {
 
 if (typeof window !== "undefined" && window.speechSynthesis) {
   speechSynthesis.getVoices();
+  refreshBrowserVoiceOptions();
   speechSynthesis.onvoiceschanged = () => {
     cachedVoice = null;
     pickBestJapaneseVoice();
+    refreshBrowserVoiceOptions();
   };
 }
 
@@ -213,7 +237,11 @@ function speakViaWebSpeech(text: string, rate: number) {
   speechSynthesis.cancel();
 
   const utt = new SpeechSynthesisUtterance(text);
-  const voice = pickBestJapaneseVoice();
+  // 用户选的浏览器语音（voiceURI）优先；没选/找不到就自动挑 → 再用日语
+  const wanted = browserVoiceURI.value
+    ? speechSynthesis.getVoices().find((v) => (v.voiceURI || v.name) === browserVoiceURI.value) || null
+    : null;
+  const voice = wanted || pickBestJapaneseVoice();
   if (voice) {
     utt.voice = voice;
     utt.lang = voice.lang;
@@ -221,7 +249,7 @@ function speakViaWebSpeech(text: string, rate: number) {
     utt.lang = "ja-JP";
   }
 
-  utt.rate = rate;
+  utt.rate = rate * browserSpeechRate.value; // 浏览器 TTS 的语速（用户「发音设置」）
   utt.pitch = 1.0;
   utt.volume = 1.0;
   speechSynthesis.speak(utt);
@@ -322,7 +350,6 @@ async function speakFallback(text: string, rate: number): Promise<SpeakSource> {
 
 /**
  * 发音实际走了哪条路。
- * - audio：预生成音频（最好）
  * - offline：内置离线引擎
  * - system-tts：系统 TTS（安卓缺日语音色时会「静默无声」）
  * - web-speech：浏览器 TTS（WebView 里通常拿不到日语语音）
@@ -354,25 +381,20 @@ if (typeof window !== "undefined") {
  * 如果等用户点发音才合成，长句会有好几秒静默。这里在切到下一题时就先把下一句合成好，
  * 等真要播放时直接命中缓存。
  *
- * 有预生成音频的句子不需要合成（mp3 是静态文件），没装模型时 synthesizeOffline 内部会直接返回。
+ * 没装模型时 synthesizeOffline 内部会直接返回。
  */
 export function prefetchJapanese(text: string) {
   if (!text) return;
   if (typeof window === "undefined") return;
   if (!Capacitor.isNativePlatform()) return;
-  loadManifest()
-    .then(() => {
-      if (manifest?.[normalizeKey(text)]) return;
-      synthesizeOffline(text);
-    })
-    .catch(() => {});
+  synthesizeOffline(text).catch(() => {});
 }
 
 /**
  * 按顺序预加载一整课的语音（学习页用，给随后的练习页铺路）。
  *
  * - 严格按传入顺序逐句合成（原生合成本来串行，这里再保证顺序）
- * - 跳过有预生成音频的、以及已经合成过的（synthesizeOffline 内部有缓存）
+ * - 已经合成过的会被 synthesizeOffline 的缓存跳过
  * - 非原生端直接返回；首启正在把内置模型拷到应用目录时，最多等 90 秒再开始
  * - 离开学习页**不取消**（练习页马上要用）；只有再次调用或显式 cancel 才中止上一轮
  */
@@ -401,13 +423,11 @@ export async function preloadJapaneseInOrder(texts: string[]): Promise<void> {
   if (!Capacitor.isNativePlatform()) return;
   const token = ++preloadToken;
 
-  await loadManifest().catch(() => null);
-  // 去重 + 跳过已有预生成音频的
+  // 去重（不再有预生成 mp3 要跳过）
   const targets: string[] = [];
   for (const raw of texts) {
     const key = normalizeKey(raw || "");
     if (!key || targets.includes(key)) continue;
-    if (manifest?.[key]) continue;
     targets.push(key);
   }
   if (!targets.length) return;
@@ -429,53 +449,24 @@ export async function preloadJapaneseInOrder(texts: string[]): Promise<void> {
   }
 }
 
-// 每次发音一个序号：过期的回退（例如上一句的错误回调）不再发声，也避免
-// mp3 播放失败时「error 事件 + play() 拒绝」两条回退路径各合成一遍
+// 每次发音一个序号：同一同步块里连点两次时，前一次让出微任务后作废（返回 none）
 let speakToken = 0;
 
 /**
- * 日语发音
- * 优先级：预生成音频（音质最好）→ 内置离线引擎（离线、无需系统日语音色）
- *        → 系统 TTS（原生 App）→ 浏览器 TTS（网页）
+ * 日语发音（2026-12-26 起取消所有预生成 mp3）
+ * 优先级：内置离线引擎（原生端装了模型）→ 系统 TTS（原生 App）→ 浏览器 TTS（网页 / 兜底）
  * @param text 要发音的文本（假名或句子）
- * @param rate 语速（音频按 playbackRate 播放；TTS 走自身语速参数）
+ * @param rate 语速（走 TTS 自身语速参数；网页端还会叠加上「发音设置」里的语速）
  * @returns 实际走的哪条路（调用方可据此决定是否提示去下载内置语音）
  */
 export function speakJapanese(text: string, rate = 1.0): Promise<SpeakSource> {
   if (!text) return Promise.resolve("none");
   if (typeof window === "undefined") return Promise.resolve("none");
-
   const token = ++speakToken;
-  return new Promise<SpeakSource>((resolve) => {
-    let handled = false;
-    const fallbackOnce = async () => {
-      if (handled) return;
-      handled = true;
-      // 过期回退（用户已经点了别的句子）不再发声
-      if (token !== speakToken) {
-        resolve("none");
-        return;
-      }
-      resolve(await speakFallback(text, rate));
-    };
-
-    const key = normalizeKey(text);
-    loadManifest()
-      .then(() => {
-        const file = manifest?.[key];
-        if (file) {
-          const el = ensureAudioEl();
-          el.src = `${AUDIO_BASE}/${file}`;
-          el.playbackRate = rate;
-          el.currentTime = 0;
-          el.addEventListener("error", fallbackOnce, { once: true });
-          el.play().then(() => resolve("audio")).catch(fallbackOnce);
-        } else {
-          fallbackOnce();
-        }
-      })
-      .catch(fallbackOnce);
-  });
+  // 让出一次微任务：同一同步块里的第二次点击会先作废第一次
+  return Promise.resolve().then((): Promise<SpeakSource> | SpeakSource =>
+    token !== speakToken ? "none" : speakFallback(text, rate),
+  );
 }
 
 /**

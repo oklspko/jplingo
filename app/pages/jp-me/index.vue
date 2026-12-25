@@ -71,6 +71,37 @@
           </div>
         </section>
 
+        <!-- ===== 网页发音设置：浏览器自带 TTS 的语音 / 语速 ===== -->
+        <section v-if="isWebAudio" class="me-section">
+          <h2>🗣️ 发音设置（浏览器）</h2>
+          <div class="tts-card audio-pref-card">
+            <div class="tts-options">
+              <label class="tts-option">
+                <span class="tts-option-label">浏览器语音</span>
+                <select :value="browserVoiceURI" @change="onBrowserVoiceChange">
+                  <option value="">自动（推荐）</option>
+                  <option v-for="v in browserVoiceOptions" :key="v.uri" :value="v.uri">{{ v.name }}</option>
+                </select>
+              </label>
+              <label class="tts-option">
+                <span class="tts-option-label">语速</span>
+                <select :value="browserSpeechRate" @change="onBrowserRateChange">
+                  <option v-for="r in BROWSER_RATE_CHOICES" :key="r" :value="r">
+                    {{ r }}×{{ r === 1 ? "（默认）" : "" }}
+                  </option>
+                </select>
+              </label>
+            </div>
+            <div class="tts-actions">
+              <button class="tts-btn tts-btn--primary" @click="onPreviewAudio">试听</button>
+            </div>
+            <p class="tts-desc">
+              网页端已取消预生成 mp3，改用浏览器自带语音（speechSynthesis）发声。这里可选浏览器已安装的日语语音并调语速
+              （当前可用日语语音 {{ browserVoiceOptions.length }} 个）；改完自动记住（本机浏览器）。
+            </p>
+          </div>
+        </section>
+
         <!-- ===== 离线发音（安卓端） ===== -->
         <section class="me-section">
           <h2>🔊 离线发音</h2>
@@ -357,6 +388,16 @@ import { useJpMeUpdate } from "~/composables/jp/useJpMeUpdate";
 import { useJpMeDataUpdate } from "~/composables/jp/useJpMeDataUpdate";
 import { useJpMeStats } from "~/composables/jp/useJpMeStats";
 import { useJpMeTts } from "~/composables/jp/useJpMeTts";
+import {
+  BROWSER_RATE_CHOICES,
+  browserVoiceURI,
+  browserSpeechRate,
+  browserVoiceOptions,
+  refreshBrowserVoiceOptions,
+  setBrowserVoice,
+  setBrowserSpeechRate,
+  speakJapanese,
+} from "~/composables/jp/useJpSound";
 
 const { record, resetRecord, syncNow } = useJpStorage();
 // 学习统计与「重置学习记录」：record / resetRecord 都是上面这一份，传进去而不是另起一份
@@ -411,6 +452,23 @@ const {
   onSidChange,
   onStepsChange,
 } = useJpMeTts();
+
+// ===== 网页端发音设置（浏览器自带 TTS 的语音 / 语速）=====
+// 只网页端显示（原生端发音链走「离线发音」的语者/步数）
+const isWebAudio = !Capacitor.isNativePlatform();
+const AUDIO_PREVIEW_TEXT = "私は毎朝ご飯を食べます";
+refreshBrowserVoiceOptions();
+function onPreviewAudio() {
+  void speakJapanese(AUDIO_PREVIEW_TEXT);
+}
+function onBrowserVoiceChange(e: Event) {
+  setBrowserVoice((e.target as HTMLSelectElement).value);
+  onPreviewAudio();
+}
+function onBrowserRateChange(e: Event) {
+  setBrowserSpeechRate(Number((e.target as HTMLSelectElement).value));
+  onPreviewAudio();
+}
 
 // ===== 课程数据热更新（原生端；网页端数据本来就是最新的）=====
 // 状态与动作全在 composable 内部（模块级单例状态，不在这里另存一份）

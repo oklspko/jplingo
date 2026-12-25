@@ -66,9 +66,9 @@ export function useJpMeTts() {
     }
     if (ttsInstalled.value) {
       if (ttsBundled.value) {
-        return "语音已随 App 一起安装：没预生成音频的词句也能离线发音，不用下载、也不用联网";
+        return "语音已随 App 一起安装：所有词句都能离线发音，不用下载、也不用联网";
       }
-      return "没有预生成音频的词句也能离线发音，不再依赖系统的日语音色";
+      return "已装离线语音模型：脱离预生成音频也能发音，不再依赖系统的日语音色";
     }
     return "App 未内置语音，可手动下载一次（约 123MB，建议 WiFi）";
   });

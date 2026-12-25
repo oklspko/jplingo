@@ -69,15 +69,15 @@ async function main() {
   eq("全程只跑一个原生合成", pluginState.maxConcurrent, 1);
   eq("进度打满", preloadProgress.value, { done: 3, total: 3 });
 
-  console.log("\n[2] 跳过有预生成音频的、并去重");
-  reset();
-  await preloadJapaneseInOrder(["きょう", "きた", "きた", "ばん"]);
-  eq("有 mp3 的「きょう」不合成", spoken(["きょう"]), []);
-  eq("重复项只合成一次", spoken(["きた"]), ["きた"]);
-  eq("其余照常", spoken(["ばん"]), ["ばん"]);
-  eq("总数按去重后算", preloadProgress.value, { done: 2, total: 2 });
+  console.log("\n[2] 已取消预生成 mp3：不再跳过任何句子，只去重");
+reset();
+await preloadJapaneseInOrder(["きょう", "きた", "きた", "ばん"]);
+eq("「きょう」也照常合成", spoken(["きょう"]), ["きょう"]);
+eq("重复项只合成一次", spoken(["きた"]), ["きた"]);
+eq("其余照常", spoken(["ばん"]), ["ばん"]);
+eq("总数按去重后算", preloadProgress.value, { done: 3, total: 3 });
 
-  console.log("\n[3] 已经合成过的直接命中缓存（不重复调原生）");
+console.log("\n[3] 已经合成过的直接命中缓存（不重复调原生）");
   reset();
   await preloadJapaneseInOrder(["あさ", "ひる", "よる", "ゆうがた"]);
   eq("只有新的一句调了原生", spoken(["あさ", "ひる", "よる", "ゆうがた"]), ["ゆうがた"]);
