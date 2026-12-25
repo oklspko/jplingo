@@ -81,6 +81,7 @@
             autocomplete="off"
             spellcheck="false"
             @keydown="handleKeydown"
+            @focus="restoreInputCursor"
             @compositionstart="isComposing = true"
             @compositionend="isComposing = false"
             @input="onInput"
@@ -319,21 +320,21 @@ const currentStatement = computed(() => statements.value[currentIndex.value]);
 
 // ===== 输入状态机（对齐 earthworm-main 的 question.ts）：incorrect 只在提交时一次性标记 =====
 function setInputCursorPosition(position: number) {
-  inputRef.value?.setSelectionRange(position, position);
-}
-function getInputCursorPosition() {
-  return inputRef.value?.selectionStart ?? 0;
+  const el = inputRef.value;
+  if (!el) return;
+  // 隐藏输入框里只有当前活动意群的文本，光标只能落在 [0, len] 内。
+  const pos = Math.max(0, Math.min(position, el.value.length));
+  el.setSelectionRange(pos, pos);
 }
 
 const input = useJpInput({
   tokens: () => currentStatement.value?.tokens || [],
   isSingleKana: () => isSingleKana.value,
   setInputCursorPosition,
-  getInputCursorPosition,
   fixCallback: () => playJumpSound(),
 });
 // 模板里不能用嵌套 ref（input.inputValue 不会自动解包，会变成 "[object Object]"），
-// 拆到顶层供模板自动解包；input 本身仍保留给脚本里的方法调用（initialize/setInputValue 等）。
+// 拆到顶层供模板自动解包；input 本身仍保留给脚本里的方法调用（initialize / applyTypedInput 等）。
 const { inputValue, userInputWords } = input;
 
 const progressPercent = computed(() => {
@@ -498,6 +499,8 @@ function resetInput() {
   result.value = "";
   showAnswer.value = false;
   hadWrongAttempt.value = false;
+  // inputValue 可能前后都是 ""（Vue 不会重写 DOM 的 value），显式把输入框与模型对齐。
+  nextTick(() => syncDomInput());
 }
 
 watch(currentIndex, () => {
@@ -600,21 +603,44 @@ function handleKeydown(e: KeyboardEvent) {
   input.handleKeyboardInput(e, () => submitAnswer());
 }
 
+// 隐藏输入框的 DOM 值 → 活动意群。空格命令被消费后必须调用：
+// DOM 里残留的空格不能留到下一次输入，否则会被当成词的一部分。
+function syncDomInput(el: HTMLInputElement | null = inputRef.value) {
+  if (!el) return;
+  const val = inputValue.value;
+  if (el.value !== val) el.value = val;
+  const end = val.length;
+  el.setSelectionRange(end, end);
+}
+
+// 重新聚焦/点击输入区后把光标交回活动意群末尾。
+// Android WebView 会按触点（以及键盘弹出后）重排光标，这里同步 + nextTick 各锁一次。
+function restoreInputCursor() {
+  input.restoreCursor();
+  nextTick(() => input.restoreCursor());
+  setTimeout(() => input.restoreCursor(), 0);
+}
+
 function onInput(e: Event) {
   playTypingSound();
   const el = e.target as HTMLInputElement;
-  if (result.value === "correct" && el.value.endsWith(" ")) {
-    // 手机虚拟键盘按空格常不触发 keydown；答对后空格 = 进入下一题（与桌面空格一致）。
-    advanceOrComplete();
+  if (isComposing.value) {
+    // IME 组合中：只把组合文本写入当前活动词，不做空格/提交判定
+    input.setActiveWordInput(el.value);
     return;
   }
-  if (!isComposing.value && el.value.endsWith(" ")) {
-    // 手机虚拟键盘按空格常不触发 keydown，这里从 input 事件兜底。
-    // 空格被消费（吞掉/修复跳转/提交）时 handleSpace 已更新 inputValue，不再用 DOM 值覆盖。
-    const consumed = input.handleSpace(() => submitAnswer());
-    if (!consumed) input.setInputValue(el.value);
-  } else {
-    input.setInputValue(el.value);
+  if (result.value === "correct") {
+    // 手机虚拟键盘按空格常不触发 keydown；答对后空格 = 进入下一题（与桌面空格一致）。
+    if (el.value.includes(" ")) {
+      advanceOrComplete();
+      syncDomInput(el);
+    }
+    return;
+  }
+  // 隐藏输入框只承载当前活动词的文本；空格无论出现在哪里都是命令，不是词内字符。
+  // 旧实现只在整串 endsWith(" ") 时识别空格，修复中间错词时会把空格写进词里并整串重排。
+  if (input.applyTypedInput(el.value, () => submitAnswer())) {
+    syncDomInput(el);
   }
 }
 
@@ -693,7 +719,10 @@ function reset() {
 }
 
 function focusInput() {
-  inputRef.value?.focus();
+  const el = inputRef.value;
+  if (!el) return;
+  el.focus({ preventScroll: true });
+  restoreInputCursor();
 }
 
 function next() {
