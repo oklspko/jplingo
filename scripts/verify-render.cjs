@@ -405,6 +405,9 @@ const EXTRACT_FN = `(() => {
     if (!el || el.nodeType !== 1) return;
     const tag = el.tagName.toLowerCase();
     if (tag === 'script' || tag === 'style' || tag === 'template' || tag === 'noscript') return;
+    // 检查更新失败（CI 出口被 GitHub API 限流 403，本机通常成功）的临时错误提示：
+    // 连元素一起不纳入快照，否则多出的 div 会让 tag 指纹不同。
+    try { if (el.classList && el.classList.contains('update-msg--err')) return; } catch (e) { /* ignore */ }
     tagCounts[tag] = (tagCounts[tag] || 0) + 1;
     if (el.id) ids['#' + el.id] = (ids['#' + el.id] || 0) + 1;
     const role = el.getAttribute('role');
