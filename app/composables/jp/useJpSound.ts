@@ -6,6 +6,7 @@ import {
   synthesizeOffline,
 } from "~/composables/jp/useJpTts";
 import { normalizeIsolatedSpeechText } from "~/utils/jpTtsText";
+import { wordPitchAudioUrl } from "~/utils/jpWordPitchAudio";
 
 let audioCtx: AudioContext | null = null;
 let lastTypingTime = 0;
@@ -349,14 +350,80 @@ async function speakFallback(text: string, rate: number): Promise<SpeakSource> {
   return "web-speech";
 }
 
+// 每次发音一个序号：同一同步块里连点两次时，前一次让出微任务后作废（返回 none）
+let speakToken = 0;
+
+/** 远程单词高低音音频：成功开始播放返回 true；HTTP/网络/超时失败返回 false（交回原回退链）。 */
+async function playRemoteWordAudio(url: string, timeoutMs = 3000): Promise<boolean> {
+  const el = ensureAudioEl();
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let timedOut = false;
+  try {
+    el.src = url;
+    el.playbackRate = 1;
+    el.currentTime = 0;
+    const timeout = new Promise<"timeout">((resolve) => {
+      timer = setTimeout(() => {
+        timedOut = true;
+        resolve("timeout");
+      }, timeoutMs);
+    });
+    const played = el
+      .play()
+      .then(() => "ok" as const)
+      .catch(() => "fail" as const);
+    const result = await Promise.race([played, timeout]);
+    if (timer) clearTimeout(timer);
+    if (timedOut) {
+      try {
+        el.pause();
+      } catch {
+        /* 旧浏览器/测试 mock 可能没有 pause */
+      }
+    }
+    return result === "ok";
+  } catch (err) {
+    if (timer) clearTimeout(timer);
+    console.warn("[jplingo] 高低音词音频播放失败，回退原发音链：", err);
+    return false;
+  }
+}
+
+/**
+ * 词卡单词发音：
+ *   配置了 NUXT_PUBLIC_WORD_TTS_URL 且有音调数据时，优先播放服务端按字典音调
+ *   调整过的单词音频（保音色，F0 按一声/三声档位调整）；失败/超时/未配置则
+ *   无缝回退 speakJapanese 原链（内置离线 → 系统 TTS → 浏览器 TTS）。
+ *   句子不使用这个函数（句调仍交给原引擎自然处理）。
+ */
+export async function speakJapaneseWord(
+  reading: string,
+  opts?: { accent?: number | null; baseUrl?: string | null; surface?: string },
+): Promise<SpeakSource> {
+  if (!reading) return "none";
+  if (typeof window === "undefined") return "none";
+  const url = wordPitchAudioUrl(opts?.baseUrl, reading, opts?.accent);
+  if (!url) {
+    // 没配置服务 / 没有音调数据 / 参数非法：直接走原来的发音链
+    return speakJapanese(reading, 1.0);
+  }
+  const token = ++speakToken;
+  const ok = await playRemoteWordAudio(url);
+  if (token !== speakToken) return "none";
+  if (ok) return "word-pitch";
+  // 远程失败：回退原链（再次 ++speakToken，语义与连点作废一致）
+  return speakJapanese(reading, 1.0);
+}
+
 /**
  * 发音实际走了哪条路。
+ * - word-pitch：词卡高低音远程音频（第二期，仅词卡单词、配置了服务时）
  * - offline：内置离线引擎
  * - system-tts：系统 TTS（安卓缺日语音色时会「静默无声」）
  * - web-speech：浏览器 TTS（WebView 里通常拿不到日语语音）
  * - none：过期回退（用户已经点了别的句子）
  */
-export type SpeakSource = "audio" | "offline" | "system-tts" | "web-speech" | "none";
+export type SpeakSource = "audio" | "word-pitch" | "offline" | "system-tts" | "web-speech" | "none";
 
 /**
  * 该不该建议用户去下载内置语音：原生端 + 没装模型 + 这一句没能靠音频/离线引擎出声。
@@ -449,9 +516,6 @@ export async function preloadJapaneseInOrder(texts: string[]): Promise<void> {
     preloadProgress.value = { done: i + 1, total: targets.length };
   }
 }
-
-// 每次发音一个序号：同一同步块里连点两次时，前一次让出微任务后作废（返回 none）
-let speakToken = 0;
 
 /**
  * 日语发音（2026-12-26 起取消所有预生成 mp3）

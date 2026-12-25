@@ -30,6 +30,12 @@
         reverse_proxy rest:3000
     }
 
+    # 第二期：单词高低音 TTS（按需合成 + 缓存，返回 audio/wav；带 CORS）
+    # 必须放在静态 /tts/* 规则之前（如有）：这是更精确的路径匹配
+    handle /tts/word* {
+        reverse_proxy word-tts:8787
+    }
+
     # 根路径占位
     handle {
         respond "jplingo backend OK" 200

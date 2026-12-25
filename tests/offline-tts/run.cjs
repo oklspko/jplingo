@@ -68,6 +68,7 @@ const alias = {
   "~/utils/jpDataPack": path.join(repoRoot, "app", "utils", "jpDataPack.ts"),
   "~/utils/jpFormat": path.join(repoRoot, "app", "utils", "jpFormat.ts"),
   "~/utils/jpTtsText": path.join(repoRoot, "app", "utils", "jpTtsText.ts"),
+  "~/utils/jpWordPitchAudio": path.join(repoRoot, "app", "utils", "jpWordPitchAudio.ts"),
   "~/utils/jpDate": path.join(repoRoot, "app", "utils", "jpDate.ts"),
   "~/utils/jpCollection": path.join(repoRoot, "app", "utils", "jpCollection.ts"),
   "vue": path.join(repoRoot, "node_modules", "vue", "dist", "vue.runtime.esm-bundler.js"),

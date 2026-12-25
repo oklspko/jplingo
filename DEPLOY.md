@@ -225,6 +225,64 @@ Variables → 新增 `NUXT_TTS_MODEL_URL` =
 然后重跑一次构建（push 或手动触发 workflow）。CI 会把它注入 `nuxt.config.ts` 的
 `runtimeConfig.public.ttsModelUrl`；**变量为空时自动回落到官方 Release + 镜像**，所以随时可以撤回。
 
+## 单词高低音 TTS 服务（第二期，可选）
+
+词库卡片的单词发音可以优先走自托管服务：按字典的アクセント做自然 F0 调整
+（高≈一声高平、低≈三声轻降，保留音色与拍内起伏），按需合成 + 磁盘缓存；
+**未配置 / 请求失败 / 超时 3 秒会自动回退现有发音链**（内置离线 → 系统 TTS → 浏览器 TTS），
+句子发音不经过该服务。
+
+**1. 准备模型目录**（宿主机 `/opt/jplingo/models/supertonic`，需 7 个文件直接放在该目录）：
+
+```bash
+mkdir -p /opt/jplingo/models/supertonic && cd /opt/jplingo/models
+curl -fL --retry 3 -o supertonic.tar.bz2 \
+  "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2"
+echo "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427  supertonic.tar.bz2" | sha256sum -c -
+tar -xjf supertonic.tar.bz2
+mv sherpa-onnx-supertonic-3-tts-int8-2026-05-11/* supertonic/
+ls supertonic   # 应有 duration_predictor.int8.onnx 等 7 个文件
+```
+
+**2. 启动服务**（仓库已包含 `self-host/word-tts/`、compose 里的 `word-tts` 服务和 Caddy 路由）：
+
+```bash
+cd /opt/jplingo/jplingo/self-host   # 按实际仓库路径
+docker compose up -d --build word-tts
+docker compose restart caddy        # 让新 Caddyfile 生效
+```
+
+首次构建会编译 pyworld（几分钟）。内存建议 ≥1GB 可用；合成按请求串行执行，
+首次合成一个词约 1–3 秒，之后走缓存毫秒级返回（缓存卷 `word-tts-cache`）。
+
+**3. 验证**：
+
+```bash
+curl -sS -D - -o /tmp/word.wav 'https://api.jplingo.cn/tts/word?reading=%E3%81%AF%E3%81%97&accent=2' | head -5
+# 期望：HTTP/2 200、Content-Type: audio/wav；/tmp/word.wav 能用播放器打开
+# 也可本地：docker compose logs --tail=30 word-tts  /  curl http://127.0.0.1:8787/healthz
+```
+
+**4. 让前端使用该地址**：GitHub → Settings → Secrets and variables → Actions → Variables 新增
+
+```
+NUXT_PUBLIC_WORD_TTS_URL = https://api.jplingo.cn/tts/word
+```
+
+APK 的 `build-apk` 工作流已把这个变量注入 `pnpm generate`；网页端（EdgeOne 等）如果单独构建，
+也要在构建环境里设置同名变量。**变量为空 = 功能关闭**，行为和现在完全一致；可随时撤回。
+
+**5. 注意**
+
+- 服务地址必须是**完整端点**（含 `/tts/word`），不是域名根。
+- 缓存键包含 `ALGO_VERSION`、sid/steps/speed、reading、accent；改调音算法时同时改
+  `self-host/word-tts/word_tts_server.py` 的 `ALGO_VERSION` 和
+  `app/utils/jpWordPitchAudio.ts` 的 `WORD_PITCH_AUDIO_VERSION`（URL 带 `v=`，旧缓存自动绕过）。
+- 该端点公开、无鉴权，只接受假名 `reading`（最长 16 拍）与 `accent 0..拍数`，返回 WAV；
+  需要限流可在 Caddy 或前置网关按 IP 限制。
+- 离线（无网）时远程词音频会失败并自动回退到设备内置 Supertonic 发音——仍是自然语调，
+  但没有 F0 调整的高低音；这是预期的降级。
+
 ## 课程数据热更新（App 不重装也能拿到新课）
 
 App 里的课程/词库数据来自打包资源，所以早期「改课程 = 重新发 APK」。现在改成**数据层热更新**：

@@ -68,6 +68,7 @@ services:
     depends_on:
       - auth
       - rest
+      - word-tts
     ports:
       - "80:80"
       - "443:443"
@@ -78,7 +79,26 @@ services:
       - caddy-data:/data
       - caddy-config:/config
 
+  # 第二期：单词高低音 TTS（按需合成 + WORLD F0 调整 + 磁盘缓存）
+  # 模型目录需先按 DEPLOY.md 准备好：宿主机 /opt/jplingo/models/supertonic（7 个文件）
+  word-tts:
+    build: ./word-tts
+    container_name: jplingo-word-tts
+    restart: unless-stopped
+    environment:
+      TTS_MODEL_DIR: /models/supertonic
+      WORD_TTS_CACHE_DIR: /data/cache
+      WORD_TTS_HOST: 0.0.0.0
+      WORD_TTS_PORT: 8787
+      # 语音默认使用已试听的 9 号语者 / 6 步
+      WORD_TTS_SID: "9"
+      WORD_TTS_STEPS: "6"
+    volumes:
+      - /opt/jplingo/models/supertonic:/models/supertonic:ro
+      - word-tts-cache:/data/cache
+
 volumes:
   db-data:
   caddy-data:
   caddy-config:
+  word-tts-cache:

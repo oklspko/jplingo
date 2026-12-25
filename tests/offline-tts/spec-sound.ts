@@ -10,8 +10,10 @@ import { TextToSpeech, ttsState } from "@capacitor-community/text-to-speech";
 import {
   shouldSuggestOfflineEngine,
   speakJapanese,
+  speakJapaneseWord,
   prefetchJapanese,
 } from "../../app/composables/jp/useJpSound";
+import { wordPitchAudioUrl } from "../../app/utils/jpWordPitchAudio";
 import {
   TTS_MODEL_BYTES,
   downloadOfflineTtsModel,
@@ -222,6 +224,51 @@ async function main() {
   const [r1, r2] = await Promise.all([first, second]);
   eq("先点的返回 none（被作废）", r1, "none");
   eq("后点的正常走离线引擎", r2, "offline");
+
+  console.log("\n[9] 第二期：词卡单词优先远程高低音音频，失败回退原链");
+  eq("URL 生成：完整端点 + 假名 + accent",
+    wordPitchAudioUrl("https://api.jplingo.cn/tts/word", "はし", 2),
+    "https://api.jplingo.cn/tts/word?reading=%E3%81%AF%E3%81%97&accent=2&v=1");
+  eq("URL 生成：无 baseUrl / 无 accent / 非法 accent → null", [
+    wordPitchAudioUrl("", "はし", 2),
+    wordPitchAudioUrl("https://api.jplingo.cn/tts/word", "はし", undefined),
+    wordPitchAudioUrl("https://api.jplingo.cn/tts/word", "はし", -1),
+    wordPitchAudioUrl("not a url", "はし", 2),
+  ], [null, null, null, null]);
+
+  mockState.native = true;
+  pluginState.ready = true;
+  trace.length = 0;
+  pluginState.calls.length = 0;
+  audioState.playResults = ["ok"];
+  eq("远程成功 → word-pitch", await speakJapaneseWord("はし", {
+    baseUrl: "https://api.jplingo.cn/tts/word", accent: 2,
+  }), "word-pitch");
+  await settle();
+  check("播放的是远程词音频 URL",
+    trace.some((t) => t.startsWith("audio.play(https://api.jplingo.cn/tts/word?reading=")),
+    trace.join(" | "));
+  eq("远程成功时不调用离线引擎", pluginState.calls.filter((c) => c.startsWith("speak:")).length, 0);
+
+  trace.length = 0;
+  pluginState.calls.length = 0;
+  audioState.playResults = ["fail", "ok"];
+  eq("远程失败 → 回退离线引擎", await speakJapaneseWord("はし", {
+    baseUrl: "https://api.jplingo.cn/tts/word", accent: 2,
+  }), "offline");
+  await settle();
+  check("回退合成的是原词 はし（由 offline 引擎播放）",
+    pluginState.calls.some((c) => c.startsWith("speak:はし")),
+    pluginState.calls.join(" | "));
+  eq("回退时实际至少尝试了离线 play", trace.some((t) => t.includes("_capacitor_file_")), true);
+
+  trace.length = 0;
+  pluginState.calls.length = 0;
+  audioState.playResults = ["ok"];
+  eq("无 baseUrl（功能关闭）→ 直接走原链 offline", await speakJapaneseWord("はし", {}), "offline");
+  await settle();
+  eq("无 baseUrl 时不发远程请求",
+    trace.some((t) => t.includes("/tts/word?")), false);
 
   const failed = results.filter((r) => !r.ok);
   console.log(`\n合计 ${results.length} 项，失败 ${failed.length} 项`);

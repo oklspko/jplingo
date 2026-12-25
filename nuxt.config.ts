@@ -121,6 +121,9 @@ export default defineNuxtConfig({
       ttsModelUrl:
         process.env.NUXT_TTS_MODEL_URL ||
         "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+      // 第二期：单词高低音 TTS 服务端点（按需合成 + 缓存）。留空=关闭，只用原发音链。
+      // 例：https://api.jplingo.cn/tts/word
+      wordTtsUrl: process.env.NUXT_PUBLIC_WORD_TTS_URL || "",
       // 课程数据热更新的数据源根地址（App 拉 /data/manifest.json 与课程 JSON）。
       // 默认指向网页部署域名：数据随网页一起更新，App 不重装也能拿到新课；
       // 可用 NUXT_PUBLIC_DATA_BASE_URL 换成自托管（如 https://api.jplingo.cn）。

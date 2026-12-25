@@ -251,7 +251,7 @@ import JpSidebar from "~/components/jp/JpSidebar.vue";
 import JpWordListRow from "~/components/jp/JpWordListRow.vue";
 import JpWordFunctionalCard from "~/components/jp/JpWordFunctionalCard.vue";
 import JpWordDetailDialog from "~/components/jp/JpWordDetailDialog.vue";
-import { speakJapanese } from "~/composables/jp/useJpSound";
+import { speakJapanese, speakJapaneseWord } from "~/composables/jp/useJpSound";
 import { fetchDataJson } from "~/composables/jp/useJpData";
 import { lookupPitchAccents, type PitchAccentFile } from "~/utils/jpPitchAccent";
 import {
@@ -266,6 +266,10 @@ import {
 } from "~/utils/jpWordCards";
 
 const PAGE_SIZE = 48;
+
+// 第二期：单词高低音 TTS 服务地址（NUXT_PUBLIC_WORD_TTS_URL）。留空 = 关闭，仅用原发音链。
+const runtimeConfig = useRuntimeConfig();
+const wordTtsUrl = String(runtimeConfig.public.wordTtsUrl || "");
 
 type ViewMode = "list" | "expanded";
 
@@ -403,8 +407,14 @@ async function speakCard(card: DictWordCard): Promise<void> {
   speakingExampleId.value = null;
   speakingId.value = card.id;
   try {
-    // 和旧词库行一致：离线引擎 → 系统 TTS → 浏览器 TTS。
-    await speakJapanese(card.audioText || card.reading);
+    // 第二期：词卡单词优先播服务端按字典音调调整过的音频（保音色）；
+    // 未配置服务 / 无音调数据 / 请求失败时，speakJapaneseWord 自动回退原发音链。
+    const accents = pitchAccentsFor(card);
+    await speakJapaneseWord(card.audioText || card.reading, {
+      accent: accents[0],
+      baseUrl: wordTtsUrl,
+      surface: card.surface,
+    });
   } catch (err) {
     console.warn("播放词库发音失败：", err);
   }
