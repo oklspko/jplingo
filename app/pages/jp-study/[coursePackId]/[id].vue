@@ -73,6 +73,7 @@ import {
 } from "~/composables/jp/useJpCourses";
 import { isSingleKanaCourseId } from "~/composables/jp/useJpRomaji";
 import { preloadJapaneseInOrder, preloadProgress } from "~/composables/jp/useJpSound";
+import { speechTextForStatement } from "~/utils/jpTtsText";
 import type { JpStatement } from "~/types/jp";
 
 const route = useRoute();
@@ -147,7 +148,7 @@ function startAudioPreload(packId: string, list: JpStatement[]) {
     6,
     isVocabPack(packId) ? 1 : undefined,
   );
-  preloadJapaneseInOrder(ordered.map((s) => s.kana.replace(/\s+/g, "")));
+  preloadJapaneseInOrder(ordered.map((s) => speechTextForStatement(s)));
 }
 
 const preloadText = computed(() => {

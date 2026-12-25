@@ -116,6 +116,34 @@ async function main() {
   eq("没调系统 TTS", ttsState.calls.filter((c) => c.startsWith("speak:")).length, 0);
   eq("装了模型就不再提示", shouldSuggestOfflineEngine("offline"), false);
 
+  console.log("\n[2b] 孤立单词「は」：送引擎前替身为同音字「歯」，不再读成 ba");
+  trace.length = 0;
+  pluginState.calls.length = 0;
+  ttsState.calls.length = 0;
+  audioState.playResults = ["ok"];
+  eq("返回 offline", await speakJapanese("は"), "offline");
+  await settle();
+  check(
+    "送离线引擎的是 歯",
+    pluginState.calls.some((c) => c.startsWith("speak:歯")),
+    pluginState.calls.join(" | "),
+  );
+  check(
+    "没有把裸 は 送进离线引擎",
+    !pluginState.calls.includes("speak:は"),
+    pluginState.calls.join(" | "),
+  );
+  trace.length = 0;
+  pluginState.calls.length = 0;
+  audioState.playResults = ["ok"];
+  eq("句子（助词已改写）仍走 offline", await speakJapanese("わたしわごはんおたべます"), "offline");
+  await settle();
+  check(
+    "句子不会被替身成 歯",
+    pluginState.calls.some((c) => c.startsWith("speak:わたしわごはんおたべます")),
+    pluginState.calls.join(" | "),
+  );
+
   console.log("\n[3] 没音频 + 没装模型：退到系统 TTS，并给出「去装内置语音」提示");
   await deleteOfflineTtsModel(); // installed=false
   trace.length = 0;

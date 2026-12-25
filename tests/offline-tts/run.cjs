@@ -31,6 +31,7 @@ fs.mkdirSync(cacheDir, { recursive: true });
 const specs = [
   "spec.ts",
   "spec-sound.ts",
+  "spec-tts-text.ts",
   "spec-bundled.ts",
   "spec-bundled-fail.ts",
   "spec-viewport.ts",
@@ -65,6 +66,7 @@ const alias = {
   "~/composables/jp/useJpData": path.join(repoRoot, "app", "composables", "jp", "useJpData.ts"),
   "~/utils/jpDataPack": path.join(repoRoot, "app", "utils", "jpDataPack.ts"),
   "~/utils/jpFormat": path.join(repoRoot, "app", "utils", "jpFormat.ts"),
+  "~/utils/jpTtsText": path.join(repoRoot, "app", "utils", "jpTtsText.ts"),
   "~/utils/jpDate": path.join(repoRoot, "app", "utils", "jpDate.ts"),
   "~/utils/jpCollection": path.join(repoRoot, "app", "utils", "jpCollection.ts"),
   "vue": path.join(repoRoot, "node_modules", "vue", "dist", "vue.runtime.esm-bundler.js"),

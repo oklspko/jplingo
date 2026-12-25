@@ -5,6 +5,7 @@ import {
   refreshOfflineTtsStatus,
   synthesizeOffline,
 } from "~/composables/jp/useJpTts";
+import { normalizeIsolatedSpeechText } from "~/utils/jpTtsText";
 
 let audioCtx: AudioContext | null = null;
 let lastTypingTime = 0;
@@ -463,9 +464,12 @@ export function speakJapanese(text: string, rate = 1.0): Promise<SpeakSource> {
   if (!text) return Promise.resolve("none");
   if (typeof window === "undefined") return Promise.resolve("none");
   const token = ++speakToken;
+  // 孤立单假名「は」会被引擎读成 ba：送 TTS 前替身成同音字「歯」。
+  // 句子（含「わたしわ…」等改写结果）长度 > 1，不受影响。
+  const spoken = normalizeIsolatedSpeechText(text);
   // 让出一次微任务：同一同步块里的第二次点击会先作废第一次
   return Promise.resolve().then((): Promise<SpeakSource> | SpeakSource =>
-    token !== speakToken ? "none" : speakFallback(text, rate),
+    token !== speakToken ? "none" : speakFallback(spoken, rate),
   );
 }
 

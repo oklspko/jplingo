@@ -232,6 +232,7 @@ import {
   dropFutureCopies,
 } from "~/composables/jp/useJpCycleTest";
 import { useJpVocabMemory, GAOKAO_MASTER_THRESHOLD } from "~/composables/jp/useJpGaokaoMemory";
+import { speechTextForStatement } from "~/utils/jpTtsText";
 import type { JpStatement } from "~/types/jp";
 
 const route = useRoute();
@@ -782,7 +783,8 @@ function dismissTtsTip() {
 async function playAudio() {
   const stmt = currentStatement.value;
   if (!stmt) return;
-  const source = await speakJapanese(stmt.kana.replace(/\s+/g, ""));
+  // 单词原样读；句子把独立助词 は/へ/を 换成实际读音（わ/え/お）再送离线引擎
+  const source = await speakJapanese(speechTextForStatement(stmt));
   // 安卓缺日语音色时系统 TTS 静默无声：此时别再让用户干瞪眼，直接告诉他怎么修
   if (!ttsTipDismissed.value && shouldSuggestOfflineEngine(source)) {
     showTtsTip.value = true;
@@ -793,7 +795,7 @@ async function playAudio() {
 function prefetchNextAudio() {
   const next = statements.value[currentIndex.value + 1];
   if (!next) return;
-  prefetchJapanese(next.kana.replace(/\s+/g, ""));
+  prefetchJapanese(speechTextForStatement(next));
 }
 
 const { synthesizing } = useJpTts();

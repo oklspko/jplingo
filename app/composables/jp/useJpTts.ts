@@ -3,6 +3,7 @@ import { Capacitor, registerPlugin } from "@capacitor/core";
 import { Directory, Filesystem } from "@capacitor/filesystem";
 import type { ProgressStatus } from "@capacitor/filesystem";
 import { apkDownloadCandidates } from "./useJpApkDownload";
+import { normalizeIsolatedSpeechText } from "~/utils/jpTtsText";
 
 /* ============================================================
    离线日语发音引擎（sherpa-onnx + Supertonic-3 int8）—— 前端封装
@@ -277,10 +278,13 @@ export async function synthesizeOffline(
   steps = ttsSteps.value,
 ): Promise<string | null> {
   if (!text) return null;
+  // 孤立单假名「は」会被读成 ba：在这里统一替身成「歯」，
+  // 让 speakJapanese / prefetch / 预加载走同一个缓存键与同一份正确发音。
+  const spoken = normalizeIsolatedSpeechText(text);
   const ready = statusChecked ? installed.value : await refreshOfflineTtsStatus();
   if (!ready) return null;
 
-  const key = `${sid}|${steps}|${rate}|${text}`;
+  const key = `${sid}|${steps}|${rate}|${spoken}`;
   const cached = audioCache.get(key);
   if (cached) {
     // 系统可能清过缓存目录，命中也要确认文件还在
@@ -301,9 +305,9 @@ export async function synthesizeOffline(
     try {
       const r = await serializeNative(async () => {
         const t0 = Date.now();
-        const res = await JpTts.speak({ text, speed: rate, sid, steps });
+        const res = await JpTts.speak({ text: spoken, speed: rate, sid, steps });
         // 只统计原生合成本身（不含排队等待），手机上诊断用
-        lastSynth.value = { text, ms: Date.now() - t0, audioSeconds: res?.duration };
+        lastSynth.value = { text: spoken, ms: Date.now() - t0, audioSeconds: res?.duration };
         return res;
       });
       const path = r?.path || null;
