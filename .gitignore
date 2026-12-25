@@ -15,3 +15,7 @@ test-local.mp3
 # 发布签名密钥库（私钥），仅存本地与 GitHub Secret，严禁提交
 .tmp_apk/
 
+# Python 字节码缓存
+__pycache__/
+*.pyc
+
