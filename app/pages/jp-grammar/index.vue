@@ -148,13 +148,6 @@
                   <div v-show="analysisOpen === p.id" class="point-analysis">
                     <span v-for="(line, li) in splitLines(p.analysis)" :key="li" class="pa-line">{{ line }}</span>
                   </div>
-                  <!-- 原始详细解析：保留重写前的完整说明（同样按语义单元分行） -->
-                  <div v-show="analysisOpen === p.id && p.analysisDetail" class="point-analysis-detail">
-                    <span class="point-analysis-detail-label">详细解析</span>
-                    <div class="point-analysis-detail-text">
-                      <span v-for="(line, li) in splitLines(p.analysisDetail)" :key="li" class="pa-line">{{ line }}</span>
-                    </div>
-                  </div>
                 </div>
               </article>
             </div>
@@ -195,12 +188,11 @@ const keyword = ref("");
 const expandedId = ref<string | null>(null);
 
 // ===== 复习遮挡：把「语法条 / 意思」盖住，点一下才显示 =====
-type MaskMode = "off" | "pattern" | "meaning" | "both";
+type MaskMode = "off" | "pattern" | "meaning";
 const MASK_MODES = [
   { key: "off", label: "不遮挡" },
   { key: "pattern", label: "遮语法条" },
   { key: "meaning", label: "遮意思" },
-  { key: "both", label: "两者都遮" },
 ] as const;
 const MASK_STORAGE_KEY = "jp-grammar-mask-mode";
 const maskMode = ref<MaskMode>("off");
@@ -211,8 +203,11 @@ const revealedCount = computed(() => revealed.value.size);
 onMounted(() => {
   try {
     const saved = localStorage.getItem(MASK_STORAGE_KEY);
-    if (saved === "off" || saved === "pattern" || saved === "meaning" || saved === "both") {
+    if (saved === "off" || saved === "pattern" || saved === "meaning") {
       maskMode.value = saved;
+    } else if (saved) {
+      // 旧版本保存的「两者都遮」(both) 已移除：清掉旧值，回落为默认的不遮挡
+      localStorage.removeItem(MASK_STORAGE_KEY);
     }
   } catch {
     // 忽略：隐私模式下不可用
@@ -230,7 +225,6 @@ watch(maskMode, (v) => {
 function isMasked(kind: "pattern" | "meaning", id: string): boolean {
   if (maskMode.value === "off") return false;
   if (revealed.value.has(`${kind}:${id}`)) return false;
-  if (maskMode.value === "both") return true;
   return maskMode.value === kind;
 }
 
@@ -885,38 +879,9 @@ function resetFilters() {
   overflow-wrap: anywhere;
 }
 
-/* 行与行之间留一点呼吸，手机上「位置 / 修饰 / 连接 / 语感」更好读 */
+/* 行与行之间留一点呼吸，手机上「构成 / 语境与时态 / 接续缘由 / 位置缘由」更好读 */
 .pa-line + .pa-line {
   margin-top: 2px;
-}
-
-/* 原始详细解析（保留重写前的完整说明） */
-.point-analysis-detail {
-  margin: 8px 0 0;
-  padding: 10px 14px;
-  background: #fffdf7;
-  border: 1px dashed #fde68a;
-  border-radius: 10px;
-}
-
-.point-analysis-detail-label {
-  display: inline-block;
-  margin-bottom: 5px;
-  padding: 1px 8px;
-  background: #fef3c7;
-  color: #b45309;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.point-analysis-detail-text {
-  margin: 0;
-  font-size: 12.5px;
-  color: #a16207;
-  line-height: 1.75;
-  /* 与结构化解析一致：按语义单元分行 */
-  white-space: pre-line;
 }
 
 /* ===== 空状态 ===== */
@@ -1043,11 +1008,6 @@ function resetFilters() {
     padding: 10px 12px;
     font-size: 12.5px;
     line-height: 1.8;
-  }
-
-  .point-analysis-detail-text {
-    font-size: 12px;
-    line-height: 1.85;
   }
 
   /* 手机上每行更松一点，长句自动折行不顶出卡片 */

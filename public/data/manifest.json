@@ -1,7 +1,7 @@
 {
-  "version": "sha256:0a81520e7540742a8b0c543ce5c8d5b0",
+  "version": "sha256:04b827cffe7386c734434a8c94334fbb",
   "base": "https://www.jplingo.cn",
-  "bytes": 11664631,
+  "bytes": 12272885,
   "files": [
     {
       "path": "courses/course-pack.json",
@@ -390,8 +390,8 @@
     },
     {
       "path": "courses/jp-growing/jp-grow-07.json",
-      "size": 28376,
-      "sha256": "0267495a964c3d73c9d7921482c5961d60d41f4b702138880b703bfb3cad0ca1"
+      "size": 28311,
+      "sha256": "ca079eea7b265c015b9640b210fd5359ef76246e4c173b04bced0a2792a08799"
     },
     {
       "path": "courses/jp-growing/jp-grow-08.json",
@@ -400,8 +400,8 @@
     },
     {
       "path": "courses/jp-growing/jp-grow-09.json",
-      "size": 40077,
-      "sha256": "6538bdb61cb0f9558d9485541ade79c14c94223b05acbdeab8a46555fc8e9c5d"
+      "size": 40560,
+      "sha256": "e24e99f777037208f8f4bf8c4ee26b6d03d27b7e9abfd7dd840eb0e20b65f9ca"
     },
     {
       "path": "courses/jp-growing/jp-grow-10.json",
@@ -410,23 +410,23 @@
     },
     {
       "path": "courses/jp-growing/jp-grow-11.json",
-      "size": 32665,
-      "sha256": "1a7364642ec2263b3db6bc5f9ac427e54e932cbcc91ae1ea9fd05db0f2991e5a"
+      "size": 32743,
+      "sha256": "f83ecc3c3e970340bb7a9c7998642843511728a48c0d3a539eaa0300810f9753"
     },
     {
       "path": "courses/jp-growing/jp-grow-12.json",
-      "size": 33728,
-      "sha256": "d401cc9ce1f789cd60995a60a4ca104ace5c6f1f540afa63280eca96cd12117b"
+      "size": 33768,
+      "sha256": "7ada12e10333533cfc1a855e8a26a80cf1fc8eed2f3088ec8eb571514f3ca30f"
     },
     {
       "path": "courses/jp-growing/jp-grow-13.json",
-      "size": 36120,
-      "sha256": "c5a9690894af90f975174ae197adac1c7acac01a9dfe3a8fbb0a21ed573c34e3"
+      "size": 35856,
+      "sha256": "6fe7cad3870f4065577188f820a02b737b626866b35964bf8fa10fee3d298841"
     },
     {
       "path": "courses/jp-growing/jp-grow-14.json",
-      "size": 30425,
-      "sha256": "aff6912cf40230a534e01ce8d68413691412a31ee16d1f31a91558de0c00dace"
+      "size": 30149,
+      "sha256": "67d58ad2664518500bc38246378004fa0974e2ba6ea5edbd3e8fd45678487471"
     },
     {
       "path": "courses/jp-kana/course-pack.json",
@@ -2390,8 +2390,8 @@
     },
     {
       "path": "data/grammar-points.json",
-      "size": 746987,
-      "sha256": "a3a6a9c18693acb39a5d648fbb942135181ce2f7b06abd865999dfe2e4784ac9"
+      "size": 1355245,
+      "sha256": "5aa01d91f606b21cffa96b46576581d7d25951b7bff9fa918c5e9ba4dfb828e5"
     },
     {
       "path": "data/grammar-reference.json",

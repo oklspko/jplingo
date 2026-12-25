@@ -41,6 +41,7 @@ const specs = [
   "spec-fuzzy.ts",
   "spec-datapack.ts",
   "spec-grammar-wiring.ts",
+  "spec-grammar-analysis.ts",
   "spec-build-safety.ts",
   "spec-template-bindings.ts",
   "spec-explicit-deps.ts",
