@@ -3,16 +3,16 @@
 r"""
 jplingo 单词高低音 TTS 服务（第二期）
 
-GET /tts/word?reading=はし&accent=2[&v=2]  →  audio/wav（44.1kHz mono）
+GET /tts/word?reading=はし&accent=2[&v=3]  →  audio/wav（44.1kHz mono）
 GET /healthz                              →  JSON 状态
 
 做什么：
   1. 用与 jplingo APK 相同的 Supertonic-3 int8 模型合成单词（sherpa-onnx）；
   2. 最小干预：先检查原始合成音频的每拍 F0；如果字典要求的高/低分组
      已经明显成立（高拍全部高于低拍且相对差 ≥5%），直接返回原音、不经过 WORLD。
-     否则用 WORLD 声码器只改 F0（保留音色、音长、拍内原始起伏）：
-       高音（一声）≈ 1.30× 基准 F0 高平微拱
-       低音（三声）≈ 0.72–0.88× 基准 F0 轻降
+     否则才用温和的 WORLD F0 调整（保留音色、音长、拍内原始起伏）：
+       高音（一声）≈ 1.18×、低音（三声）≈ 0.90×，无逐拍 sin 弧线；
+       在 log-F0 域只朝目标移动 80%，55ms 平滑，避免电音。
      （与 D:\my-project\tts-samples\pitch-test-tone-natural 试听版同一算法）
   3. 结果按 (reading, accent, 参数, 算法版本) 哈希缓存到磁盘，之后直接返回。
 
@@ -48,9 +48,13 @@ except Exception as exc:  # 启动时缺依赖给出明确提示
     print(f"[word-tts] 缺少依赖：{exc}（pip install -r requirements.txt）", file=sys.stderr)
     raise
 
-ALGO_VERSION = "minimal-v2"
+ALGO_VERSION = "gentle-v3"
 FRAME_MS = 5.0
 NATURAL_ACCENT_MIN_GAP = 0.05
+GENTLE_HIGH_LEVEL = 1.18
+GENTLE_LOW_LEVEL = 0.90
+GENTLE_DECL = 0.025
+GENTLE_STRENGTH = 0.80
 SMALL = set("ぁぃぅぇぉゃゅょゎゕゖァィゥェォャュョヮヵヶ")
 READING_RE = re.compile(r"^[ぁ-ゖァ-ヺー]+$")
 MODEL_FILES = [
@@ -82,21 +86,11 @@ def high_flags(accent: int, n: int):
 
 
 def contour(high: bool, phase: float, decl: float) -> float:
-    """相对 base F0 的目标倍率；decl＝0..1 的句内位置（轻微下倾）。"""
-    d = 1.0 - 0.045 * decl
-    if high:
-        # 一声：高平微拱 1.28 → 1.34 → 1.29
-        if phase < 0.5:
-            r = 1.28 + 0.06 * (phase / 0.5)
-        else:
-            r = 1.34 - 0.05 * ((phase - 0.5) / 0.5)
-        return r * d
-    # 三声（轻）：0.88 → 0.72 → 0.80（谷底在 45%）
-    if phase < 0.45:
-        r = 0.88 - 0.16 * (phase / 0.45)
-    else:
-        r = 0.72 + 0.08 * ((phase - 0.45) / 0.55)
-    return r * d
+    """温和版目标倍率：每拍只有平直档位 + 轻微下倾，不再有逐拍 sin 弧线。
+    phase 参数保留仅为兼容旧调用。"""
+    _ = phase
+    d = 1.0 - GENTLE_DECL * decl
+    return (GENTLE_HIGH_LEVEL if high else GENTLE_LOW_LEVEL) * d
 
 
 def _analyze_word_f0(samples: np.ndarray, sr: int, reading: str, accent: int):
@@ -180,13 +174,14 @@ def adjust_pitch(samples: np.ndarray, sr: int, reading: str, accent: int) -> tup
             phase = (i - i0) / max(1, (i1 - i0))
             decl = mi / max(1, n - 1)
             target = base * contour(flags[mi], min(0.999, max(0.0, phase)), decl)
-            new_f0[i] = f0[i] / m * target
+            # 温和修正：只在 log-F0 域朝目标移动 GENTLE_STRENGTH，保留原始微韵律与音色
+            new_f0[i] = f0[i] * (target / m) ** GENTLE_STRENGTH
     new_f0[:a0] = 0.0
     new_f0[a1 + 1:] = 0.0
     nz = new_f0 > 0
     if nz.any():
-        k = np.ones(9) / 9.0
-        pad = np.pad(new_f0, (4, 4), mode="edge")
+        k = np.ones(11) / 11.0
+        pad = np.pad(new_f0, (5, 5), mode="edge")
         sm = np.convolve(pad, k, mode="valid")
         new_f0[nz] = np.maximum(sm[nz], 1.0)
     return pw.synthesize(new_f0, sp, ap, sr, frame_period=FRAME_MS), True

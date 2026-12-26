@@ -4,12 +4,12 @@
  * 第二期：词卡的词级发音优先走自托管服务（按需合成 + 磁盘缓存），
  * 取不到/超时/失败时由 useJpSound.speakJapaneseWord 自动回退现有发音链。
  *
- * 服务端点约定：GET {wordTtsUrl}?reading=<かな>&accent=<n>&v=2
+ * 服务端点约定：GET {wordTtsUrl}?reading=<かな>&accent=<n>&v=3
  *   返回 audio/wav（44.1kHz 单声道），允许跨域。
  * 环境变量：NUXT_PUBLIC_WORD_TTS_URL（https://api.jplingo.cn/tts/word）
  * 默认留空 → 功能关闭，行为与之前完全一致。
  */
-export const WORD_PITCH_AUDIO_VERSION = 2;
+export const WORD_PITCH_AUDIO_VERSION = 3;
 
 /**
  * 生成单词高低音音频 URL。

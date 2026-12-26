@@ -228,7 +228,7 @@ async function main() {
   console.log("\n[9] 第二期：词卡单词优先远程高低音音频，失败回退原链");
   eq("URL 生成：完整端点 + 假名 + accent",
     wordPitchAudioUrl("https://api.jplingo.cn/tts/word", "はし", 2),
-    "https://api.jplingo.cn/tts/word?reading=%E3%81%AF%E3%81%97&accent=2&v=2");
+    "https://api.jplingo.cn/tts/word?reading=%E3%81%AF%E3%81%97&accent=2&v=3");
   eq("URL 生成：无 baseUrl / 无 accent / 非法 accent → null", [
     wordPitchAudioUrl("", "はし", 2),
     wordPitchAudioUrl("https://api.jplingo.cn/tts/word", "はし", undefined),
