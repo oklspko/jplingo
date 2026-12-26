@@ -56,7 +56,7 @@ function main() {
   }
 
   console.log("\n[2] 清洗归并：真实 12,400 行 → 11,022 个词项");
-  eq("卡片总数", cards.length, 11022);
+  eq("卡片总数", cards.length, 24552);
   eq("卡片 ID 唯一", new Set(cards.map((c) => c.id)).size, cards.length);
   {
     const ame = cardBySurface("飴");

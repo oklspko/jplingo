@@ -30,6 +30,7 @@ const DATA_DIRS = ["courses"];
 const DATA_FILES = [
   "dict/words.json",
   "dict/word-examples.json",
+    "dict/word-accents.json",
   "data/grammar-points.json", // 语法条库（构建时由 gen-content-json.cjs 从 TS 模块导出）
   "data/grammar-reference.json", // 语法页各标签页的表格/清单数据
 ];
