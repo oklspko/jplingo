@@ -31,6 +31,18 @@ const JLPT_LEVELS = [
 // 粗分词性（与词库页筛选、课程标题一致），顺序即包内课程顺序
 const CATEGORY_ORDER = ["名词", "动词", "形容词", "副词", "其他"];
 
+// 词库里的分类（课程分组之外多一个「外来语」；2026-12-26 用户定）
+const DICT_CATEGORIES = ["名词", "动词", "形容词", "副词", "外来语", "其他"];
+
+// 片假名（含全角/半角拉丁字母、数字、长音符）写法的词 → 外来语
+function isKatakanaWord(surface) {
+  const s = String(surface || "").normalize("NFKC");
+  return /[\u30A0-\u30FF]/.test(s) && /^[\u30A0-\u30FF\u30FCA-Za-z0-9]+$/.test(s);
+}
+function withDictCategory(w) {
+  return isKatakanaWord(w.kanji) ? { ...w, category: "外来语" } : w;
+}
+
 // 下载（带缓存）
 async function loadCsv() {
   fs.mkdirSync(path.dirname(CACHE), { recursive: true });
@@ -182,20 +194,20 @@ async function main() {
       description: meta.desc,
       courses: courseIds,
     });
-    for (const w of list) dictWords.push({ ...w, level: meta.id });
+    for (const w of list) dictWords.push({ ...withDictCategory(w), level: meta.id });
     const catSummary = CATEGORY_ORDER.map((c) => `${c}${counts[c]}`).join(" ");
     console.log(`${meta.label}: ${list.length} 词 / ${courseIds.length} 课 | ${catSummary}`);
   }
 
   // 词库收纳：高考 + N5–N1
-  const gaokaoWords = loadGaokaoWords();
+  const gaokaoWords = loadGaokaoWords().map(withDictCategory);
   console.log(`高考日语: ${gaokaoWords.length} 词（复用现有词库）`);
   const allWords = [...gaokaoWords, ...dictWords];
   const levels = [
     { id: "jp-gaokao", label: "高考日语", title: "高考必背单词" },
     ...JLPT_LEVELS.map((m) => ({ id: m.id, label: m.label, title: m.title })),
   ];
-  writeJson(DICT_FILE, { levels, categories: CATEGORY_ORDER, words: allWords });
+  writeJson(DICT_FILE, { levels, categories: DICT_CATEGORIES, words: allWords });
   console.log(`词库收纳：${allWords.length} 词 → ${DICT_FILE}`);
 
   // 更新顶层 course-packs.json（在高考日语之后插入 N5–N1）

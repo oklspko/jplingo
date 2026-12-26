@@ -41,6 +41,7 @@
     "动词",
     "形容词",
     "副词",
+    "外来语",
     "其他"
   ],
   "words": [
@@ -1570,7 +1571,7 @@
       "kana": "しんぷる",
       "meaning": "单纯、质朴、简单",
       "pos": "",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -1674,7 +1675,7 @@
       "kana": "はんさむ",
       "meaning": "帅、有风度",
       "pos": "",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -2010,7 +2011,7 @@
       "kana": "ゆにーく",
       "meaning": "独一无二、独特",
       "pos": "",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11426,7 +11427,7 @@
       "kana": "えねるぎー",
       "meaning": "能量",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11434,7 +11435,7 @@
       "kana": "あるばむ",
       "meaning": "相册",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11442,7 +11443,7 @@
       "kana": "いんたーねっと",
       "meaning": "互联网",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11450,7 +11451,7 @@
       "kana": "からおけ",
       "meaning": "卡拉 OK",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11458,7 +11459,7 @@
       "kana": "えれべーたー",
       "meaning": "电梯",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11466,7 +11467,7 @@
       "kana": "かーど",
       "meaning": "卡片",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11474,7 +11475,7 @@
       "kana": "かれんだー",
       "meaning": "日历",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11482,7 +11483,7 @@
       "kana": "きゃべつ",
       "meaning": "卷心菜",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11490,7 +11491,7 @@
       "kana": "きゃんぱす",
       "meaning": "校园",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11498,7 +11499,7 @@
       "kana": "がそりん",
       "meaning": "汽油",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11506,7 +11507,7 @@
       "kana": "あんけーと",
       "meaning": "问卷",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11514,7 +11515,7 @@
       "kana": "あどばいす",
       "meaning": "建议",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11522,7 +11523,7 @@
       "kana": "あいであ",
       "meaning": "点子，创意",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11530,7 +11531,7 @@
       "kana": "かせっと",
       "meaning": "磁带",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11538,7 +11539,7 @@
       "kana": "おーすとらりあ",
       "meaning": "澳大利亚",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11546,7 +11547,7 @@
       "kana": "おーぷん",
       "meaning": "开放",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11554,7 +11555,7 @@
       "kana": "あぱーと",
       "meaning": "公寓",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11562,7 +11563,7 @@
       "kana": "きろ",
       "meaning": "千克，公里",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11570,7 +11571,7 @@
       "kana": "かめら",
       "meaning": "照相机",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11578,7 +11579,7 @@
       "kana": "あふりか",
       "meaning": "非洲",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11586,7 +11587,7 @@
       "kana": "がす",
       "meaning": "气体",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11594,7 +11595,7 @@
       "kana": "あるふぁべっと",
       "meaning": "英文字母",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11602,7 +11603,7 @@
       "kana": "あにめ",
       "meaning": "动画片",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11610,7 +11611,7 @@
       "kana": "いめーじ",
       "meaning": "形象",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11618,7 +11619,7 @@
       "kana": "かーてん",
       "meaning": "窗帘",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11626,7 +11627,7 @@
       "kana": "あじあ",
       "meaning": "亚洲",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11634,7 +11635,7 @@
       "kana": "えあこん",
       "meaning": "空调",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11642,7 +11643,7 @@
       "kana": "がいど",
       "meaning": "向导",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11650,7 +11651,7 @@
       "kana": "あるばいと",
       "meaning": "打工",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11658,7 +11659,7 @@
       "kana": "おりんぴっく",
       "meaning": "奥运会",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11666,7 +11667,7 @@
       "kana": "こすと",
       "meaning": "成本",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11674,7 +11675,7 @@
       "kana": "こーす",
       "meaning": "路线，学科",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11682,7 +11683,7 @@
       "kana": "さーびす",
       "meaning": "服务",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11690,7 +11691,7 @@
       "kana": "ぐらむ",
       "meaning": "克",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11698,7 +11699,7 @@
       "kana": "さらだ",
       "meaning": "色拉",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11706,7 +11707,7 @@
       "kana": "くらすめーと",
       "meaning": "同班同学",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11714,7 +11715,7 @@
       "kana": "こんさーと",
       "meaning": "音乐会",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11722,7 +11723,7 @@
       "kana": "こっぷ",
       "meaning": "杯子",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11730,7 +11731,7 @@
       "kana": "しゃーぷぺんしる",
       "meaning": "自动笔",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11738,7 +11739,7 @@
       "kana": "きろぐらむ",
       "meaning": "公斤",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11746,7 +11747,7 @@
       "kana": "こんぴゅーた",
       "meaning": "计算机",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11754,7 +11755,7 @@
       "kana": "こんびに",
       "meaning": "便利店",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11770,7 +11771,7 @@
       "kana": "くらす",
       "meaning": "班级",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11778,7 +11779,7 @@
       "kana": "ぐるーぷ",
       "meaning": "小组",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11786,7 +11787,7 @@
       "kana": "けーき",
       "meaning": "蛋糕",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11794,7 +11795,7 @@
       "kana": "げーむ",
       "meaning": "游戏",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11802,7 +11803,7 @@
       "kana": "こーら",
       "meaning": "可乐",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11810,7 +11811,7 @@
       "kana": "こまーしゃる",
       "meaning": "广告",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11818,7 +11819,7 @@
       "kana": "さんどいっち",
       "meaning": "三明治",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11826,7 +11827,7 @@
       "kana": "しーでぃー",
       "meaning": "CD",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11834,7 +11835,7 @@
       "kana": "ぐらふ",
       "meaning": "图表",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11842,7 +11843,7 @@
       "kana": "こみゅにけーしょん",
       "meaning": "沟通",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11850,7 +11851,7 @@
       "kana": "さっかー",
       "meaning": "足球",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11858,7 +11859,7 @@
       "kana": "こーと",
       "meaning": "大衣",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11866,7 +11867,7 @@
       "kana": "しーずん",
       "meaning": "季节",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11874,7 +11875,7 @@
       "kana": "くらぶ",
       "meaning": "俱乐部",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11882,7 +11883,7 @@
       "kana": "こぴー",
       "meaning": "复印件",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11890,7 +11891,7 @@
       "kana": "こーひー",
       "meaning": "咖啡",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11898,7 +11899,7 @@
       "kana": "さらりーまん",
       "meaning": "上班族",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11906,7 +11907,7 @@
       "kana": "そふと",
       "meaning": "软件",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11914,7 +11915,7 @@
       "kana": "すかーと",
       "meaning": "短裙",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11922,7 +11923,7 @@
       "kana": "すぴーど",
       "meaning": "速度",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11930,7 +11931,7 @@
       "kana": "すーぱー",
       "meaning": "超市",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11938,7 +11939,7 @@
       "kana": "すけじゅーる",
       "meaning": "日程",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11946,7 +11947,7 @@
       "kana": "すけーと",
       "meaning": "滑冰",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11954,7 +11955,7 @@
       "kana": "すきー",
       "meaning": "滑雪",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11962,7 +11963,7 @@
       "kana": "じゅーす",
       "meaning": "果汁",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11970,7 +11971,7 @@
       "kana": "たいむ",
       "meaning": "时间",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11978,7 +11979,7 @@
       "kana": "じょぎんぐ",
       "meaning": "慢跑",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11986,7 +11987,7 @@
       "kana": "すとれす",
       "meaning": "压力",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -11994,7 +11995,7 @@
       "kana": "すたいる",
       "meaning": "风格，样式",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12002,7 +12003,7 @@
       "kana": "せーたー",
       "meaning": "毛衣",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12010,7 +12011,7 @@
       "kana": "ちーむ",
       "meaning": "团队",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12018,7 +12019,7 @@
       "kana": "たくしー",
       "meaning": "出租车",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12026,7 +12027,7 @@
       "kana": "すぽーつせんたー",
       "meaning": "体育中心",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12034,7 +12035,7 @@
       "kana": "すいっち",
       "meaning": "开关",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12042,7 +12043,7 @@
       "kana": "すてれお",
       "meaning": "立体声",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12050,7 +12051,7 @@
       "kana": "せんてんす",
       "meaning": "句子",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12058,7 +12059,7 @@
       "kana": "すたーと",
       "meaning": "开始",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12066,7 +12067,7 @@
       "kana": "すぴーち",
       "meaning": "演讲",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12074,7 +12075,7 @@
       "kana": "せんち",
       "meaning": "厘米",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12082,7 +12083,7 @@
       "kana": "すけっち",
       "meaning": "写生，素描",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12090,7 +12091,7 @@
       "kana": "せんたー",
       "meaning": "中心",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12098,7 +12099,7 @@
       "kana": "ずぼん",
       "meaning": "裤子",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12106,7 +12107,7 @@
       "kana": "しゃつ",
       "meaning": "衬衫",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12114,7 +12115,7 @@
       "kana": "すぽーつ",
       "meaning": "体育",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12122,7 +12123,7 @@
       "kana": "ぜろ",
       "meaning": "零",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12130,7 +12131,7 @@
       "kana": "すーぷ",
       "meaning": "汤",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12138,7 +12139,7 @@
       "kana": "すとーぶ",
       "meaning": "暖炉",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12146,7 +12147,7 @@
       "kana": "とまと",
       "meaning": "西红柿",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12154,7 +12155,7 @@
       "kana": "ちぇっく",
       "meaning": "检查",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12162,7 +12163,7 @@
       "kana": "ばすけっとぼーる",
       "meaning": "篮球",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12170,7 +12171,7 @@
       "kana": "てれびげーむ",
       "meaning": "电子游戏",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12178,7 +12179,7 @@
       "kana": "どらま",
       "meaning": "电视剧",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12186,7 +12187,7 @@
       "kana": "でぃーぶいでぃー",
       "meaning": "DVD",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12194,7 +12195,7 @@
       "kana": "にゅーす",
       "meaning": "新闻",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12202,7 +12203,7 @@
       "kana": "てすと",
       "meaning": "测验",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12210,7 +12211,7 @@
       "kana": "でぱーと",
       "meaning": "百货商店",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12218,7 +12219,7 @@
       "kana": "とんねる",
       "meaning": "隧道",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12226,7 +12227,7 @@
       "kana": "でーた",
       "meaning": "数据",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12234,7 +12235,7 @@
       "kana": "のーと",
       "meaning": "笔记本",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12242,7 +12243,7 @@
       "kana": "てにす",
       "meaning": "网球",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12250,7 +12251,7 @@
       "kana": "てーぷ",
       "meaning": "磁带",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12258,7 +12259,7 @@
       "kana": "はいきんぐ",
       "meaning": "郊游，远足",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12266,7 +12267,7 @@
       "kana": "ちゃんねる",
       "meaning": "频道",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12274,7 +12275,7 @@
       "kana": "どあ",
       "meaning": "门",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12282,7 +12283,7 @@
       "kana": "てーぶる",
       "meaning": "桌子",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12290,7 +12291,7 @@
       "kana": "ばす",
       "meaning": "巴士",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12298,7 +12299,7 @@
       "kana": "てれび",
       "meaning": "电视",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12306,7 +12307,7 @@
       "kana": "てきすと",
       "meaning": "课本",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12314,7 +12315,7 @@
       "kana": "はいてく",
       "meaning": "高科技",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12322,7 +12323,7 @@
       "kana": "ないふ",
       "meaning": "刀",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12330,7 +12331,7 @@
       "kana": "でざいん",
       "meaning": "设计",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12338,7 +12339,7 @@
       "kana": "ぱーてぃー",
       "meaning": "晚会",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12346,7 +12347,7 @@
       "kana": "ねくたい",
       "meaning": "领带",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12354,7 +12355,7 @@
       "kana": "といれ",
       "meaning": "厕所",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12362,7 +12363,7 @@
       "kana": "てーま",
       "meaning": "主题",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12370,7 +12371,7 @@
       "kana": "ちゃんす",
       "meaning": "机会",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12378,7 +12379,7 @@
       "kana": "とらっく",
       "meaning": "卡车",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12386,7 +12387,7 @@
       "kana": "ぺんぎん",
       "meaning": "企鹅",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12394,7 +12395,7 @@
       "kana": "ほーむすてい",
       "meaning": "寄宿家庭",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12402,7 +12403,7 @@
       "kana": "ぷらす",
       "meaning": "正的，加",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12410,7 +12411,7 @@
       "kana": "びにーる",
       "meaning": "塑料",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12426,7 +12427,7 @@
       "kana": "ぺーじ",
       "meaning": "页",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12434,7 +12435,7 @@
       "kana": "べらんだ",
       "meaning": "阳台",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12442,7 +12443,7 @@
       "kana": "ぼーるぺん",
       "meaning": "圆珠笔",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12458,7 +12459,7 @@
       "kana": "びざ",
       "meaning": "签证",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12466,7 +12467,7 @@
       "kana": "ぱそこん",
       "meaning": "个人电脑",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12474,7 +12475,7 @@
       "kana": "ぷーる",
       "meaning": "游泳池",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12482,7 +12483,7 @@
       "kana": "ぺっとぼとる",
       "meaning": "塑料瓶",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12490,7 +12491,7 @@
       "kana": "ばれーぼーる",
       "meaning": "排球",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12498,7 +12499,7 @@
       "kana": "びじねす",
       "meaning": "商业",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12506,7 +12507,7 @@
       "kana": "ぴあの",
       "meaning": "钢琴",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12514,7 +12515,7 @@
       "kana": "びーる",
       "meaning": "啤酒",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12522,7 +12523,7 @@
       "kana": "ぼーる",
       "meaning": "球",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12530,7 +12531,7 @@
       "kana": "ぷらすちっく",
       "meaning": "塑料",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12538,7 +12539,7 @@
       "kana": "びる",
       "meaning": "大厦",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12546,7 +12547,7 @@
       "kana": "はんばーがー",
       "meaning": "汉堡包",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12554,7 +12555,7 @@
       "kana": "ぽいんと",
       "meaning": "要点",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12562,7 +12563,7 @@
       "kana": "ぷれぜんと",
       "meaning": "礼物",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12570,7 +12571,7 @@
       "kana": "ぱん",
       "meaning": "面包",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12578,7 +12579,7 @@
       "kana": "べる",
       "meaning": "铃",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12586,7 +12587,7 @@
       "kana": "ぼたん",
       "meaning": "纽扣",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12594,7 +12595,7 @@
       "kana": "べとなむ",
       "meaning": "越南",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12602,7 +12603,7 @@
       "kana": "ぺん",
       "meaning": "笔",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12610,7 +12611,7 @@
       "kana": "ほーむ",
       "meaning": "月台，家",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12618,7 +12619,7 @@
       "kana": "びでお",
       "meaning": "录像，视频",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12626,7 +12627,7 @@
       "kana": "れすとらん",
       "meaning": "餐厅",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12634,7 +12635,7 @@
       "kana": "めんばー",
       "meaning": "成员",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12642,7 +12643,7 @@
       "kana": "めーとる",
       "meaning": "米",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12650,7 +12651,7 @@
       "kana": "れじ",
       "meaning": "收银台",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12658,7 +12659,7 @@
       "kana": "ろーれーすかーと",
       "meaning": "低腰裙",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12666,7 +12667,7 @@
       "kana": "もーたー",
       "meaning": "马达",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12674,7 +12675,7 @@
       "kana": "らーめん",
       "meaning": "拉面",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12682,7 +12683,7 @@
       "kana": "りずむ",
       "meaning": "节奏",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12698,7 +12699,7 @@
       "kana": "りーだー",
       "meaning": "领导者、领袖",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12706,7 +12707,7 @@
       "kana": "れぽーと",
       "meaning": "报告",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12714,7 +12715,7 @@
       "kana": "ますたー",
       "meaning": "掌握，主人",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12722,7 +12723,7 @@
       "kana": "らじお",
       "meaning": "收音机",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12730,7 +12731,7 @@
       "kana": "ぼらんてぃあ",
       "meaning": "志愿者",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12738,7 +12739,7 @@
       "kana": "まなー",
       "meaning": "礼仪",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12746,7 +12747,7 @@
       "kana": "めーる",
       "meaning": "邮件",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12754,7 +12755,7 @@
       "kana": "まるちめでぃあ",
       "meaning": "多媒体",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12762,7 +12763,7 @@
       "kana": "まいなす",
       "meaning": "负数，消极",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12770,7 +12771,7 @@
       "kana": "めにゅー",
       "meaning": "菜单",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12778,7 +12779,7 @@
       "kana": "ほてる",
       "meaning": "酒店",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12786,7 +12787,7 @@
       "kana": "るーる",
       "meaning": "规则",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12794,7 +12795,7 @@
       "kana": "みるく",
       "meaning": "牛奶",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12802,7 +12803,7 @@
       "kana": "よーろっぱ",
       "meaning": "欧洲",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12810,7 +12811,7 @@
       "kana": "まんしょん",
       "meaning": "公寓",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12818,7 +12819,7 @@
       "kana": "まらそん",
       "meaning": "马拉松",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12826,7 +12827,7 @@
       "kana": "めだる",
       "meaning": "奖牌",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12834,7 +12835,7 @@
       "kana": "みり",
       "meaning": "毫米 / 升 / 克",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12842,7 +12843,7 @@
       "kana": "まーぼーどうふ",
       "meaning": "麻婆豆腐",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12850,7 +12851,7 @@
       "kana": "れべる",
       "meaning": "水平、级别",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12858,7 +12859,7 @@
       "kana": "めでぃあ",
       "meaning": "媒体",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12866,7 +12867,7 @@
       "kana": "ろびー",
       "meaning": "大厅",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12874,7 +12875,7 @@
       "kana": "ますく",
       "meaning": "口罩",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12882,7 +12883,7 @@
       "kana": "ういるす",
       "meaning": "病毒",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12890,7 +12891,7 @@
       "kana": "ろぼっと",
       "meaning": "机器人",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12898,7 +12899,7 @@
       "kana": "ろっかー",
       "meaning": "储物柜",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12906,7 +12907,7 @@
       "kana": "わんぴーす",
       "meaning": "连衣裙",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -12914,7 +12915,7 @@
       "kana": "ころなういるす",
       "meaning": "新冠病毒",
       "pos": "",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-gaokao",
@@ -14138,7 +14139,7 @@
       "kana": "ぐらむ",
       "meaning": "克",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14346,7 +14347,7 @@
       "kana": "あぱあと",
       "meaning": "公寓",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14474,7 +14475,7 @@
       "kana": "えあこん",
       "meaning": "空调",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14618,7 +14619,7 @@
       "kana": "かっぷ",
       "meaning": "（带把手的）杯子；奖杯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14634,7 +14635,7 @@
       "kana": "かめら",
       "meaning": "照相机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14642,7 +14643,7 @@
       "kana": "かれえ",
       "meaning": "咖喱",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14658,7 +14659,7 @@
       "kana": "ぎたあ",
       "meaning": "吉他",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14690,7 +14691,7 @@
       "kana": "くらす",
       "meaning": "班级；等级",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14698,7 +14699,7 @@
       "kana": "けえき",
       "meaning": "蛋糕",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14706,7 +14707,7 @@
       "kana": "こうと",
       "meaning": "外套，大衣",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14714,7 +14715,7 @@
       "kana": "こうひい",
       "meaning": "咖啡",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14746,7 +14747,7 @@
       "kana": "こっぷ",
       "meaning": "（由玻璃、塑料等制成的圆柱形的）杯子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14762,7 +14763,7 @@
       "kana": "こぴい",
       "meaning": "复印（件）；拷贝",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14794,7 +14795,7 @@
       "kana": "さっかあ",
       "meaning": "足球",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14818,7 +14819,7 @@
       "kana": "しゃつ",
       "meaning": "衬衫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14826,7 +14827,7 @@
       "kana": "しゃわあ",
       "meaning": "淋浴",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14834,7 +14835,7 @@
       "kana": "じゅうす",
       "meaning": "果汁",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14858,7 +14859,7 @@
       "kana": "すかあと",
       "meaning": "裙子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14866,7 +14867,7 @@
       "kana": "すきい",
       "meaning": "滑雪",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14882,7 +14883,7 @@
       "kana": "すとうぶ",
       "meaning": "暖炉，炉子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14890,7 +14891,7 @@
       "kana": "すぽうつ",
       "meaning": "运动，游戏",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14898,7 +14899,7 @@
       "kana": "ずぼん",
       "meaning": "裤子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -14914,7 +14915,7 @@
       "kana": "せえたあ",
       "meaning": "毛衣",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15018,7 +15019,7 @@
       "kana": "たくしい",
       "meaning": "出租车，的士",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15050,7 +15051,7 @@
       "kana": "だんす",
       "meaning": "（西洋风格的）舞蹈",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15066,7 +15067,7 @@
       "kana": "ちけっと",
       "meaning": "票",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15082,7 +15083,7 @@
       "kana": "ちょこれえと",
       "meaning": "巧克力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15106,7 +15107,7 @@
       "kana": "てえぶる",
       "meaning": "桌子，饭桌；表格",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15114,7 +15115,7 @@
       "kana": "てきすと",
       "meaning": "教科书；文本",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15130,7 +15131,7 @@
       "kana": "てすと",
       "meaning": "考试，测验",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15146,7 +15147,7 @@
       "kana": "でぱあと",
       "meaning": "百货商店",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15162,7 +15163,7 @@
       "kana": "てれび",
       "meaning": "电视",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15170,7 +15171,7 @@
       "kana": "どあ",
       "meaning": "（西式风格的）门",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15178,7 +15179,7 @@
       "kana": "といれ",
       "meaning": "卫生间，厕所",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15306,7 +15307,7 @@
       "kana": "ないふ",
       "meaning": "小刀；餐刀",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15346,7 +15347,7 @@
       "kana": "にゅうす",
       "meaning": "新闻",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15370,7 +15371,7 @@
       "kana": "のうと",
       "meaning": "笔记本，备忘录；记下来",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15378,7 +15379,7 @@
       "kana": "ぱあてぃい",
       "meaning": "派对",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15394,7 +15395,7 @@
       "kana": "ばす",
       "meaning": "巴士，公交车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15402,7 +15403,7 @@
       "kana": "ばなな",
       "meaning": "香蕉",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15410,7 +15411,7 @@
       "kana": "ぱん",
       "meaning": "面包",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15418,7 +15419,7 @@
       "kana": "ぷうる",
       "meaning": "游泳池",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15426,7 +15427,7 @@
       "kana": "ぺえじ",
       "meaning": "页，页面",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15434,7 +15435,7 @@
       "kana": "べっど",
       "meaning": "床",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15442,7 +15443,7 @@
       "kana": "ぺん",
       "meaning": "笔",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15450,7 +15451,7 @@
       "kana": "ぼうるぺん",
       "meaning": "圆珠笔",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15458,7 +15459,7 @@
       "kana": "ほてる",
       "meaning": "（西式）宾馆，旅馆，酒店",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15514,7 +15515,7 @@
       "kana": "めえとる",
       "meaning": "米",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15522,7 +15523,7 @@
       "kana": "めえる",
       "meaning": "（电子）邮件",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15570,7 +15571,7 @@
       "kana": "らーめん",
       "meaning": "拉面",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15578,7 +15579,7 @@
       "kana": "らじお",
       "meaning": "收音机；广播",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15594,7 +15595,7 @@
       "kana": "れすとらん",
       "meaning": "西餐厅，饭店",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -15602,7 +15603,7 @@
       "kana": "わいしゃつ",
       "meaning": "男式衬衫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19250,7 +19251,7 @@
       "kana": "くっきい",
       "meaning": "曲奇饼干",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19322,7 +19323,7 @@
       "kana": "てにす",
       "meaning": "网球",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19346,7 +19347,7 @@
       "kana": "ばすけっとぼうる",
       "meaning": "篮球",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19354,7 +19355,7 @@
       "kana": "びる",
       "meaning": "高楼，大厦",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19362,7 +19363,7 @@
       "kana": "ぷれぜんと",
       "meaning": "礼物，赠品",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19370,7 +19371,7 @@
       "kana": "ぼうる",
       "meaning": "球",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19882,7 +19883,7 @@
       "kana": "えれべえたあ",
       "meaning": "电梯，升降电梯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19898,7 +19899,7 @@
       "kana": "そふぁあ",
       "meaning": "沙发",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19914,7 +19915,7 @@
       "kana": "ぴざ",
       "meaning": "比萨",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19922,7 +19923,7 @@
       "kana": "めも",
       "meaning": "笔记；做笔记",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -19938,7 +19939,7 @@
       "kana": "りぼん",
       "meaning": "丝带，发带",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -20546,7 +20547,7 @@
       "kana": "すうぱあ",
       "meaning": "超级；（「スーパーマーケット」の略）超市",
       "pos": "名・接頭",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n5",
@@ -20674,7 +20675,7 @@
       "kana": "あいすくりいむ",
       "meaning": "冰激凌",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20698,7 +20699,7 @@
       "kana": "いんたあねっと",
       "meaning": "互联网",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20706,7 +20707,7 @@
       "kana": "からおけ",
       "meaning": "卡拉OK，KTV",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20722,7 +20723,7 @@
       "kana": "こんびに",
       "meaning": "便利店",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20746,7 +20747,7 @@
       "kana": "すりっぱ",
       "meaning": "（室内用）拖鞋",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20754,7 +20755,7 @@
       "kana": "ぜろ",
       "meaning": "零，零点；什么都没有",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20762,7 +20763,7 @@
       "kana": "せんち",
       "meaning": "厘米",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20794,7 +20795,7 @@
       "kana": "たばこ",
       "meaning": "烟草，香烟",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20810,7 +20811,7 @@
       "kana": "ちいず",
       "meaning": "奶酪，芝士",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20834,7 +20835,7 @@
       "kana": "ねくたい",
       "meaning": "领带",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20850,7 +20851,7 @@
       "kana": "はんかち",
       "meaning": "手帕",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20858,7 +20859,7 @@
       "kana": "ぽすと",
       "meaning": "信箱；职位",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20866,7 +20867,7 @@
       "kana": "ぼたん",
       "meaning": "纽扣；按钮",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20882,7 +20883,7 @@
       "kana": "みるく",
       "meaning": "牛奶",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -20890,7 +20891,7 @@
       "kana": "ようろっぱ",
       "meaning": "欧洲",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21866,7 +21867,7 @@
       "kana": "あなうんさあ",
       "meaning": "播音员",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21882,7 +21883,7 @@
       "kana": "あるばいと",
       "meaning": "兼职，打工",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21914,7 +21915,7 @@
       "kana": "おうとばい",
       "meaning": "摩托车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21930,7 +21931,7 @@
       "kana": "おふぃす",
       "meaning": "办公室，事务所",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21946,7 +21947,7 @@
       "kana": "かあど",
       "meaning": "卡，卡片",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21954,7 +21955,7 @@
       "kana": "がむ",
       "meaning": "口香糖",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21970,7 +21971,7 @@
       "kana": "くらぶ",
       "meaning": "俱乐部；酒吧",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -21978,7 +21979,7 @@
       "kana": "げえむ",
       "meaning": "游戏；比赛",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22010,7 +22011,7 @@
       "kana": "こんさあと",
       "meaning": "音乐会，演奏会",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22018,7 +22019,7 @@
       "kana": "こんぴゅうたあ",
       "meaning": "电脑，计算机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22026,7 +22027,7 @@
       "kana": "さらだ",
       "meaning": "沙拉",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22050,7 +22051,7 @@
       "kana": "じゃむ",
       "meaning": "果酱",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22058,7 +22059,7 @@
       "kana": "すうつ",
       "meaning": "西装，西服",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22066,7 +22067,7 @@
       "kana": "すうつけえす",
       "meaning": "旅行箱，行李箱",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22074,7 +22075,7 @@
       "kana": "すうぱあまあけっと",
       "meaning": "超市",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22146,7 +22147,7 @@
       "kana": "ちぇっく",
       "meaning": "核对，检查",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22162,7 +22163,7 @@
       "kana": "とまと",
       "meaning": "西红柿，番茄",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22202,7 +22203,7 @@
       "kana": "ぱそこん",
       "meaning": "（个人）电脑",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22218,7 +22219,7 @@
       "kana": "はんばあぐ",
       "meaning": "汉堡牛肉饼，汉堡排",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22226,7 +22227,7 @@
       "kana": "ぴあの",
       "meaning": "钢琴",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22242,7 +22243,7 @@
       "kana": "びでお",
       "meaning": "录像，视频；录像机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22290,7 +22291,7 @@
       "kana": "めにゅう",
       "meaning": "菜单，选单",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22298,7 +22299,7 @@
       "kana": "めろん",
       "meaning": "甜瓜，蜜瓜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -22346,7 +22347,7 @@
       "kana": "れじ",
       "meaning": "收银机；收银台；收银员",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24826,7 +24827,7 @@
       "kana": "えすかれえたあ",
       "meaning": "电动扶梯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24842,7 +24843,7 @@
       "kana": "ぐるうぷ",
       "meaning": "群，组，集团，伙伴",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24850,7 +24851,7 @@
       "kana": "くれじっとかあど",
       "meaning": "信用卡",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24866,7 +24867,7 @@
       "kana": "さあびす",
       "meaning": "服务；接待；打折或附带赠品",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24874,7 +24875,7 @@
       "kana": "さいん",
       "meaning": "签名；信号，暗号",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24882,7 +24883,7 @@
       "kana": "しいずん",
       "meaning": "季节；好时节",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24898,7 +24899,7 @@
       "kana": "じょぎんぐ",
       "meaning": "跑步，慢跑",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24906,7 +24907,7 @@
       "kana": "すいっち",
       "meaning": "开关",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24914,7 +24915,7 @@
       "kana": "そうす",
       "meaning": "沙司，酱料，调味汁",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24922,7 +24923,7 @@
       "kana": "たおる",
       "meaning": "毛巾",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24938,7 +24939,7 @@
       "kana": "ちゃんす",
       "meaning": "机会，良机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24954,7 +24955,7 @@
       "kana": "でえと",
       "meaning": "日期；约会",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24962,7 +24963,7 @@
       "kana": "どらいぶ",
       "meaning": "开车远游，兜风",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24978,7 +24979,7 @@
       "kana": "ねっくれす",
       "meaning": "项链",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24986,7 +24987,7 @@
       "kana": "ぺっと",
       "meaning": "宠物",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -24994,7 +24995,7 @@
       "kana": "ほうむ",
       "meaning": "家；疗养院，招待所",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -25002,7 +25003,7 @@
       "kana": "ほうむぺえじ",
       "meaning": "主页",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -25010,7 +25011,7 @@
       "kana": "ぽすたあ",
       "meaning": "招贴，广告画，海报",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -25026,7 +25027,7 @@
       "kana": "まなあ",
       "meaning": "礼貌，礼节，规矩",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -25034,7 +25035,7 @@
       "kana": "るうる",
       "meaning": "规则，制度",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -25042,7 +25043,7 @@
       "kana": "れべる",
       "meaning": "水平，水准",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -25050,7 +25051,7 @@
       "kana": "ろぼっと",
       "meaning": "机器人；自动装置",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -25970,7 +25971,7 @@
       "kana": "あいであ",
       "meaning": "想法，主意",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26250,7 +26251,7 @@
       "kana": "ちっぷ",
       "meaning": "小费",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26258,7 +26259,7 @@
       "kana": "ぱんつ",
       "meaning": "裤子；短裤；内裤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26266,7 +26267,7 @@
       "kana": "まあけっと",
       "meaning": "市场；销售市场",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26274,7 +26275,7 @@
       "kana": "れいんこうと",
       "meaning": "雨衣",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26458,7 +26459,7 @@
       "kana": "おうぷん",
       "meaning": "开业；开放",
       "pos": "ナ形・名・自他動3",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26466,7 +26467,7 @@
       "kana": "ぱとかあ",
       "meaning": "警车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26482,7 +26483,7 @@
       "kana": "えんじにあ",
       "meaning": "工程师",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26610,7 +26611,7 @@
       "kana": "ふぁくす",
       "meaning": "传真；传真机",
       "pos": "名・他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26618,7 +26619,7 @@
       "kana": "ほうむ",
       "meaning": "站台，月台",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n4",
@@ -26650,7 +26651,7 @@
       "kana": "きろぐらむ",
       "meaning": "千克，公斤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26658,7 +26659,7 @@
       "kana": "きろめえとる",
       "meaning": "……千米，……公里",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26690,7 +26691,7 @@
       "kana": "あめりか",
       "meaning": "美洲；美国",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26698,7 +26699,7 @@
       "kana": "あるばむ",
       "meaning": "相册，纪念册",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26714,7 +26715,7 @@
       "kana": "きろ",
       "meaning": "千",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26722,7 +26723,7 @@
       "kana": "こうら",
       "meaning": "可乐",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26746,7 +26747,7 @@
       "kana": "ごるふ",
       "meaning": "高尔夫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26754,7 +26755,7 @@
       "kana": "しょっぴんぐ",
       "meaning": "购物",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26762,7 +26763,7 @@
       "kana": "すうぷ",
       "meaning": "汤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26778,7 +26779,7 @@
       "kana": "すぷうん",
       "meaning": "汤匙，勺子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26786,7 +26787,7 @@
       "kana": "ちいむ",
       "meaning": "队，组",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26794,7 +26795,7 @@
       "kana": "てえぷ",
       "meaning": "磁带，录音带；窄长的布、纸等",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26802,7 +26803,7 @@
       "kana": "どりんく",
       "meaning": "饮料",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26818,7 +26819,7 @@
       "kana": "ばいく",
       "meaning": "摩托车；自行车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26826,7 +26827,7 @@
       "kana": "ふぉうく",
       "meaning": "叉子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26850,7 +26851,7 @@
       "kana": "ぽけっと",
       "meaning": "口袋",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26858,7 +26859,7 @@
       "kana": "ぽてと",
       "meaning": "土豆，马铃薯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26866,7 +26867,7 @@
       "kana": "まんしょん",
       "meaning": "（钢筋混凝土建造的）高级公寓，居民楼",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26874,7 +26875,7 @@
       "kana": "めえるあどれす",
       "meaning": "邮箱地址",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -26882,7 +26883,7 @@
       "kana": "らじかせ",
       "meaning": "收录音机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27354,7 +27355,7 @@
       "kana": "あじあ",
       "meaning": "亚洲",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27386,7 +27387,7 @@
       "kana": "あどれす",
       "meaning": "地址，住址",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27394,7 +27395,7 @@
       "kana": "あにめ",
       "meaning": "动画片，动漫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27410,7 +27411,7 @@
       "kana": "いたりあ",
       "meaning": "意大利",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27426,7 +27427,7 @@
       "kana": "いんど",
       "meaning": "印度",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27434,7 +27435,7 @@
       "kana": "えねるぎい",
       "meaning": "能源，能量；精力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27450,7 +27451,7 @@
       "kana": "えんじん",
       "meaning": "发动机，引擎",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27474,7 +27475,7 @@
       "kana": "おりんぴっく",
       "meaning": "奥运会",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27482,7 +27483,7 @@
       "kana": "おれんじ",
       "meaning": "橙子，柑橘",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27514,7 +27515,7 @@
       "kana": "かあてん",
       "meaning": "窗帘",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27522,7 +27523,7 @@
       "kana": "がす",
       "meaning": "气体；煤气",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27530,7 +27531,7 @@
       "kana": "がそりん",
       "meaning": "汽油",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27538,7 +27539,7 @@
       "kana": "がそりんすたんど",
       "meaning": "加油站",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27562,7 +27563,7 @@
       "kana": "がらす",
       "meaning": "玻璃",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27578,7 +27579,7 @@
       "kana": "きっちん",
       "meaning": "厨房",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27594,7 +27595,7 @@
       "kana": "ぐらす",
       "meaning": "玻璃杯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27602,7 +27603,7 @@
       "kana": "くらすめえと",
       "meaning": "同班同学",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27658,7 +27659,7 @@
       "kana": "さいず",
       "meaning": "大小，尺寸",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27682,7 +27683,7 @@
       "kana": "さんだる",
       "meaning": "凉鞋",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27706,7 +27707,7 @@
       "kana": "すてえき",
       "meaning": "牛排",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27714,7 +27715,7 @@
       "kana": "すとれす",
       "meaning": "压力，紧张情绪",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27738,7 +27739,7 @@
       "kana": "せんたあ",
       "meaning": "中心，中央",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27778,7 +27779,7 @@
       "kana": "だいえっと",
       "meaning": "减肥，减重",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27794,7 +27795,7 @@
       "kana": "たいぷ",
       "meaning": "类型；打字",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27802,7 +27803,7 @@
       "kana": "ちぇっくいん",
       "meaning": "入住登记；（飞机）登机手续",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27842,7 +27843,7 @@
       "kana": "どいつ",
       "meaning": "德国",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27906,7 +27907,7 @@
       "kana": "ぱすぽうと",
       "meaning": "护照",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27914,7 +27915,7 @@
       "kana": "ばたあ",
       "meaning": "黄油",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27922,7 +27923,7 @@
       "kana": "ばっぐ",
       "meaning": "包",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27930,7 +27931,7 @@
       "kana": "ぱんだ",
       "meaning": "熊猫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27938,7 +27939,7 @@
       "kana": "ぴんく",
       "meaning": "粉红色，桃红色",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27954,7 +27955,7 @@
       "kana": "れぽうと",
       "meaning": "（研究或调查内容汇总）报告；报告书",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27962,7 +27963,7 @@
       "kana": "れもん",
       "meaning": "柠檬",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -27978,7 +27979,7 @@
       "kana": "わいん",
       "meaning": "葡萄酒，红酒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30018,7 +30019,7 @@
       "kana": "あどばいす",
       "meaning": "劝告，建议",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30026,7 +30027,7 @@
       "kana": "あなうんす",
       "meaning": "广播",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30058,7 +30059,7 @@
       "kana": "いめえじ",
       "meaning": "印象，形象",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30066,7 +30067,7 @@
       "kana": "いんく",
       "meaning": "墨水",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30074,7 +30075,7 @@
       "kana": "いんたびゅう",
       "meaning": "采访，会见",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30098,7 +30099,7 @@
       "kana": "えぷろん",
       "meaning": "西式围裙",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30114,7 +30115,7 @@
       "kana": "おうばあ",
       "meaning": "超过；过分，夸张",
       "pos": "ナ形・名・自動3",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30130,7 +30131,7 @@
       "kana": "かあぶ",
       "meaning": "转弯处，弯曲",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30138,7 +30139,7 @@
       "kana": "がいど",
       "meaning": "导游；指南",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30146,7 +30147,7 @@
       "kana": "かせっとてえぷ",
       "meaning": "盒式录音磁带",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30154,7 +30155,7 @@
       "kana": "かたろぐ",
       "meaning": "商品目录",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30170,7 +30171,7 @@
       "kana": "かっと",
       "meaning": "切，剪",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30178,7 +30179,7 @@
       "kana": "かばあ",
       "meaning": "套子；弥补",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30194,7 +30195,7 @@
       "kana": "かめらまん",
       "meaning": "摄影师",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30202,7 +30203,7 @@
       "kana": "かろりい",
       "meaning": "卡路里；热量",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30210,7 +30211,7 @@
       "kana": "きいぼうど",
       "meaning": "（电脑，乐器等的）键盘",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30234,7 +30235,7 @@
       "kana": "きゃべつ",
       "meaning": "卷心菜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30242,7 +30243,7 @@
       "kana": "きゃんせる",
       "meaning": "取消",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30266,7 +30267,7 @@
       "kana": "ぐらうんど",
       "meaning": "运动场，操场",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30274,7 +30275,7 @@
       "kana": "くらしっく",
       "meaning": "古典；古典的",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30282,7 +30283,7 @@
       "kana": "ぐらふ",
       "meaning": "图表",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30290,7 +30291,7 @@
       "kana": "くりいにんぐ",
       "meaning": "（特指）干洗",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30298,7 +30299,7 @@
       "kana": "けえす",
       "meaning": "箱子，盒子；事例",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30314,7 +30315,7 @@
       "kana": "こいん",
       "meaning": "硬币，货币",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30330,7 +30331,7 @@
       "kana": "こうす",
       "meaning": "路线；课程；套餐",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30338,7 +30339,7 @@
       "kana": "ごうる",
       "meaning": "终点；球门；目标",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30346,7 +30347,7 @@
       "kana": "こまあしゃる",
       "meaning": "商业广告",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30370,7 +30371,7 @@
       "kana": "さらりいまん",
       "meaning": "工薪阶层",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30378,7 +30379,7 @@
       "kana": "さんぐらす",
       "meaning": "太阳镜，墨镜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30386,7 +30387,7 @@
       "kana": "さんぷる",
       "meaning": "样品",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30394,7 +30395,7 @@
       "kana": "しいつ",
       "meaning": "床单",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30402,7 +30403,7 @@
       "kana": "じいんず",
       "meaning": "牛仔裤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30418,7 +30419,7 @@
       "kana": "すたあと",
       "meaning": "出发（点），起点；开始",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30426,7 +30427,7 @@
       "kana": "すとっぷ",
       "meaning": "停止，终止；车站",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30434,7 +30435,7 @@
       "kana": "すぴいち",
       "meaning": "演说，致辞",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30442,7 +30443,7 @@
       "kana": "すぴいど",
       "meaning": "速度；快速",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30450,7 +30451,7 @@
       "kana": "せえる",
       "meaning": "大减价",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30466,7 +30467,7 @@
       "kana": "せっと",
       "meaning": "一套；布景；做头发；调好",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30538,7 +30539,7 @@
       "kana": "てえま",
       "meaning": "主题；（论文等的）题目",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30546,7 +30547,7 @@
       "kana": "でざいん",
       "meaning": "样式；设计",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30554,7 +30555,7 @@
       "kana": "でじたる",
       "meaning": "数码，数字",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30594,7 +30595,7 @@
       "kana": "とらっく",
       "meaning": "卡车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30602,7 +30603,7 @@
       "kana": "どらま",
       "meaning": "戏剧，电视剧",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30610,7 +30611,7 @@
       "kana": "どる",
       "meaning": "美元；加拿大、澳洲、新西兰等国的货币单位",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30634,7 +30635,7 @@
       "kana": "のっく",
       "meaning": "敲打，敲",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30642,7 +30643,7 @@
       "kana": "ぱあせんと",
       "meaning": "百分率，百分比",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30650,7 +30651,7 @@
       "kana": "ばいおりん",
       "meaning": "小提琴",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30658,7 +30659,7 @@
       "kana": "ばけつ",
       "meaning": "水桶",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30666,7 +30667,7 @@
       "kana": "はんどる",
       "meaning": "方向盘；把手",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30674,7 +30675,7 @@
       "kana": "ぱんふれっと",
       "meaning": "小册子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30682,7 +30683,7 @@
       "kana": "びじねす",
       "meaning": "商务，生意",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30690,7 +30691,7 @@
       "kana": "びたみん",
       "meaning": "维生素",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30706,7 +30707,7 @@
       "kana": "びでおかめら",
       "meaning": "摄像机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30714,7 +30715,7 @@
       "kana": "ふぁっしょん",
       "meaning": "流行，时尚",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30722,7 +30723,7 @@
       "kana": "ふぁん",
       "meaning": "风扇；粉丝",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30746,7 +30747,7 @@
       "kana": "ふらいぱん",
       "meaning": "平底锅，煎锅",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30754,7 +30755,7 @@
       "kana": "ぶらし",
       "meaning": "刷子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30762,7 +30763,7 @@
       "kana": "ぷらす",
       "meaning": "加；加号；正数；正极；有用；阳性；盈利",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30770,7 +30771,7 @@
       "kana": "ぷらすちっく",
       "meaning": "塑料",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30778,7 +30779,7 @@
       "kana": "ふらんす",
       "meaning": "法国",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30786,7 +30787,7 @@
       "kana": "ぷりんと",
       "meaning": "印刷品；打印",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30794,7 +30795,7 @@
       "kana": "ぶれえき",
       "meaning": "刹车；制止",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30802,7 +30803,7 @@
       "kana": "ぷろぐらむ",
       "meaning": "节目单；计划表；（电脑）程序",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30810,7 +30811,7 @@
       "kana": "べらんだ",
       "meaning": "阳台",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30818,7 +30819,7 @@
       "kana": "まあく",
       "meaning": "记号，标志；商标",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30858,7 +30859,7 @@
       "kana": "まふらあ",
       "meaning": "围巾；（车的）消音器",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30866,7 +30867,7 @@
       "kana": "まま",
       "meaning": "（儿童用语）妈妈；女掌柜，妈妈桑",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30890,7 +30891,7 @@
       "kana": "めんばあ",
       "meaning": "成员，分子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30906,7 +30907,7 @@
       "kana": "ゆうもあ",
       "meaning": "幽默，诙谐",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30930,7 +30931,7 @@
       "kana": "らっしゅあわあ",
       "meaning": "（上下班）高峰时间",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30938,7 +30939,7 @@
       "kana": "らんち",
       "meaning": "午餐",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30946,7 +30947,7 @@
       "kana": "りさいくる",
       "meaning": "（废品）再利用",
       "pos": "名・他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30954,7 +30955,7 @@
       "kana": "りすと",
       "meaning": "名单；一览表",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30962,7 +30963,7 @@
       "kana": "ろっかあ",
       "meaning": "衣帽柜，存放柜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30970,7 +30971,7 @@
       "kana": "ろびい",
       "meaning": "大堂，门厅",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -30978,7 +30979,7 @@
       "kana": "わんぴいす",
       "meaning": "连衣裙",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -34834,7 +34835,7 @@
       "kana": "おうだあ",
       "meaning": "顺序；订货",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -34874,7 +34875,7 @@
       "kana": "かふぇ",
       "meaning": "咖啡；咖啡厅",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -34914,7 +34915,7 @@
       "kana": "くりいむ",
       "meaning": "奶油；乳液；冰激凌",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -34938,7 +34939,7 @@
       "kana": "さあくる",
       "meaning": "圆；小组，社团",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -34962,7 +34963,7 @@
       "kana": "すけじゅうる",
       "meaning": "日程（表）",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35026,7 +35027,7 @@
       "kana": "どれっしんぐ",
       "meaning": "调味汁，沙拉酱",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35050,7 +35051,7 @@
       "kana": "ぴいまん",
       "meaning": "青椒，灯笼椒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35058,7 +35059,7 @@
       "kana": "ひんと",
       "meaning": "暗示，启发",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35074,7 +35075,7 @@
       "kana": "べんち",
       "meaning": "长椅，长凳",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35082,7 +35083,7 @@
       "kana": "ほうむすてい",
       "meaning": "（留学生）寄宿在别人家中",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35098,7 +35099,7 @@
       "kana": "まらそん",
       "meaning": "马拉松",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35122,7 +35123,7 @@
       "kana": "れしいと",
       "meaning": "收据",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -35130,7 +35131,7 @@
       "kana": "れしぴ",
       "meaning": "烹调法，菜谱",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -36714,7 +36715,7 @@
       "kana": "ぷろ",
       "meaning": "职业的，专家",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -36978,7 +36979,7 @@
       "kana": "あれるぎい",
       "meaning": "过敏",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -36986,7 +36987,7 @@
       "kana": "がいどぶっく",
       "meaning": "指导手册，指南",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -36994,7 +36995,7 @@
       "kana": "かるちゃあ",
       "meaning": "文化",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37002,7 +37003,7 @@
       "kana": "くいず",
       "meaning": "竞猜，智力问答",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37010,7 +37011,7 @@
       "kana": "ぐらんど",
       "meaning": "宏大，盛大",
       "pos": "接頭",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37018,7 +37019,7 @@
       "kana": "こうなあ",
       "meaning": "拐角；柜台，专柜；专栏，节目",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37026,7 +37027,7 @@
       "kana": "こみゅにけえしょん",
       "meaning": "交流，沟通",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37034,7 +37035,7 @@
       "kana": "ごむ",
       "meaning": "橡胶，用橡胶制作的东西",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37066,7 +37067,7 @@
       "kana": "すたんど",
       "meaning": "台，座；看台，观览席",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37074,7 +37075,7 @@
       "kana": "すぴいかあ",
       "meaning": "扬声器，扩音器；说话的人",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37098,7 +37099,7 @@
       "kana": "ちゃれんじ",
       "meaning": "挑战",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37106,7 +37107,7 @@
       "kana": "とれえにんぐ",
       "meaning": "训练，锻炼",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37114,7 +37115,7 @@
       "kana": "はいきんぐ",
       "meaning": "远足，徒步旅行",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37122,7 +37123,7 @@
       "kana": "ばれえ",
       "meaning": "芭蕾舞",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37130,7 +37131,7 @@
       "kana": "ひいたあ",
       "meaning": "电热器；取暖装置",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37138,7 +37139,7 @@
       "kana": "ぴくにっく",
       "meaning": "郊游，野炊",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37146,7 +37147,7 @@
       "kana": "ふぁすなあ",
       "meaning": "拉链",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37154,7 +37155,7 @@
       "kana": "ぶうつ",
       "meaning": "长靴",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37162,7 +37163,7 @@
       "kana": "ぺっとぼとる",
       "meaning": "塑料瓶",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37170,7 +37171,7 @@
       "kana": "ぺんき",
       "meaning": "油漆",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37178,7 +37179,7 @@
       "kana": "まいく",
       "meaning": "麦克风，话筒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37194,7 +37195,7 @@
       "kana": "らけっと",
       "meaning": "球拍",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37202,7 +37203,7 @@
       "kana": "れんず",
       "meaning": "透镜，镜片",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -37210,7 +37211,7 @@
       "kana": "ろけっと",
       "meaning": "火箭，火箭发动机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -38434,7 +38435,7 @@
       "kana": "あんけえと",
       "meaning": "问卷调查",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -38474,7 +38475,7 @@
       "kana": "たいとる",
       "meaning": "标题",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -38490,7 +38491,7 @@
       "kana": "でえた",
       "meaning": "资料；数据",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -38562,7 +38563,7 @@
       "kana": "らっしゅ",
       "meaning": "高峰；高峰时间",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -38570,7 +38571,7 @@
       "kana": "りいだあ",
       "meaning": "领导人，指导者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39098,7 +39099,7 @@
       "kana": "あいどる",
       "meaning": "偶像",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39106,7 +39107,7 @@
       "kana": "あっぷ",
       "meaning": "提高；特写",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39122,7 +39123,7 @@
       "kana": "ういるす",
       "meaning": "病毒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39130,7 +39131,7 @@
       "kana": "おりえんてえしょん",
       "meaning": "新人培训；入学说明会",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39146,7 +39147,7 @@
       "kana": "じゃず",
       "meaning": "爵士音乐",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39162,7 +39163,7 @@
       "kana": "ちぇんじ",
       "meaning": "改变；交换",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39170,7 +39171,7 @@
       "kana": "でざあと",
       "meaning": "餐后甜点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39202,7 +39203,7 @@
       "kana": "ふろんと",
       "meaning": "正面，前方；服务台",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39218,7 +39219,7 @@
       "kana": "べすと",
       "meaning": "最好；全力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39226,7 +39227,7 @@
       "kana": "めっせえじ",
       "meaning": "（电脑、手机等的）信息；留言；致辞",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39234,7 +39235,7 @@
       "kana": "れっすん",
       "meaning": "课程",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39242,7 +39243,7 @@
       "kana": "れんじ",
       "meaning": "烤炉",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39250,7 +39251,7 @@
       "kana": "ろうぷ",
       "meaning": "绳索，钢缆",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39626,7 +39627,7 @@
       "kana": "あくせす",
       "meaning": "访问，存取；交通",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39634,7 +39635,7 @@
       "kana": "いんふぉめえしょん",
       "meaning": "情报，信息",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39650,7 +39651,7 @@
       "kana": "かうんせらあ",
       "meaning": "心理咨询师",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39658,7 +39659,7 @@
       "kana": "さいと",
       "meaning": "地点；网站",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39674,7 +39675,7 @@
       "kana": "だびんぐ",
       "meaning": "（电影，广播等）复制，拷贝",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39690,7 +39691,7 @@
       "kana": "ぱぱ",
       "meaning": "（儿童用语）爸爸",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39698,7 +39699,7 @@
       "kana": "びじねすまん",
       "meaning": "（特指事务类工作的）职员；实业家",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39706,7 +39707,7 @@
       "kana": "ぷれえ",
       "meaning": "游戏；比赛；戏剧",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39714,7 +39715,7 @@
       "kana": "ぷれえやあ",
       "meaning": "运动员；（音乐）播放器；表演者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39722,7 +39723,7 @@
       "kana": "ほすと",
       "meaning": "（男）主人；男招待",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39730,7 +39731,7 @@
       "kana": "みり",
       "meaning": "毫，千分之一",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -39754,7 +39755,7 @@
       "kana": "るうむ",
       "meaning": "屋子，房间",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40138,7 +40139,7 @@
       "kana": "ちゃーはん",
       "meaning": "炒饭",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40266,7 +40267,7 @@
       "kana": "あいす",
       "meaning": "冰；冰激凌",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40346,7 +40347,7 @@
       "kana": "まっと",
       "meaning": "蹭鞋垫；（体操）垫子，厚垫；垫子地板",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40378,7 +40379,7 @@
       "kana": "かうんせりんぐ",
       "meaning": "心理咨询",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40394,7 +40395,7 @@
       "kana": "りゅっくさっく",
       "meaning": "背包，（登山）背囊",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40562,7 +40563,7 @@
       "kana": "りびんぐ",
       "meaning": "生活；（「リビングルーム」の略）客厅",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40586,7 +40587,7 @@
       "kana": "ろっく",
       "meaning": "锁",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40594,7 +40595,7 @@
       "kana": "じゃけっと",
       "meaning": "夹克衫，短上衣",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40602,7 +40603,7 @@
       "kana": "すとうりい",
       "meaning": "故事，小说；情节，结构",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40634,7 +40635,7 @@
       "kana": "らいおん",
       "meaning": "狮子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40730,7 +40731,7 @@
       "kana": "どうなつ",
       "meaning": "甜甜圈",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40738,7 +40739,7 @@
       "kana": "とうすと",
       "meaning": "烤面包（片），吐司",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40762,7 +40763,7 @@
       "kana": "そうせえじ",
       "meaning": "香肠，红肠，腊肠",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40778,7 +40779,7 @@
       "kana": "ふらい",
       "meaning": "（西餐的）油炸食品",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40786,7 +40787,7 @@
       "kana": "れたす",
       "meaning": "莴苣，生菜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40850,7 +40851,7 @@
       "kana": "くりっぷ",
       "meaning": "夹子；曲别针",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40882,7 +40883,7 @@
       "kana": "すぱげってぃ",
       "meaning": "意大利面（条）",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40890,7 +40891,7 @@
       "kana": "しゃあべっと",
       "meaning": "果子露冰激凌，果冰",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40914,7 +40915,7 @@
       "kana": "ぶっく",
       "meaning": "书",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40930,7 +40931,7 @@
       "kana": "さいくりんぐ",
       "meaning": "自行车旅行",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -40938,7 +40939,7 @@
       "kana": "ほちきす",
       "meaning": "订书机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -41002,7 +41003,7 @@
       "kana": "ろっく",
       "meaning": "岩石；摇滚（乐）",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n3",
@@ -41242,7 +41243,7 @@
       "kana": "くりすます",
       "meaning": "圣诞节",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41266,7 +41267,7 @@
       "kana": "のうとぱそこん",
       "meaning": "笔记本电脑，笔电",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41282,7 +41283,7 @@
       "kana": "びいる",
       "meaning": "啤酒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41410,7 +41411,7 @@
       "kana": "あふりか",
       "meaning": "非洲",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41450,7 +41451,7 @@
       "kana": "かれえらいす",
       "meaning": "咖喱饭",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41482,7 +41483,7 @@
       "kana": "すくりいん",
       "meaning": "（电影等的）屏幕",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41490,7 +41491,7 @@
       "kana": "そふと",
       "meaning": "柔软；软件",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41498,7 +41499,7 @@
       "kana": "てにすこうと",
       "meaning": "网球场",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41506,7 +41507,7 @@
       "kana": "とんねる",
       "meaning": "隧道",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41514,7 +41515,7 @@
       "kana": "ばれえぼうる",
       "meaning": "排球",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41522,7 +41523,7 @@
       "kana": "はんばあがあ",
       "meaning": "汉堡",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41538,7 +41539,7 @@
       "kana": "ふるうつ",
       "meaning": "水果",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -41578,7 +41579,7 @@
       "kana": "りっとる",
       "meaning": "升",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42178,7 +42179,7 @@
       "kana": "あくしょん",
       "meaning": "肢体动作，特指武打等演技",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42186,7 +42187,7 @@
       "kana": "あくせさりい",
       "meaning": "装饰品；零件",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42250,7 +42251,7 @@
       "kana": "いんふるえんざ",
       "meaning": "流行性感冒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42266,7 +42267,7 @@
       "kana": "おふ",
       "meaning": "关掉，停止",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42290,7 +42291,7 @@
       "kana": "からあ",
       "meaning": "色彩；彩色；颜料；特色",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42306,7 +42307,7 @@
       "kana": "きゃんぱす",
       "meaning": "大学校园",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42314,7 +42315,7 @@
       "kana": "きゃんぷ",
       "meaning": "露营",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42338,7 +42339,7 @@
       "kana": "こうち",
       "meaning": "教练；指导",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42346,7 +42347,7 @@
       "kana": "こすと",
       "meaning": "成本，生产费",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42354,7 +42355,7 @@
       "kana": "こんてすと",
       "meaning": "竞赛，比赛",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42426,7 +42427,7 @@
       "kana": "しゃったあ",
       "meaning": "快门；卷帘门",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42434,7 +42435,7 @@
       "kana": "しょう",
       "meaning": "陈列；演出",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42442,7 +42443,7 @@
       "kana": "しょっぷ",
       "meaning": "商店",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42450,7 +42451,7 @@
       "kana": "しりいず",
       "meaning": "系列，丛书；（体育）联赛",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42458,7 +42459,7 @@
       "kana": "すくうる",
       "meaning": "学校",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42466,7 +42467,7 @@
       "kana": "すけえと",
       "meaning": "冰鞋，冰刀；滑冰，溜冰",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42474,7 +42475,7 @@
       "kana": "すたいる",
       "meaning": "身材；式样；风格",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42490,7 +42491,7 @@
       "kana": "すてえしょん",
       "meaning": "车站；站",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42530,7 +42531,7 @@
       "kana": "たいや",
       "meaning": "轮胎，车胎",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42538,7 +42539,7 @@
       "kana": "だうんろうど",
       "meaning": "下载",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42562,7 +42563,7 @@
       "kana": "つああ",
       "meaning": "（旅行社的团体）旅游；短途旅行；巡回演出",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42594,7 +42595,7 @@
       "kana": "でざいなあ",
       "meaning": "设计师",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42602,7 +42603,7 @@
       "kana": "てんぽ",
       "meaning": "拍子；（发展）速度",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42610,7 +42611,7 @@
       "kana": "とっぷ",
       "meaning": "首位，最高",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42618,7 +42619,7 @@
       "kana": "どれす",
       "meaning": "女士礼服",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42634,7 +42635,7 @@
       "kana": "ねっと",
       "meaning": "网；网络；球网",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42650,7 +42651,7 @@
       "kana": "ぱたあん",
       "meaning": "模式，式样；图案",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42666,7 +42667,7 @@
       "kana": "ばらんす",
       "meaning": "平衡",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42674,7 +42675,7 @@
       "kana": "ふぁいる",
       "meaning": "文件夹；文件；归档",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42682,7 +42683,7 @@
       "kana": "ぷらん",
       "meaning": "计划，方案",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42690,7 +42691,7 @@
       "kana": "ふりい",
       "meaning": "自由；免费",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42706,7 +42707,7 @@
       "kana": "ほうる",
       "meaning": "大厅；会场",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42714,7 +42715,7 @@
       "kana": "ぽっと",
       "meaning": "壶；热水瓶",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42722,7 +42723,7 @@
       "kana": "まいなす",
       "meaning": "减；减号；负数；阴极；不利；亏损",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42746,7 +42747,7 @@
       "kana": "ますく",
       "meaning": "面具；口罩",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42770,7 +42771,7 @@
       "kana": "みいてぃんぐ",
       "meaning": "会议",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42778,7 +42779,7 @@
       "kana": "みす",
       "meaning": "错误，失误，失败",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42786,7 +42787,7 @@
       "kana": "めでぃあ",
       "meaning": "手段，媒介；媒体",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42794,7 +42795,7 @@
       "kana": "もでる",
       "meaning": "模型；模范；模特",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42802,7 +42803,7 @@
       "kana": "らいす",
       "meaning": "（特指食堂等提供的）米饭",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42810,7 +42811,7 @@
       "kana": "らいと",
       "meaning": "光，灯；轻的；（颜色）明亮的，淡的",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -42818,7 +42819,7 @@
       "kana": "らっぷ",
       "meaning": "保鲜膜；（用保鲜膜）包",
       "pos": "名・他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -45938,7 +45939,7 @@
       "kana": "いべんと",
       "meaning": "活动；比赛",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -45946,7 +45947,7 @@
       "kana": "があど",
       "meaning": "防卫，防守；警卫，警备",
       "pos": "名・他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -45954,7 +45955,7 @@
       "kana": "かっぷる",
       "meaning": "情侣，一对男女",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46002,7 +46003,7 @@
       "kana": "しんぷる",
       "meaning": "简单，朴素",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46010,7 +46011,7 @@
       "kana": "すたっふ",
       "meaning": "工作人员",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46018,7 +46019,7 @@
       "kana": "たいむ",
       "meaning": "时间",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46034,7 +46035,7 @@
       "kana": "てぃっしゅ",
       "meaning": "薄而柔软的卫生纸，纸巾",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46066,7 +46067,7 @@
       "kana": "ばあべきゅう",
       "meaning": "户外烧烤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46074,7 +46075,7 @@
       "kana": "ぱわあ",
       "meaning": "力量，能力，活力，马力；权力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46082,7 +46083,7 @@
       "kana": "はわい",
       "meaning": "夏威夷",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46122,7 +46123,7 @@
       "kana": "みすてりい",
       "meaning": "神秘；推理小说",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46154,7 +46155,7 @@
       "kana": "らいふ",
       "meaning": "生命；生活；人生",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -46162,7 +46163,7 @@
       "kana": "れぽうたあ",
       "meaning": "报告人；采访记者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -48554,7 +48555,7 @@
       "kana": "すむうず",
       "meaning": "流畅，圆滑，顺利",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -48658,7 +48659,7 @@
       "kana": "ゆにいく",
       "meaning": "独特，特有",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49090,7 +49091,7 @@
       "kana": "あいろん",
       "meaning": "熨斗",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49098,7 +49099,7 @@
       "kana": "あうと",
       "meaning": "外部；出界，出局；失败",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49106,7 +49107,7 @@
       "kana": "あんてな",
       "meaning": "天线；获取信息的手段",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49114,7 +49115,7 @@
       "kana": "いんすとうる",
       "meaning": "安装",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49138,7 +49139,7 @@
       "kana": "おいる",
       "meaning": "食用油；石油；润滑油",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49146,7 +49147,7 @@
       "kana": "おうけすとら",
       "meaning": "管弦乐，管弦乐团",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49154,7 +49155,7 @@
       "kana": "かりきゅらむ",
       "meaning": "教育课程，教学计划",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49162,7 +49163,7 @@
       "kana": "かるしうむ",
       "meaning": "钙",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49178,7 +49179,7 @@
       "kana": "きゃぷてん",
       "meaning": "队长；船长；机长",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49194,7 +49195,7 @@
       "kana": "くりあ",
       "meaning": "清晰；过关；清除",
       "pos": "ナ形・他動3・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49210,7 +49211,7 @@
       "kana": "こうらす",
       "meaning": "合唱，合唱团，合唱曲",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49218,7 +49219,7 @@
       "kana": "こっく",
       "meaning": "厨师",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49234,7 +49235,7 @@
       "kana": "これくしょん",
       "meaning": "收藏，藏品；时装发布会",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49250,7 +49251,7 @@
       "kana": "こんせんと",
       "meaning": "电源插口，插座",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49258,7 +49259,7 @@
       "kana": "しいる",
       "meaning": "封印，封缄；（装饰用）贴纸",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49266,7 +49267,7 @@
       "kana": "しすてむ",
       "meaning": "体系，系统",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49282,7 +49283,7 @@
       "kana": "すてえじ",
       "meaning": "舞台，讲台；阶段",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49346,7 +49347,7 @@
       "kana": "だむ",
       "meaning": "水坝，水库",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49354,7 +49355,7 @@
       "kana": "てくにっく",
       "meaning": "技术，技巧",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49418,7 +49419,7 @@
       "kana": "ぱじゃま",
       "meaning": "成套睡衣",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49442,7 +49443,7 @@
       "kana": "びにいる",
       "meaning": "乙烯树脂，塑料薄膜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49450,7 +49451,7 @@
       "kana": "ぶうむ",
       "meaning": "潮流，……热",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49466,7 +49467,7 @@
       "kana": "ふれっしゅ",
       "meaning": "新鲜的",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49474,7 +49475,7 @@
       "kana": "ぷろじぇくたあ",
       "meaning": "放映机；计划者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49482,7 +49483,7 @@
       "kana": "べてらん",
       "meaning": "老手，经验丰富的人",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49490,7 +49491,7 @@
       "kana": "へりこぷたあ",
       "meaning": "直升机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49498,7 +49499,7 @@
       "kana": "ぼらんてぃあ",
       "meaning": "志愿者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49522,7 +49523,7 @@
       "kana": "まいぺえす",
       "meaning": "适合自己的速度、进度；我行我素",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49530,7 +49531,7 @@
       "kana": "ますこみ",
       "meaning": "（大众）媒体",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49546,7 +49547,7 @@
       "kana": "らいばる",
       "meaning": "竞争对手，情敌",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49554,7 +49555,7 @@
       "kana": "らべる",
       "meaning": "标签，商标",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49562,7 +49563,7 @@
       "kana": "らんにんぐ",
       "meaning": "跑步",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49570,7 +49571,7 @@
       "kana": "りずむ",
       "meaning": "节奏，拍子；韵律",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49578,7 +49579,7 @@
       "kana": "りらっくす",
       "meaning": "放松，松弛",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -49586,7 +49587,7 @@
       "kana": "れくりええしょん",
       "meaning": "娱乐，消遣",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53466,7 +53467,7 @@
       "kana": "あぴいる",
       "meaning": "呼吁；有吸引力",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53474,7 +53475,7 @@
       "kana": "あぽいんとめんと",
       "meaning": "约定",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53482,7 +53483,7 @@
       "kana": "あまちゅあ",
       "meaning": "业余爱好者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53530,7 +53531,7 @@
       "kana": "おりじなる",
       "meaning": "原创，独创",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53538,7 +53539,7 @@
       "kana": "おるがん",
       "meaning": "风琴，键盘乐器",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53610,7 +53611,7 @@
       "kana": "きゃっちぼうる",
       "meaning": "（棒球）投接球练习；（比喻）相互交流",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53690,7 +53691,7 @@
       "kana": "こつ",
       "meaning": "要领，要害",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53706,7 +53707,7 @@
       "kana": "こんてんつ",
       "meaning": "内容；目录",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53762,7 +53763,7 @@
       "kana": "じゃんる",
       "meaning": "种类，体裁",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53810,7 +53811,7 @@
       "kana": "とらぶる",
       "meaning": "麻烦，纠纷；故障",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53826,7 +53827,7 @@
       "kana": "にいず",
       "meaning": "需求，需要",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53858,7 +53859,7 @@
       "kana": "ふりいまあけっと",
       "meaning": "跳蚤市场，自由市场",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53882,7 +53883,7 @@
       "kana": "ぼとる",
       "meaning": "瓶子，特指酒瓶",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53898,7 +53899,7 @@
       "kana": "まにゅある",
       "meaning": "指南，说明书；（汽车）手动档",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53930,7 +53931,7 @@
       "kana": "めりっと",
       "meaning": "好处，优点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -53970,7 +53971,7 @@
       "kana": "れんたる",
       "meaning": "出租，租赁",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56658,7 +56659,7 @@
       "kana": "あくせる",
       "meaning": "加速器，油门",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56666,7 +56667,7 @@
       "kana": "あぷろうち",
       "meaning": "接近；研究",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56690,7 +56691,7 @@
       "kana": "あれんじ",
       "meaning": "布置；安排；改编",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56714,7 +56715,7 @@
       "kana": "いんぱくと",
       "meaning": "冲击，影响",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56746,7 +56747,7 @@
       "kana": "おんらいん",
       "meaning": "在线",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56762,7 +56763,7 @@
       "kana": "きゃっち",
       "meaning": "捕捉，抓住；接球",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56770,7 +56771,7 @@
       "kana": "げすと",
       "meaning": "客人；特邀嘉宾",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56778,7 +56779,7 @@
       "kana": "こめんと",
       "meaning": "评论，说明",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56786,7 +56787,7 @@
       "kana": "こらむ",
       "meaning": "（报纸、杂志等的）专栏",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56794,7 +56795,7 @@
       "kana": "こんとろうる",
       "meaning": "支配，控制，调节",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56802,7 +56803,7 @@
       "kana": "しいと",
       "meaning": "座位，席位",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56810,7 +56811,7 @@
       "kana": "しいん",
       "meaning": "场景",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56826,7 +56827,7 @@
       "kana": "しょっく",
       "meaning": "冲击，打击；休克",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56842,7 +56843,7 @@
       "kana": "しんぽじうむ",
       "meaning": "研讨会，座谈会",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56850,7 +56851,7 @@
       "kana": "すとらいき",
       "meaning": "罢工，罢课，罢市",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56858,7 +56859,7 @@
       "kana": "すぺえす",
       "meaning": "空间；空白；宇宙",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56866,7 +56867,7 @@
       "kana": "せえるす",
       "meaning": "推销，推销员",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56874,7 +56875,7 @@
       "kana": "せんす",
       "meaning": "感觉，品味，美感",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56882,7 +56883,7 @@
       "kana": "たいまあ",
       "meaning": "秒表，定时器",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56890,7 +56891,7 @@
       "kana": "たいみんぐ",
       "meaning": "时机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56898,7 +56899,7 @@
       "kana": "だうん",
       "meaning": "下降；（电脑等）故障；病倒；羽绒",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56930,7 +56931,7 @@
       "kana": "たれんと",
       "meaning": "演员，艺人",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -56986,7 +56987,7 @@
       "kana": "ないたあ",
       "meaning": "夜场比赛",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57002,7 +57003,7 @@
       "kana": "なんせんす",
       "meaning": "无意义，荒谬",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57018,7 +57019,7 @@
       "kana": "ぱんく",
       "meaning": "爆胎",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57042,7 +57043,7 @@
       "kana": "ふぉうむ",
       "meaning": "姿势；形态；表格",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57058,7 +57059,7 @@
       "kana": "ぷらいばしい",
       "meaning": "隐私",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57066,7 +57067,7 @@
       "kana": "ぺえす",
       "meaning": "步伐；进度",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57074,7 +57075,7 @@
       "kana": "べすとせらあ",
       "meaning": "畅销书",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57082,7 +57083,7 @@
       "kana": "ぽいんと",
       "meaning": "点；要点；分数",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57098,7 +57099,7 @@
       "kana": "めえかあ",
       "meaning": "制造商，厂家",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57106,7 +57107,7 @@
       "kana": "めだる",
       "meaning": "奖章",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -57138,7 +57139,7 @@
       "kana": "れえす",
       "meaning": "竞赛，竞速，竞争",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60034,7 +60035,7 @@
       "kana": "あるふぁ",
       "meaning": "（α）阿尔法；最初；未知数",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60042,7 +60043,7 @@
       "kana": "あるふぁべっと",
       "meaning": "字母序列，字母表；入门，基本知识",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60058,7 +60059,7 @@
       "kana": "いらすと",
       "meaning": "插图",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60066,7 +60067,7 @@
       "kana": "えこ",
       "meaning": "生态，环境",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60114,7 +60115,7 @@
       "kana": "ぎゃっぷ",
       "meaning": "裂缝；分歧，隔阂",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60154,7 +60155,7 @@
       "kana": "こね",
       "meaning": "门路，后门",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60162,7 +60163,7 @@
       "kana": "こんくうる",
       "meaning": "（音乐等文艺方面的）比赛",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60170,7 +60171,7 @@
       "kana": "こんぷれっくす",
       "meaning": "自卑感；集合体；情结",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60178,7 +60179,7 @@
       "kana": "さぽうと",
       "meaning": "支持，支援",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60218,7 +60219,7 @@
       "kana": "しょうういんどう",
       "meaning": "橱窗，陈列窗",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60226,7 +60227,7 @@
       "kana": "せろてえぷ",
       "meaning": "透明胶带",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60274,7 +60275,7 @@
       "kana": "ちゃあじ",
       "meaning": "充电；加油；费用；充值",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60290,7 +60291,7 @@
       "kana": "ちんぱんじい",
       "meaning": "黑猩猩",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60298,7 +60299,7 @@
       "kana": "でめりっと",
       "meaning": "不利之处",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60306,7 +60307,7 @@
       "kana": "とうたる",
       "meaning": "合计；整体的",
       "pos": "ナ形・他動3・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60346,7 +60347,7 @@
       "kana": "のるま",
       "meaning": "（工作）定额，指标",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60354,7 +60355,7 @@
       "kana": "はあどる",
       "meaning": "跨栏；难关",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60362,7 +60363,7 @@
       "kana": "ぴいく",
       "meaning": "山顶；最高峰",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60370,7 +60371,7 @@
       "kana": "びじょん",
       "meaning": "对未来的设想",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60378,7 +60379,7 @@
       "kana": "ふぃくしょん",
       "meaning": "虚构；小说",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60394,7 +60395,7 @@
       "kana": "ぶらんど",
       "meaning": "商标，品牌",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60402,7 +60403,7 @@
       "kana": "ぷれぜんてえしょん",
       "meaning": "公开演示，发表，方案，企画",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60410,7 +60411,7 @@
       "kana": "ぷれっしゃあ",
       "meaning": "（精神方面的）压力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60426,7 +60427,7 @@
       "kana": "へあすたいる",
       "meaning": "发型",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60442,7 +60443,7 @@
       "kana": "みす",
       "meaning": "小姐；选美大赛的冠军",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60474,7 +60475,7 @@
       "kana": "らいふすたいる",
       "meaning": "生活方式",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60482,7 +60483,7 @@
       "kana": "りくえすと",
       "meaning": "要求；（听众，观众）点播节目",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -60490,7 +60491,7 @@
       "kana": "れえる",
       "meaning": "铁轨；轨道；为了使事情顺利进行而做的准备",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62594,7 +62595,7 @@
       "kana": "すてっぷ",
       "meaning": "踏板；舞步；阶段",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62618,7 +62619,7 @@
       "kana": "ふろあ",
       "meaning": "地面，地板；层",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62642,7 +62643,7 @@
       "kana": "ごりら",
       "meaning": "大猩猩",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62658,7 +62659,7 @@
       "kana": "もちべえしょん",
       "meaning": "热情，动力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62754,7 +62755,7 @@
       "kana": "だめえじ",
       "meaning": "损坏，破坏，损伤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62786,7 +62787,7 @@
       "kana": "かうんたあ",
       "meaning": "收款处，柜台",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62898,7 +62899,7 @@
       "kana": "たあげっと",
       "meaning": "目标，对象",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -62970,7 +62971,7 @@
       "kana": "ぷらいべえと",
       "meaning": "个人的，私人的",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63050,7 +63051,7 @@
       "kana": "ぼす",
       "meaning": "头头；老板",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63154,7 +63155,7 @@
       "kana": "しふと",
       "meaning": "移动；改变；轮班",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63250,7 +63251,7 @@
       "kana": "りある",
       "meaning": "现实的；真实的",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63418,7 +63419,7 @@
       "kana": "まねえじゃあ",
       "meaning": "经理，管理人；（体育社团等的）干事；（艺人等的）经纪人",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63458,7 +63459,7 @@
       "kana": "ぼりゅうむ",
       "meaning": "分量，量，量感；音量；卷，册",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63562,7 +63563,7 @@
       "kana": "ぐっず",
       "meaning": "商品，货物",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63650,7 +63651,7 @@
       "kana": "ぱねる",
       "meaning": "图示板；显示板；屏幕",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63698,7 +63699,7 @@
       "kana": "ふぇあ",
       "meaning": "公平的，正大光明的；商品展览会",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -63890,7 +63891,7 @@
       "kana": "すたんぷ",
       "meaning": "图章，戳子",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64042,7 +64043,7 @@
       "kana": "りはあさる",
       "meaning": "彩排，排练",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64250,7 +64251,7 @@
       "kana": "ぐるめ",
       "meaning": "美食家；美食",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64322,7 +64323,7 @@
       "kana": "だいなみっく",
       "meaning": "有力的，有生气的，动态的",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64370,7 +64371,7 @@
       "kana": "いんぷっと",
       "meaning": "（电脑）输入",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64378,7 +64379,7 @@
       "kana": "りふぉうむ",
       "meaning": "重做，改做；室内改装，翻修，装修",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64442,7 +64443,7 @@
       "kana": "どきゅめんたりい",
       "meaning": "实录，纪实",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64522,7 +64523,7 @@
       "kana": "くれよん",
       "meaning": "蜡笔",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64618,7 +64619,7 @@
       "kana": "りありてぃい",
       "meaning": "真实感，现实感",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64642,7 +64643,7 @@
       "kana": "いんすとらくたあ",
       "meaning": "教练，艺术指导",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64690,7 +64691,7 @@
       "kana": "があでにんぐ",
       "meaning": "（西洋式的）园艺",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64770,7 +64771,7 @@
       "kana": "えこのみい",
       "meaning": "经济；经济实惠",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -64938,7 +64939,7 @@
       "kana": "くっしょん",
       "meaning": "靠垫；缓冲；缓冲物",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65042,7 +65043,7 @@
       "kana": "ぱすた",
       "meaning": "意大利面食",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65050,7 +65051,7 @@
       "kana": "ぺんだんと",
       "meaning": "垂饰，坠饰，挂件；吊灯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65066,7 +65067,7 @@
       "kana": "にゅうようく",
       "meaning": "纽约；纽约州",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65170,7 +65171,7 @@
       "kana": "ぴあす",
       "meaning": "耳环，穿孔耳环",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65202,7 +65203,7 @@
       "kana": "ぼっくす",
       "meaning": "箱，盒，匣",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65242,7 +65243,7 @@
       "kana": "すにいかあ",
       "meaning": "轻便运动鞋，旅游鞋",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65290,7 +65291,7 @@
       "kana": "ころっけ",
       "meaning": "炸肉饼，可乐饼",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65298,7 +65299,7 @@
       "kana": "ぺんぎん",
       "meaning": "企鹅",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65354,7 +65355,7 @@
       "kana": "でえたべえす",
       "meaning": "数据库",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65490,7 +65491,7 @@
       "kana": "ほっと",
       "meaning": "热的；激烈的；新鲜，热门",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65522,7 +65523,7 @@
       "kana": "ふくろう",
       "meaning": "猫头鹰",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65642,7 +65643,7 @@
       "kana": "らいとあっぷ",
       "meaning": "亮化，（向建筑物）投光照明",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65650,7 +65651,7 @@
       "kana": "しゃとる",
       "meaning": "梭子，穿梭",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65706,7 +65707,7 @@
       "kana": "ぱいなっぷる",
       "meaning": "菠萝，凤梨",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65802,7 +65803,7 @@
       "kana": "しぐなる",
       "meaning": "信号；红绿灯，信号机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65898,7 +65899,7 @@
       "kana": "いんたあん",
       "meaning": "实习美容师，实习医生；（「インターンシップ」の略）实习（生）",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65962,7 +65963,7 @@
       "kana": "あうとぷっと",
       "meaning": "（电脑）输出",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -65970,7 +65971,7 @@
       "kana": "こんどる",
       "meaning": "神鹰，美洲秃鹫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66026,7 +66027,7 @@
       "kana": "いるか",
       "meaning": "海豚",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66322,7 +66323,7 @@
       "kana": "ぷろせす",
       "meaning": "经过，过程；方法，程序",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66546,7 +66547,7 @@
       "kana": "ああてぃすと",
       "meaning": "（特指美术家、歌手等）艺术家",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66554,7 +66555,7 @@
       "kana": "えれめんと",
       "meaning": "要素；（化学）元素",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66562,7 +66563,7 @@
       "kana": "おうら",
       "meaning": "气场，范儿",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66586,7 +66587,7 @@
       "kana": "くらっしゅ",
       "meaning": "撞车；（电脑）硬盘或数据损坏；（电脑）软件异常中止",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66602,7 +66603,7 @@
       "kana": "しゅれっだあ",
       "meaning": "碎纸机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66610,7 +66611,7 @@
       "kana": "すまほ",
       "meaning": "智能手机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66618,7 +66619,7 @@
       "kana": "たぶれっと",
       "meaning": "平板电脑",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66626,7 +66627,7 @@
       "kana": "にっち",
       "meaning": "壁龛；狭小市场，小众领域",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66634,7 +66635,7 @@
       "kana": "ふぁくたあ",
       "meaning": "因素，要素",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66642,7 +66643,7 @@
       "kana": "わいぱあ",
       "meaning": "雨刷，刮水器",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n2",
@@ -66946,7 +66947,7 @@
       "kana": "いぎりす",
       "meaning": "英国",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -66954,7 +66955,7 @@
       "kana": "おうすとらりあ",
       "meaning": "澳大利亚",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -66986,7 +66987,7 @@
       "kana": "れこうど",
       "meaning": "纪录；唱片",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67034,7 +67035,7 @@
       "kana": "ぐれえ",
       "meaning": "灰色",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67042,7 +67043,7 @@
       "kana": "げえと",
       "meaning": "大门",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67050,7 +67051,7 @@
       "kana": "さんどいっち",
       "meaning": "三明治；（比喻）被夹在中间",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67058,7 +67059,7 @@
       "kana": "てんと",
       "meaning": "帐篷",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67082,7 +67083,7 @@
       "kana": "ぼういふれんど",
       "meaning": "男朋友；男性朋友",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67410,7 +67411,7 @@
       "kana": "いこうる",
       "meaning": "等于；等号",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67426,7 +67427,7 @@
       "kana": "いやりんぐ",
       "meaning": "耳环",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67450,7 +67451,7 @@
       "kana": "すまあと",
       "meaning": "潇洒，俊俏，苗条；高性能，尖端",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67458,7 +67459,7 @@
       "kana": "ぜみなある",
       "meaning": "（大学）研讨会",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67466,7 +67467,7 @@
       "kana": "だぶる",
       "meaning": "双重的，双倍的",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67490,7 +67491,7 @@
       "kana": "ちゃいむ",
       "meaning": "（打击乐器的一种）组钟；门铃；钟声，铃声",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67498,7 +67499,7 @@
       "kana": "どらいやあ",
       "meaning": "吹风机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67506,7 +67507,7 @@
       "kana": "ぱっく",
       "meaning": "打包，包装；做面膜；（「パックツアー」の略）包价旅行",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -67530,7 +67531,7 @@
       "kana": "ぼうなす",
       "meaning": "奖金",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -68202,7 +68203,7 @@
       "kana": "うぃんどう",
       "meaning": "窗户；橱窗",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -68234,7 +68235,7 @@
       "kana": "さいえんす",
       "meaning": "科学，自然科学",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -68282,7 +68283,7 @@
       "kana": "ばんど",
       "meaning": "带子；腰带；乐队",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -68290,7 +68291,7 @@
       "kana": "ぶらうす",
       "meaning": "女式罩衫，衬衫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -68306,7 +68307,7 @@
       "kana": "べびいかあ",
       "meaning": "婴儿车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69490,7 +69491,7 @@
       "kana": "くれえむ",
       "meaning": "索赔；投诉，抱怨",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69810,7 +69811,7 @@
       "kana": "けあ",
       "meaning": "照顾，护理；保养，管理；关心，照顾",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69818,7 +69819,7 @@
       "kana": "こんくりいと",
       "meaning": "混凝土",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69826,7 +69827,7 @@
       "kana": "しんぼる",
       "meaning": "象征；符号",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69842,7 +69843,7 @@
       "kana": "すらいど",
       "meaning": "幻灯片，幻灯机；滑动，滑座",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69850,7 +69851,7 @@
       "kana": "なあす",
       "meaning": "护士，女护士",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69858,7 +69859,7 @@
       "kana": "ねっとわあく",
       "meaning": "网络；网状组织",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69866,7 +69867,7 @@
       "kana": "ぱあそなる",
       "meaning": "个人的",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69874,7 +69875,7 @@
       "kana": "ぱふぉうまんす",
       "meaning": "表演，演出；效果，性能",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69890,7 +69891,7 @@
       "kana": "ふりいたあ",
       "meaning": "靠打工维持生计的人",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69914,7 +69915,7 @@
       "kana": "ますたあ",
       "meaning": "老板；硕士；掌握",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69922,7 +69923,7 @@
       "kana": "まっさあじ",
       "meaning": "按摩",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69946,7 +69947,7 @@
       "kana": "もうたあ",
       "meaning": "马达，发动机；车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69954,7 +69955,7 @@
       "kana": "もだん",
       "meaning": "现代的，流行的",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69962,7 +69963,7 @@
       "kana": "よっと",
       "meaning": "帆船，游艇",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69970,7 +69971,7 @@
       "kana": "らんだむ",
       "meaning": "无规则的，随机",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69978,7 +69979,7 @@
       "kana": "りすく",
       "meaning": "危险，风险",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69986,7 +69987,7 @@
       "kana": "りすとら",
       "meaning": "裁员",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -69994,7 +69995,7 @@
       "kana": "れじゃあ",
       "meaning": "余暇，空闲；休闲娱乐",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -70002,7 +70003,7 @@
       "kana": "ろうん",
       "meaning": "贷款",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71410,7 +71411,7 @@
       "kana": "おうくしょん",
       "meaning": "拍卖",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71426,7 +71427,7 @@
       "kana": "かあなび",
       "meaning": "汽车自动导航仪",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71490,7 +71491,7 @@
       "kana": "すけっち",
       "meaning": "素描，写生；短篇作品",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71522,7 +71523,7 @@
       "kana": "たぶう",
       "meaning": "禁忌之物，避讳的事",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71538,7 +71539,7 @@
       "kana": "とらべる",
       "meaning": "旅行",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71602,7 +71603,7 @@
       "kana": "ぷろじぇくと",
       "meaning": "计划，项目",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71610,7 +71611,7 @@
       "kana": "まっち",
       "meaning": "协调；火柴；比赛",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -71642,7 +71643,7 @@
       "kana": "りいだあしっぷ",
       "meaning": "领导地位；领导能力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -73962,7 +73963,7 @@
       "kana": "えれがんと",
       "meaning": "优雅，雅致",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74034,7 +74035,7 @@
       "kana": "きいわあど",
       "meaning": "关键词",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74058,7 +74059,7 @@
       "kana": "きゃらくたあ",
       "meaning": "个性；人物",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74082,7 +74083,7 @@
       "kana": "くれえん",
       "meaning": "起重机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74122,7 +74123,7 @@
       "kana": "こんたくとれんず",
       "meaning": "隐形眼镜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74130,7 +74131,7 @@
       "kana": "こんとらすと",
       "meaning": "对比，对照",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74138,7 +74139,7 @@
       "kana": "さいくる",
       "meaning": "周期，循环；自行车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74162,7 +74163,7 @@
       "kana": "しぇあ",
       "meaning": "共享；市场占有率",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74186,7 +74187,7 @@
       "kana": "しなりお",
       "meaning": "脚本，剧本",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74202,7 +74203,7 @@
       "kana": "しびあ",
       "meaning": "严厉，毫不留情",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74234,7 +74235,7 @@
       "kana": "すきゃんだる",
       "meaning": "丑闻",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74242,7 +74243,7 @@
       "kana": "すたじお",
       "meaning": "摄影棚，录音室；演播室，播音室；（舞蹈、戏剧等）练习室；艺术家工作室",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74250,7 +74251,7 @@
       "kana": "すたみな",
       "meaning": "精力，体力，耐力",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74266,7 +74267,7 @@
       "kana": "すぽっとらいと",
       "meaning": "聚光灯；公众瞩目的焦点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74282,7 +74283,7 @@
       "kana": "ぜりい",
       "meaning": "果冻；胶状物，啫喱",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74330,7 +74331,7 @@
       "kana": "ちいむわあく",
       "meaning": "合作",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74370,7 +74371,7 @@
       "kana": "とうん",
       "meaning": "音调；色调",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74386,7 +74387,7 @@
       "kana": "どらいばあ",
       "meaning": "司机；螺丝刀；驱动程序",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74410,7 +74411,7 @@
       "kana": "なぷきん",
       "meaning": "餐巾；卫生巾",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74442,7 +74443,7 @@
       "kana": "にゅあんす",
       "meaning": "语气，语感；微妙的感觉",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74466,7 +74467,7 @@
       "kana": "のうはう",
       "meaning": "技术知识，技术秘密；诀窍",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74482,7 +74483,7 @@
       "kana": "ぱあま",
       "meaning": "烫发",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74514,7 +74515,7 @@
       "kana": "ばっじ",
       "meaning": "徽章，纪念章",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74530,7 +74531,7 @@
       "kana": "ばぶる",
       "meaning": "泡沫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74546,7 +74547,7 @@
       "kana": "はんがあ",
       "meaning": "衣架",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74562,7 +74563,7 @@
       "kana": "ひっと",
       "meaning": "（棒球的）安打；大受欢迎",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74586,7 +74587,7 @@
       "kana": "ふぃるたあ",
       "meaning": "过滤器；滤镜",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74594,7 +74595,7 @@
       "kana": "ぺあ",
       "meaning": "一双，一对",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74626,7 +74627,7 @@
       "kana": "ぽじしょん",
       "meaning": "地位，职位；（防守）位置",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74690,7 +74691,7 @@
       "kana": "めろでぃい",
       "meaning": "旋律，曲调",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74722,7 +74723,7 @@
       "kana": "もにたあ",
       "meaning": "监视器；显示器，屏幕；评论员①",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74778,7 +74779,7 @@
       "kana": "ゆうざあ",
       "meaning": "用户",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74834,7 +74835,7 @@
       "kana": "らんく",
       "meaning": "（排）次序",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74842,7 +74843,7 @@
       "kana": "らんぷ",
       "meaning": "煤油灯；电灯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74850,7 +74851,7 @@
       "kana": "りいど",
       "meaning": "领导；领先",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74858,7 +74859,7 @@
       "kana": "るうず",
       "meaning": "松懈，懒散",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74866,7 +74867,7 @@
       "kana": "るうと",
       "meaning": "路线；途径",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74874,7 +74875,7 @@
       "kana": "れいあうと",
       "meaning": "版面设计；配置，布局",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -74882,7 +74883,7 @@
       "kana": "ればあ",
       "meaning": "控制杆，操纵杆",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80386,7 +80387,7 @@
       "kana": "いんすぴれえしょん",
       "meaning": "灵感",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80426,7 +80427,7 @@
       "kana": "えっせえ",
       "meaning": "随笔",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80434,7 +80435,7 @@
       "kana": "えぴそうど",
       "meaning": "插曲；插话；逸事",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80442,7 +80443,7 @@
       "kana": "えりいと",
       "meaning": "精英",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80450,7 +80451,7 @@
       "kana": "えんとりい",
       "meaning": "报名（参加运动会等）",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80538,7 +80539,7 @@
       "kana": "きいぷ",
       "meaning": "保持，保留",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80546,7 +80547,7 @@
       "kana": "きゃりあ",
       "meaning": "履历，经验；职业生涯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80554,7 +80555,7 @@
       "kana": "くうぽん",
       "meaning": "联票；优惠券",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80562,7 +80563,7 @@
       "kana": "くうる",
       "meaning": "凉快；冷静",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80594,7 +80595,7 @@
       "kana": "ぐろうばる",
       "meaning": "全球的，全世界的",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80602,7 +80603,7 @@
       "kana": "こうでぃねえと",
       "meaning": "搭配，组合",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80618,7 +80619,7 @@
       "kana": "こんま",
       "meaning": "逗号；小数点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80626,7 +80627,7 @@
       "kana": "さあふぃん",
       "meaning": "冲浪",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80666,7 +80667,7 @@
       "kana": "じゃあなりすと",
       "meaning": "新闻工作者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80674,7 +80675,7 @@
       "kana": "じゃあなりずむ",
       "meaning": "新闻界",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80682,7 +80683,7 @@
       "kana": "じれんま",
       "meaning": "困境，进退维谷",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80698,7 +80699,7 @@
       "kana": "すくうたあ",
       "meaning": "小型摩托车",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80706,7 +80707,7 @@
       "kana": "すけえる",
       "meaning": "比例尺；规模；（人的）度量",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80738,7 +80739,7 @@
       "kana": "すてえたす",
       "meaning": "社会地位，身份",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80746,7 +80747,7 @@
       "kana": "すとっく",
       "meaning": "库存",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80770,7 +80771,7 @@
       "kana": "すぽっと",
       "meaning": "场所，地点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80778,7 +80779,7 @@
       "kana": "すぽんさあ",
       "meaning": "赞助商",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80794,7 +80795,7 @@
       "kana": "すろうがん",
       "meaning": "标语，口号",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80802,7 +80803,7 @@
       "kana": "せえるすまん",
       "meaning": "推销员",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80810,7 +80811,7 @@
       "kana": "せるふ",
       "meaning": "自己",
       "pos": "接頭",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80842,7 +80843,7 @@
       "kana": "たあみなる",
       "meaning": "终点站；机场大楼",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80850,7 +80851,7 @@
       "kana": "たふ",
       "meaning": "顽强",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80882,7 +80883,7 @@
       "kana": "たんく",
       "meaning": "罐；坦克",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80890,7 +80891,7 @@
       "kana": "ちゃあみんぐ",
       "meaning": "有魅力，迷人",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80906,7 +80907,7 @@
       "kana": "でびゅう",
       "meaning": "初次登台，初出茅庐",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80914,7 +80915,7 @@
       "kana": "でま",
       "meaning": "诽谤，谣言",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80930,7 +80931,7 @@
       "kana": "とぴっく",
       "meaning": "话题，主题",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80978,7 +80979,7 @@
       "kana": "ばっくあっぷ",
       "meaning": "支援；备份",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -80986,7 +80987,7 @@
       "kana": "ぱっけえじ",
       "meaning": "包装",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81066,7 +81067,7 @@
       "kana": "ぴんち",
       "meaning": "紧急关头，危机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81074,7 +81075,7 @@
       "kana": "ぴんと",
       "meaning": "焦距；要点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81090,7 +81091,7 @@
       "kana": "ふぉろう",
       "meaning": "帮助；追踪；（社交媒体的）关注",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81098,7 +81099,7 @@
       "kana": "ぶらんく",
       "meaning": "空白；空白期",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81106,7 +81107,7 @@
       "kana": "ぷろぐらみんぐ",
       "meaning": "编程",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81114,7 +81115,7 @@
       "kana": "べえす",
       "meaning": "基本，基础",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81130,7 +81131,7 @@
       "kana": "ほうす",
       "meaning": "软管，胶皮管",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81138,7 +81139,7 @@
       "kana": "ぼくしんぐ",
       "meaning": "拳击",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81210,7 +81211,7 @@
       "kana": "みゅうじかる",
       "meaning": "音乐的，配乐的；音乐片",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81218,7 +81219,7 @@
       "kana": "みゅうじしゃん",
       "meaning": "音乐家",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81234,7 +81235,7 @@
       "kana": "めかにずむ",
       "meaning": "机械结构；机制",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81274,7 +81275,7 @@
       "kana": "らぐびい",
       "meaning": "橄榄球",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81282,7 +81283,7 @@
       "kana": "りさあち",
       "meaning": "研究",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81290,7 +81291,7 @@
       "kana": "りすとあっぷ",
       "meaning": "列出，列表",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81298,7 +81299,7 @@
       "kana": "りはびり",
       "meaning": "医疗指导，康复训练",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81306,7 +81307,7 @@
       "kana": "りれえ",
       "meaning": "接力传递",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81314,7 +81315,7 @@
       "kana": "れえと",
       "meaning": "比例，比率",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81322,7 +81323,7 @@
       "kana": "れぎゅらあ",
       "meaning": "正式成员，正式选手；正规，普通；普通汽油",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -81330,7 +81331,7 @@
       "kana": "ろす",
       "meaning": "浪费，损耗",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -85898,7 +85899,7 @@
       "kana": "りもこん",
       "meaning": "遥控器",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -86090,7 +86091,7 @@
       "kana": "りたいあ",
       "meaning": "退休，引退；退场，弃权",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -86106,7 +86107,7 @@
       "kana": "でぃすかっしょん",
       "meaning": "讨论",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -86322,7 +86323,7 @@
       "kana": "りんく",
       "meaning": "链环；联系；链接",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -86914,7 +86915,7 @@
       "kana": "だいびんぐ",
       "meaning": "跳水；飞跃；潜水",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -87258,7 +87259,7 @@
       "kana": "すらいす",
       "meaning": "片，薄片，切片",
       "pos": "名・自他動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -87618,7 +87619,7 @@
       "kana": "りねん",
       "meaning": "亚麻布；床单、枕套、桌布、毛巾等的总称",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -87770,7 +87771,7 @@
       "kana": "すらんぷ",
       "meaning": "一时不振，萎靡，低谷",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -87866,7 +87867,7 @@
       "kana": "がいどらいん",
       "meaning": "指导方针，大纲",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -87882,7 +87883,7 @@
       "kana": "しにあ",
       "meaning": "年长者，资格老的，前辈",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -87938,7 +87939,7 @@
       "kana": "ますめでぃあ",
       "meaning": "（报刊、电视、广播等）大众传媒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88034,7 +88035,7 @@
       "kana": "あしすたんと",
       "meaning": "助手，助理",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88146,7 +88147,7 @@
       "kana": "さばんな",
       "meaning": "热带的（树木稀少的）大草原",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88218,7 +88219,7 @@
       "kana": "てなんと",
       "meaning": "借地人，租房人",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88274,7 +88275,7 @@
       "kana": "りせっと",
       "meaning": "复位",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88282,7 +88283,7 @@
       "kana": "うえあ",
       "meaning": "衣着，衣服",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88394,7 +88395,7 @@
       "kana": "あなろぐ",
       "meaning": "模拟",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88450,7 +88451,7 @@
       "kana": "びっぐ",
       "meaning": "大规模，大；重要",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88482,7 +88483,7 @@
       "kana": "めんてなんす",
       "meaning": "维修，维持，维护，保养",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88938,7 +88939,7 @@
       "kana": "えっせんす",
       "meaning": "本质，精华，真髓；精，香精",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88946,7 +88947,7 @@
       "kana": "はいらいと",
       "meaning": "高光；最精彩的场面",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -88994,7 +88995,7 @@
       "kana": "あんぐる",
       "meaning": "角度；观点，见地",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -89162,7 +89163,7 @@
       "kana": "らんきんぐ",
       "meaning": "名次，等级，排名",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -89370,7 +89371,7 @@
       "kana": "きゃびねっと",
       "meaning": "橱柜，展示柜；唱片盒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -89394,7 +89395,7 @@
       "kana": "こんでぃしょん",
       "meaning": "条件；健康状况",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -89482,7 +89483,7 @@
       "kana": "ふらっしゅ",
       "meaning": "闪光（灯），镁光（灯）；瞬间场面",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -89626,7 +89627,7 @@
       "kana": "ぷらすあるふぁ",
       "meaning": "加上若干；附加部分",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -89842,7 +89843,7 @@
       "kana": "ぼんべ",
       "meaning": "液化气瓶，储气瓶",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90018,7 +90019,7 @@
       "kana": "おあしす",
       "meaning": "绿洲；抚慰身心的事物",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90202,7 +90203,7 @@
       "kana": "すこあ",
       "meaning": "（比赛中的）成绩，得分",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90210,7 +90211,7 @@
       "kana": "すたんす",
       "meaning": "击球时两脚叉开的姿势；立场，立足点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90266,7 +90267,7 @@
       "kana": "でふれ",
       "meaning": "通货紧缩",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90378,7 +90379,7 @@
       "kana": "こんすたんと",
       "meaning": "常数，恒量；经常，安定的",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90474,7 +90475,7 @@
       "kana": "すりる",
       "meaning": "惊险，刺激",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90578,7 +90579,7 @@
       "kana": "なの",
       "meaning": "十亿分之一，纳",
       "pos": "造",
-      "category": "其他"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90586,7 +90587,7 @@
       "kana": "はむ",
       "meaning": "火腿",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -90962,7 +90963,7 @@
       "kana": "ほわいと",
       "meaning": "白，白色",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -91122,7 +91123,7 @@
       "kana": "めいん",
       "meaning": "主要的，重要的，中心的",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -91226,7 +91227,7 @@
       "kana": "こんぱくと",
       "meaning": "带镜小粉盒；小型而内容充实的，紧凑型",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -91386,7 +91387,7 @@
       "kana": "かじゅある",
       "meaning": "休闲（的），轻便（的），舒适（的）",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -92658,7 +92659,7 @@
       "kana": "らいん",
       "meaning": "线；水平；航线",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -92914,7 +92915,7 @@
       "kana": "らいぶ",
       "meaning": "现场直播；现场演奏会",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -92922,7 +92923,7 @@
       "kana": "ぱんち",
       "meaning": "剪票夹，打孔机；拳击；简洁有力，魄力",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93338,7 +93339,7 @@
       "kana": "ふぁんたじい",
       "meaning": "空想，幻想；幻想曲",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93354,7 +93355,7 @@
       "kana": "のいず",
       "meaning": "杂音，噪音",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93546,7 +93547,7 @@
       "kana": "たっち",
       "meaning": "触，接触；涉及，参与；笔触；指法",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93578,7 +93579,7 @@
       "kana": "せんさあ",
       "meaning": "传感器，感应器",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93706,7 +93707,7 @@
       "kana": "もちいふ",
       "meaning": "动机，中心思想，主题",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93762,7 +93763,7 @@
       "kana": "しぇふ",
       "meaning": "厨师长，主厨",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93802,7 +93803,7 @@
       "kana": "ぎゃらりい",
       "meaning": "画廊；观众，观览席",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93810,7 +93811,7 @@
       "kana": "からふる",
       "meaning": "华丽，绚丽多彩",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93818,7 +93819,7 @@
       "kana": "ぱずる",
       "meaning": "谜，智力测验题",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93834,7 +93835,7 @@
       "kana": "すぱいす",
       "meaning": "调味品，香料，调料",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93874,7 +93875,7 @@
       "kana": "じぇすちゃあ",
       "meaning": "姿态，姿势，手势；摆样子，作姿态",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -93946,7 +93947,7 @@
       "kana": "せえぶ",
       "meaning": "节省，节约；救球；（电脑）保存",
       "pos": "他動3・名",
-      "category": "动词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94186,7 +94187,7 @@
       "kana": "きゃんばす",
       "meaning": "帆布；油画画布",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94274,7 +94275,7 @@
       "kana": "みに",
       "meaning": "小型，微型，迷你型",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94378,7 +94379,7 @@
       "kana": "へっどらいと",
       "meaning": "车头灯，前灯",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94402,7 +94403,7 @@
       "kana": "いんすたんと",
       "meaning": "即席，速成",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94466,7 +94467,7 @@
       "kana": "えきすぱあと",
       "meaning": "专家，内行，行家",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94538,7 +94539,7 @@
       "kana": "すぺあ",
       "meaning": "备件，备用品；（保龄球）头两个球把十个柱全打倒",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94602,7 +94603,7 @@
       "kana": "ぴっち",
       "meaning": "一定时间内重复进行的动作次数；螺距；音调；（棒球）投球；足球场",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94898,7 +94899,7 @@
       "kana": "きゃっちふれえず",
       "meaning": "（广告等的）吸引人注意的词句",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -94922,7 +94923,7 @@
       "kana": "さあきっと",
       "meaning": "电路，回路；环状跑道",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95122,7 +95123,7 @@
       "kana": "すとれえと",
       "meaning": "直，一直；直接",
       "pos": "ナ形・名",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95170,7 +95171,7 @@
       "kana": "ひろいん",
       "meaning": "女主人公",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95306,7 +95307,7 @@
       "kana": "あすふぁると",
       "meaning": "沥青，柏油",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95314,7 +95315,7 @@
       "kana": "ぶらっく",
       "meaning": "黑，黑色；黑咖啡；（构成复合词）黑暗的，非法的",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95474,7 +95475,7 @@
       "kana": "どくたあ",
       "meaning": "医生；博士",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95490,7 +95491,7 @@
       "kana": "ふれえむ",
       "meaning": "框，架",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95514,7 +95515,7 @@
       "kana": "れえだあ",
       "meaning": "雷达",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95618,7 +95619,7 @@
       "kana": "きゃっぷ",
       "meaning": "无檐帽；笔帽；瓶盖",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -95826,7 +95827,7 @@
       "kana": "はうす",
       "meaning": "（构成复合词）房屋，住宅；（「ビニールハウス」の略）温室",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -96266,7 +96267,7 @@
       "kana": "いんとねえしょん",
       "meaning": "声调，语调，抑扬",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -96306,7 +96307,7 @@
       "kana": "こあら",
       "meaning": "树袋熊，考拉",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -96786,7 +96787,7 @@
       "kana": "でもくらしい",
       "meaning": "民主，民主主义",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -96826,7 +96827,7 @@
       "kana": "そふとうえあ",
       "meaning": "软件",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -96890,7 +96891,7 @@
       "kana": "めたんがす",
       "meaning": "沼气，甲烷",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -96906,7 +96907,7 @@
       "kana": "たんざにあ",
       "meaning": "坦桑尼亚",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -96930,7 +96931,7 @@
       "kana": "ろうぷうええ",
       "meaning": "（空中）索道",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -97394,7 +97395,7 @@
       "kana": "むんばい",
       "meaning": "（印度城市）孟买",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -97410,7 +97411,7 @@
       "kana": "でふぉると",
       "meaning": "默认，缺省；基本状态",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -97418,7 +97419,7 @@
       "kana": "ねがてぃぶ",
       "meaning": "否定的；消极的",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -97594,7 +97595,7 @@
       "kana": "まるちたすく",
       "meaning": "同时进行多项作业；（计算机）多任务",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -97602,7 +97603,7 @@
       "kana": "こんせんさす",
       "meaning": "意见一致，共识",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98042,7 +98043,7 @@
       "kana": "うえいと",
       "meaning": "重量，（特指）体重；重要性，重点",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98146,7 +98147,7 @@
       "kana": "なるしすと",
       "meaning": "自恋狂",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98290,7 +98291,7 @@
       "kana": "ぶろぐ",
       "meaning": "博客",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98330,7 +98331,7 @@
       "kana": "いでおろぎい",
       "meaning": "意识形态，思想体系",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98338,7 +98339,7 @@
       "kana": "いらすとれえたあ",
       "meaning": "插画家",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98346,7 +98347,7 @@
       "kana": "いんせんてぃぶ",
       "meaning": "激励；销售奖金",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98354,7 +98355,7 @@
       "kana": "くおりあ",
       "meaning": "感质",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98362,7 +98363,7 @@
       "kana": "こめんてえたあ",
       "meaning": "（新闻）评论员",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98370,7 +98371,7 @@
       "kana": "こんぷらいあんす",
       "meaning": "依从；合规，遵从法规",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98378,7 +98379,7 @@
       "kana": "じぇんだあ",
       "meaning": "社会性别",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98386,7 +98387,7 @@
       "kana": "しなじい",
       "meaning": "协同作用，协作效应",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98394,7 +98395,7 @@
       "kana": "すうぱあこんぴゅうたあ",
       "meaning": "超级计算机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98402,7 +98403,7 @@
       "kana": "すてれおたいぷ",
       "meaning": "（印刷）铅板；格式化，千篇一律，墨守成规",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98410,7 +98411,7 @@
       "kana": "すとうる",
       "meaning": "（女用）披肩，围巾",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98418,7 +98419,7 @@
       "kana": "すぴいでぃい",
       "meaning": "迅速，敏捷",
       "pos": "ナ形",
-      "category": "形容词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98434,7 +98435,7 @@
       "kana": "ねえみんぐ",
       "meaning": "命名，起名",
       "pos": "名・自動3",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98442,7 +98443,7 @@
       "kana": "のすたるじい",
       "meaning": "怀旧，乡愁",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98450,7 +98451,7 @@
       "kana": "はいえな",
       "meaning": "鬣狗；投机者，机会主义者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98458,7 +98459,7 @@
       "kana": "ふりいらんす",
       "meaning": "自由职业者",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98466,7 +98467,7 @@
       "kana": "べんちゃあ",
       "meaning": "风险，投机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98474,7 +98475,7 @@
       "kana": "めそっど",
       "meaning": "方法，方式",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98490,7 +98491,7 @@
       "kana": "りいぐ",
       "meaning": "联盟，联赛",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -98498,7 +98499,7 @@
       "kana": "りぴいたあ",
       "meaning": "回头客",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-n1",
@@ -99250,7 +99251,7 @@
       "kana": "しーでぃーぷれーやー",
       "meaning": "光碟播放机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",
@@ -99258,7 +99259,7 @@
       "kana": "てぃーしゃつ",
       "meaning": "T恤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",
@@ -99266,7 +99267,7 @@
       "kana": "てぃーばっく",
       "meaning": "丁字裤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",
@@ -131442,7 +131443,7 @@
       "kana": "わいしゃつ",
       "meaning": "衬衫、正式白衬衫",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",
@@ -201802,7 +201803,7 @@
       "kana": "でぃーぶいでぃーぷれーやー",
       "meaning": "光碟播放机",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",
@@ -205234,7 +205235,7 @@
       "kana": "ごーさいん",
       "meaning": "放行、绿灯、许可",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",
@@ -205322,7 +205323,7 @@
       "kana": "じーぱん",
       "meaning": "牛仔裤",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",
@@ -205514,7 +205515,7 @@
       "kana": "てれびげーむ",
       "meaning": "电视游乐器游戏",
       "pos": "名",
-      "category": "名词"
+      "category": "外来语"
     },
     {
       "level": "jp-jmdict",

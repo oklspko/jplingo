@@ -105,6 +105,12 @@ function categoryOf(pos) {
   return "其他";
 }
 
+// 片假名（含全角/半角拉丁字母、数字、长音符）写法的词 → 外来语（2026-12-26 用户定）
+function isKatakanaWord(surface) {
+  const s = String(surface || "").normalize("NFKC");
+  return /[\u30A0-\u30FF]/.test(s) && /^[\u30A0-\u30FF\u30FCA-Za-z0-9]+$/.test(s);
+}
+
 const toSimp = loadOpenCC();
 const entries = loadAsset("entries");
 const translations = loadAsset("translations");
@@ -118,6 +124,12 @@ const before = dict.words.length;
 
 // 幂等：重复跑时先移除旧的 jp-jmdict 行再重建
 dict.words = dict.words.filter((w) => w.level !== LEVEL_ID);
+// 分类列表里要有「外来语」（单独跑这个脚本时也保证，顺序放在「其他」前）
+if (!dict.categories.includes("外来语")) {
+  const i = dict.categories.indexOf("其他");
+  if (i >= 0) dict.categories.splice(i, 0, "外来语");
+  else dict.categories.push("外来语");
+}
 dict.levels = dict.levels.filter((l) => l.id !== LEVEL_ID);
 dict.levels.push(LEVEL);
 const seen = new Set(dict.words.map((w) => `${w.kanji}\u0000${w.kana}`));
@@ -140,7 +152,7 @@ for (const e of entries) {
 
   const posRaw = (e.senses && e.senses[0] && e.senses[0].pos) || [];
   const posLabels = [...new Set(posRaw.map(labelFor))].join("・");
-  const category = categoryOf(posRaw);
+  const category = isKatakanaWord(k) ? "外来语" : categoryOf(posRaw);
   catCount[category] = (catCount[category] || 0) + 1;
 
   dict.words.push({
