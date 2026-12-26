@@ -91,15 +91,42 @@
 
         <div class="jp-result-slot">
           <transition name="pop">
-            <div v-if="result" class="jp-result" :class="result">
-              <span v-if="result === 'correct'" class="jp-result-status">✅ 正确！按 <kbd>空格</kbd> 进入下一句</span>
-              <span v-else class="jp-result-status">❌ 错误，按 <kbd>空格</kbd> 跳到错误处修改</span>
-              <p v-if="!isSingleKana" class="jp-answer">
-                <ruby v-for="(t, i) in currentStatement.tokens" :key="i">
-                  {{ t.text }}<rt>{{ t.kana }}</rt>
-                </ruby>
+            <div v-if="result" class="jp-result jp-answer-card" :class="result">
+              <div class="jp-result-head">
+                <span v-if="result === 'correct'" class="jp-result-status">✅ 正确！按 <kbd>空格</kbd> 进入下一句</span>
+                <span v-else class="jp-result-status">❌ 错误，按 <kbd>空格</kbd> 跳到错误处修改</span>
+                <span v-if="!isSingleKana" class="jp-result-sub">
+                  {{ answerWordMiss || (answerWordCard ? "再点一次收起 ▲" : "点单词，看单词卡 ▾") }}
+                </span>
+              </div>
+              <p v-if="!isSingleKana" class="jp-answer jp-answer-words">
+                <span
+                  v-for="(t, i) in currentStatement.tokens"
+                  :key="i"
+                  class="jp-answer-word"
+                  :class="{ 'is-open': answerWordIndex === i && !!answerWordCard }"
+                  role="button"
+                  tabindex="0"
+                  :title="`查看「${t.text}」的单词卡`"
+                  :aria-label="`查看 ${t.text} 的单词卡`"
+                  :aria-expanded="answerWordIndex === i && !!answerWordCard"
+                  @click.stop="toggleAnswerWord(i)"
+                  @keydown.enter.prevent.stop="toggleAnswerWord(i)"
+                ><ruby>{{ t.text }}<rt>{{ t.kana }}</rt></ruby></span>
               </p>
               <p v-else class="jp-answer-romaji">{{ currentStatement.romaji }}</p>
+              <transition name="pop">
+                <div v-if="answerWordCard" class="jp-answer-wordcard">
+                  <JpWordFunctionalCard
+                    :card="answerWordCard"
+                    layout="inline"
+                    :playing="wordSpeakingId === answerWordCard.id"
+                    :accents="pitchAccentsFor(answerWordCard)"
+                    @speak="speakWordCard"
+                    @details="openWordDetail"
+                  />
+                </div>
+              </transition>
             </div>
           </transition>
         </div>
@@ -187,6 +214,19 @@
       @next="gotoNextCourse"
       @home="goHome"
     />
+
+    <JpWordDetailDialog
+      v-if="answerDetailCard"
+      :card="answerDetailCard"
+      :examples="answerDetailExamples"
+      :source="wordExamplesSource"
+      :playing="wordSpeakingId === answerDetailCard.id"
+      :playing-example-id="wordSpeakingExampleId"
+      :accents="pitchAccentsFor(answerDetailCard)"
+      @close="closeWordDetail"
+      @speak="speakWordCard"
+      @speak-example="speakWordExample"
+    />
   </div>
 </template>
 
@@ -196,12 +236,15 @@ import { useRoute } from "vue-router";
 import JpTopbar from "~/components/jp/game/JpTopbar.vue";
 import JpHints from "~/components/jp/game/JpHints.vue";
 import JpCompleteModal from "~/components/jp/game/JpCompleteModal.vue";
+import JpWordFunctionalCard from "~/components/jp/JpWordFunctionalCard.vue";
+import JpWordDetailDialog from "~/components/jp/JpWordDetailDialog.vue";
 import {
   playTypingSound,
   playJumpSound,
   playSuccessSound,
   playErrorSound,
   speakJapanese,
+  speakJapaneseWord,
   prefetchJapanese,
   shouldSuggestOfflineEngine,
 } from "~/composables/jp/useJpSound";
@@ -234,6 +277,19 @@ import {
 } from "~/composables/jp/useJpCycleTest";
 import { useJpVocabMemory, GAOKAO_MASTER_THRESHOLD } from "~/composables/jp/useJpGaokaoMemory";
 import { speechTextForStatement } from "~/utils/jpTtsText";
+import { fetchDataJson } from "~/composables/jp/useJpData";
+import { lookupPitchAccents, type PitchAccentFile } from "~/utils/jpPitchAccent";
+import {
+  buildDictWordCards,
+  cleanWordSurface,
+  normalizeDictText,
+  wordCardId,
+  type DictWordCard,
+  type DictWordExample,
+  type DictWordExampleFile,
+  type DictWordExampleSource,
+  type DictWordRow,
+} from "~/utils/jpWordCards";
 import type { JpStatement } from "~/types/jp";
 
 const route = useRoute();
@@ -319,6 +375,162 @@ function handleBeforeUnload() {
 }
 
 const currentStatement = computed(() => statements.value[currentIndex.value]);
+
+// ===== 答完后的答案卡片：点单词 → 展开单词卡（2026-12-26） =====
+const answerWordIndex = ref<number | null>(null);
+const answerWordMiss = ref("");
+const wordDictLoaded = ref(false);
+const wordDictLoading = ref(false);
+const wordCardsById = ref<Map<string, DictWordCard>>(new Map());
+const wordExamplesByCard = ref<Record<string, DictWordExampleFile["examples"][string]>>({});
+const wordExamplesSource = ref<DictWordExampleSource | null>(null);
+const wordAccentFile = ref<PitchAccentFile | null>(null);
+const wordDetailId = ref<string | null>(null);
+const wordSpeakingId = ref("");
+const wordSpeakingExampleId = ref<number | null>(null);
+const runtimeConfig = useRuntimeConfig();
+const wordTtsUrl = String(runtimeConfig.public.wordTtsUrl || "");
+
+function wordCardIdFor(text: string, kana: string): string {
+  const surface = cleanWordSurface(text);
+  const reading = normalizeDictText(kana) || surface;
+  return wordCardId(surface, reading);
+}
+
+/** 词典懒加载：第一次点答案卡上的单词时才拉数据 */
+async function loadWordDictOnce(): Promise<void> {
+  if (wordDictLoaded.value || wordDictLoading.value) return;
+  wordDictLoading.value = true;
+  try {
+    const [wordsData, examplesData, accentsData] = await Promise.all([
+      fetchDataJson<{ levels?: unknown[]; words?: DictWordRow[] }>("dict/words.json"),
+      fetchDataJson<DictWordExampleFile>("dict/word-examples.json").catch(() => null),
+      fetchDataJson<PitchAccentFile>("dict/word-accents.json").catch(() => null),
+    ]);
+    const cards = buildDictWordCards(
+      wordsData.words || [],
+      (wordsData.levels || []) as Parameters<typeof buildDictWordCards>[1],
+    );
+    const map = new Map<string, DictWordCard>();
+    for (const card of cards) map.set(card.id, card);
+    wordCardsById.value = map;
+    wordExamplesByCard.value = examplesData?.examples || {};
+    wordExamplesSource.value = examplesData?.source || null;
+    wordAccentFile.value = accentsData || null;
+    wordDictLoaded.value = true;
+  } catch (err) {
+    console.warn("加载词库数据失败（答案卡单词卡暂不可用）：", err);
+  } finally {
+    wordDictLoading.value = false;
+  }
+}
+
+function tokenCardFor(t: { text: string; kana: string }): DictWordCard | null {
+  return wordCardsById.value.get(wordCardIdFor(t.text, t.kana)) || null;
+}
+
+const answerWordCard = computed<DictWordCard | null>(() => {
+  if (answerWordIndex.value === null) return null;
+  const t = currentStatement.value?.tokens?.[answerWordIndex.value];
+  return t ? tokenCardFor(t) : null;
+});
+
+async function toggleAnswerWord(i: number): Promise<void> {
+  const stmt = currentStatement.value;
+  const t = stmt?.tokens?.[i];
+  if (!t) return;
+  if (answerWordIndex.value === i && answerWordCard.value) {
+    answerWordIndex.value = null;
+    answerWordMiss.value = "";
+    return;
+  }
+  answerWordIndex.value = i;
+  answerWordMiss.value = "";
+  if (!wordDictLoaded.value) await loadWordDictOnce();
+  if (answerWordIndex.value !== i) return;
+  if (!tokenCardFor(t)) {
+    answerWordIndex.value = null;
+    answerWordMiss.value = `「${t.text}」暂时没有单词卡`;
+  }
+}
+
+function openWordDetail(card: DictWordCard): void {
+  wordSpeakingExampleId.value = null;
+  wordDetailId.value = card.id;
+}
+function closeWordDetail(): void {
+  wordDetailId.value = null;
+}
+const answerDetailCard = computed(() =>
+  wordDetailId.value ? wordCardsById.value.get(wordDetailId.value) || null : null,
+);
+const answerDetailExamples = computed(() =>
+  answerDetailCard.value ? wordExamplesByCard.value[answerDetailCard.value.id] || [] : [],
+);
+function pitchAccentsFor(card: DictWordCard): number[] {
+  return lookupPitchAccents(wordAccentFile.value, card.surface, card.reading);
+}
+
+let wordSpeakingTimer: ReturnType<typeof setTimeout> | null = null;
+function clearWordSpeakingTimer(): void {
+  if (wordSpeakingTimer) {
+    clearTimeout(wordSpeakingTimer);
+    wordSpeakingTimer = null;
+  }
+}
+async function speakWordCard(card: DictWordCard): Promise<void> {
+  clearWordSpeakingTimer();
+  wordSpeakingExampleId.value = null;
+  wordSpeakingId.value = card.id;
+  try {
+    const accents = pitchAccentsFor(card);
+    await speakJapaneseWord(card.audioText || card.reading, {
+      accent: accents[0],
+      baseUrl: wordTtsUrl,
+      surface: card.surface,
+    });
+  } catch (err) {
+    console.warn("播放单词发音失败：", err);
+  }
+  if (wordSpeakingId.value !== card.id) return;
+  wordSpeakingTimer = setTimeout(() => {
+    if (wordSpeakingId.value === card.id) wordSpeakingId.value = "";
+    wordSpeakingTimer = null;
+  }, 600);
+}
+async function speakWordExample(example: DictWordExample): Promise<void> {
+  const exampleId = example.jaId;
+  clearWordSpeakingTimer();
+  wordSpeakingId.value = "";
+  wordSpeakingExampleId.value = exampleId;
+  try {
+    await speakJapanese(example.japanese);
+  } catch (err) {
+    console.warn("播放例句发音失败：", err);
+  }
+  if (wordSpeakingExampleId.value !== exampleId) return;
+  wordSpeakingTimer = setTimeout(() => {
+    if (wordSpeakingExampleId.value === exampleId) wordSpeakingExampleId.value = null;
+    wordSpeakingTimer = null;
+  }, 600);
+}
+
+// 换题/清空结果时收起单词卡
+watch(currentStatement, () => {
+  answerWordIndex.value = null;
+  answerWordMiss.value = "";
+  wordDetailId.value = null;
+});
+watch(result, (v) => {
+  if (!v) {
+    answerWordIndex.value = null;
+    answerWordMiss.value = "";
+    wordDetailId.value = null;
+  }
+});
+onUnmounted(() => {
+  clearWordSpeakingTimer();
+});
 
 // ===== 输入状态机（对齐 earthworm-main 的 question.ts）：incorrect 只在提交时一次性标记 =====
 function setInputCursorPosition(position: number) {
@@ -1313,5 +1525,97 @@ const { synthesizing } = useJpTts();
   .jp-answer-romaji { letter-spacing: 1px; }
   .space-hint-text { font-size: 11px; line-height: 1.5; }
   .space-hint-text .key { margin: 0 1px; }
+}
+
+/* ===== 答完后的答案卡片：统一外观 + 可点单词看词卡（2026-12-26） ===== */
+.jp-result.jp-answer-card {
+  background: linear-gradient(180deg, #ffffff 0%, var(--jp-surface-soft) 100%);
+  padding: clamp(16px, 2vw, 24px) clamp(16px, 2.4vw, 30px) clamp(18px, 2.2vw, 26px);
+  transition:
+    border-color var(--jp-dur-base) var(--jp-ease-out),
+    box-shadow var(--jp-dur-base) var(--jp-ease-out);
+}
+.jp-answer-card .jp-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  text-align: left;
+}
+.jp-answer-card .jp-result-status {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: clamp(14px, 1.5vw, 18px);
+  line-height: 1.6;
+}
+.jp-answer-card .jp-result-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--jp-text-3);
+  white-space: nowrap;
+}
+.jp-answer-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 2px 4px;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed #dbeefe;
+}
+.jp-answer-word {
+  display: inline-block;
+  padding: 2px 10px 4px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--jp-primary-deep);
+  font-weight: 400;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jp-dur-fast) var(--jp-ease-out),
+    color var(--jp-dur-fast) var(--jp-ease-out),
+    border-color var(--jp-dur-fast) var(--jp-ease-out),
+    transform var(--jp-dur-fast) var(--jp-ease-out);
+}
+.jp-answer-word:hover {
+  background: var(--jp-primary-softer);
+  border-color: var(--jp-primary-soft);
+  color: var(--jp-primary-strong);
+  transform: translateY(-1px);
+}
+.jp-answer-word:active {
+  transform: scale(0.96);
+}
+.jp-answer-word.is-open {
+  background: var(--jp-primary-soft);
+  border-color: var(--jp-primary);
+  color: var(--jp-primary-deep);
+}
+.jp-answer-word:focus-visible {
+  outline: 2px solid rgba(14, 165, 233, 0.55);
+  outline-offset: 2px;
+}
+.jp-answer-word ruby rt {
+  pointer-events: none;
+}
+.jp-answer-wordcard {
+  margin-top: 14px;
+  text-align: left;
+  animation: jp-rise var(--jp-dur-base) var(--jp-ease-out) both;
+}
+
+@media (max-width: 768px) {
+  .jp-answer-card .jp-result-head {
+    justify-content: center;
+    text-align: center;
+  }
+  .jp-answer-word {
+    padding: 2px 6px 3px;
+  }
 }
 </style>
