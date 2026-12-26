@@ -80,3 +80,125 @@ body {
 * {
   -webkit-tap-highlight-color: transparent;
 }
+
+
+/* ============================================================
+   jp-design-tokens（2026-12-26 统一视觉）
+   颜色 / 圆角 / 阴影 / 动效时长与缓动 / 字体 —— 全站与 App 共用一套
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --jp-bg: #f6fbff;
+  --jp-surface: #ffffff;
+  --jp-surface-soft: #f8fcff;
+  --jp-surface-tint: #eef8ff;
+
+  --jp-border: #e3f2fc;
+  --jp-border-strong: #bae6fd;
+
+  --jp-text: #083b57;
+  --jp-text-2: #33617a;
+  --jp-text-3: #6fa9c8;
+  --jp-text-muted: #9cc9de;
+
+  --jp-primary: #0ea5e9;
+  --jp-primary-strong: #0284c7;
+  --jp-primary-deep: #075985;
+  --jp-primary-soft: #e0f2fe;
+  --jp-primary-softer: #f0f9ff;
+
+  --jp-success: #10b981;
+  --jp-warning: #f59e0b;
+  --jp-danger: #ef4444;
+
+  --jp-radius-xs: 8px;
+  --jp-radius-sm: 10px;
+  --jp-radius-md: 14px;
+  --jp-radius-lg: 18px;
+  --jp-radius-xl: 24px;
+  --jp-radius-pill: 999px;
+
+  --jp-shadow-xs: 0 1px 2px rgba(8, 59, 87, 0.05);
+  --jp-shadow-sm: 0 2px 12px rgba(125, 211, 252, 0.16);
+  --jp-shadow-md: 0 8px 24px rgba(56, 189, 248, 0.18);
+  --jp-shadow-lg: 0 18px 44px rgba(2, 132, 199, 0.16);
+
+  --jp-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --jp-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --jp-dur-fast: 0.14s;
+  --jp-dur-base: 0.22s;
+  --jp-dur-slow: 0.36s;
+
+  --jp-font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Yu Gothic UI", "Meiryo",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--jp-bg);
+  color: var(--jp-text);
+  font-family: var(--jp-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: 0.01em;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: #bae6fd;
+  color: var(--jp-primary-deep);
+}
+
+/* ---- 路由切换：#profile 统一淡入上移（nuxt.config app.pageTransition = "page"，out-in） ---- */
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity var(--jp-dur-base) var(--jp-ease-out),
+    transform var(--jp-dur-base) var(--jp-ease-out);
+  will-change: opacity, transform;
+}
+.page-enter-active { transition-duration: 0.26s; }
+.page-leave-active { transition-duration: 0.12s; }
+.page-enter-from { opacity: 0; transform: translateY(10px); }
+.page-leave-to { opacity: 0; transform: translateY(-6px); }
+
+/* ---- 统一动效关键帧（页面/组件可用 class 或 animation 引用） ---- */
+@keyframes jp-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes jp-pop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes jp-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.jp-anim-rise { animation: jp-rise var(--jp-dur-slow) var(--jp-ease-out) both; }
+.jp-anim-pop { animation: jp-pop var(--jp-dur-base) var(--jp-ease-out) both; }
+
+/* ---- 系统「减少动效」：关掉装饰性动画/平滑滚动，保留可用性 ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

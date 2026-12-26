@@ -75,8 +75,8 @@ function isActive(path: string) {
 .jp-sidebar {
   width: 220px;
   min-height: 100vh;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
-  border-right: 1px solid #e8f6ff;
+  background: linear-gradient(180deg, #ffffff 0%, var(--jp-surface-soft) 100%);
+  border-right: 1px solid var(--jp-border);
   display: flex;
   flex-direction: column;
   padding: 24px 0;
@@ -91,7 +91,7 @@ function isActive(path: string) {
   align-items: center;
   gap: 12px;
   padding: 0 20px 20px;
-  border-bottom: 1px solid #e8f6ff;
+  border-bottom: 1px solid var(--jp-border);
   margin-bottom: 16px;
   text-decoration: none;
   color: inherit;
@@ -100,15 +100,15 @@ function isActive(path: string) {
 .title-block h2 {
   font-size: 15px;
   margin: 0;
-  color: #075985;
+  color: var(--jp-primary-deep);
   font-weight: 700;
   letter-spacing: 0.5px;
-  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-family: var(--jp-font-sans);
 }
 
 .subtitle {
   font-size: 11px;
-  color: #7dd3fc;
+  color: var(--jp-text-3);
   margin: 2px 0 0;
 }
 
@@ -120,37 +120,72 @@ function isActive(path: string) {
   gap: 4px;
 }
 
+/* jp-sidebar-unified：令牌化 + 激活指示条 + 弹性图标动效（2026-12-26） */
 .nav-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--jp-radius-sm);
   cursor: pointer;
-  transition: all 0.2s;
-  color: #5b7a8c;
+  transition:
+    color var(--jp-dur-fast) var(--jp-ease-out),
+    background-color var(--jp-dur-base) var(--jp-ease-out),
+    transform var(--jp-dur-base) var(--jp-ease-out),
+    box-shadow var(--jp-dur-base) var(--jp-ease-out);
+  color: var(--jp-text-2);
   text-decoration: none;
   font-size: 15px;
 }
 
+.nav-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #38bdf8 0%, var(--jp-primary-strong) 100%);
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: height 0.24s var(--jp-ease-out), opacity 0.24s var(--jp-ease-out);
+}
+
 .nav-item:hover {
-  background: #f5fbff;
-  color: #0284c7;
-  transform: translateX(2px);
-  box-shadow: 0 2px 8px rgba(186, 230, 253, 0.2);
+  background: var(--jp-primary-softer);
+  color: var(--jp-primary-strong);
+  transform: translateX(3px);
+  box-shadow: var(--jp-shadow-sm);
+}
+
+.nav-item:active {
+  transform: translateX(3px) scale(0.985);
 }
 
 .nav-item.active {
   background: linear-gradient(135deg, #e8f6ff 0%, #d4efff 100%);
-  color: #075985;
+  color: var(--jp-primary-deep);
   font-weight: 600;
-  box-shadow: 0 2px 12px rgba(125, 211, 252, 0.25);
+  box-shadow: var(--jp-shadow-sm);
+}
+
+.nav-item.active::before {
+  height: 18px;
+  opacity: 1;
 }
 
 .nav-icon {
   font-size: 18px;
   width: 24px;
   text-align: center;
+  transition: transform var(--jp-dur-base) var(--jp-ease-spring);
+}
+
+.nav-item:hover .nav-icon,
+.nav-item.active .nav-icon {
+  transform: scale(1.14);
 }
 
 .nav-label {
@@ -159,7 +194,7 @@ function isActive(path: string) {
 
 .sidebar-footer {
   padding: 16px 24px;
-  border-top: 1px solid #e8f6ff;
+  border-top: 1px solid var(--jp-border);
   text-align: center;
 }
 
@@ -230,7 +265,7 @@ function isActive(path: string) {
     padding: 0;
     padding-bottom: env(safe-area-inset-bottom);
     border-right: none;
-    border-top: 1px solid #e8f6ff;
+    border-top: 1px solid var(--jp-border);
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -259,16 +294,39 @@ function isActive(path: string) {
     border-radius: 0;
   }
 
+  .nav-item::before {
+    left: 50%;
+    top: 0;
+    width: 0;
+    height: 3px;
+    transform: translateX(-50%);
+    transition: width 0.24s var(--jp-ease-out), opacity 0.24s var(--jp-ease-out);
+  }
+
+  .nav-item.active::before {
+    width: 22px;
+    height: 3px;
+  }
+
   .nav-item:hover {
     background: transparent;
     transform: none;
     box-shadow: none;
   }
 
+  .nav-item:active {
+    transform: none;
+  }
+
   .nav-item.active {
     background: transparent;
     box-shadow: none;
-    color: #0284c7;
+    color: var(--jp-primary-strong);
+  }
+
+  .nav-item:hover .nav-icon,
+  .nav-item.active .nav-icon {
+    transform: translateY(-2px) scale(1.08);
   }
 
   .nav-item--release { display: none; }

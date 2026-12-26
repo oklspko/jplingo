@@ -1430,4 +1430,16 @@ onUnmounted(() => document.removeEventListener("click", closeAllMenus));
   font-size: 14px;
   cursor: pointer;
 }
+
+/* jp-home-motion：课程包/分类入场动效（2026-12-26） */
+.course-pack,
+.vocab-collection {
+  animation: jp-rise 0.34s var(--jp-ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-pack,
+  .vocab-collection {
+    animation: none;
+  }
+}
 </style>

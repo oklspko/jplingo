@@ -32,7 +32,12 @@
             </nav>
 
             <div class="study-list">
-              <div v-for="(stmt, i) in uniqueStatements" :key="stmt.id" class="study-entry">
+              <div
+                v-for="(stmt, i) in uniqueStatements"
+                :key="stmt.id"
+                class="study-entry"
+                :style="{ animationDelay: Math.min(i, 16) * 22 + 'ms' }"
+              >
                 <div
                   class="study-card"
                   :class="{
@@ -634,4 +639,27 @@ const preloadText = computed(() => {
   border-radius: 0 0 14px 14px;
 }
 
+
+/* jp-study-motion：统一入场/交互动效（2026-12-26） */
+.study-entry {
+  animation: jp-rise 0.32s var(--jp-ease-out) both;
+}
+.study-word-panel {
+  animation: jp-rise 0.24s var(--jp-ease-out) both;
+}
+.study-card--clickable {
+  transition:
+    border-color var(--jp-dur-base) var(--jp-ease-out),
+    box-shadow var(--jp-dur-base) var(--jp-ease-out),
+    transform var(--jp-dur-base) var(--jp-ease-out);
+}
+.study-card--clickable:active {
+  transform: translateY(0) scale(0.995);
+}
+.study-card--clickable:hover .study-expand-hint {
+  color: var(--jp-primary-strong);
+}
+.study-expand-hint {
+  transition: color var(--jp-dur-base) var(--jp-ease-out);
+}
 </style>

@@ -72,8 +72,8 @@ const gonganLabel = computed(() => gongan.value.label);
 .site-footer {
   padding: 20px 16px;
   text-align: center;
-  background: #f8fcff;
-  border-top: 1px solid #e8f6ff;
+  background: var(--jp-surface-soft);
+  border-top: 1px solid var(--jp-border);
 }
 
 .beian-link {

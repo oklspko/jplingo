@@ -131,6 +131,7 @@ export default defineNuxtConfig({
     },
   },
   app: {
+    pageTransition: { name: "page", mode: "out-in" },
     head: {
       title: "jp-lingo · 日语连词成句",
       meta: [
