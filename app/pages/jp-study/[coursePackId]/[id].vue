@@ -32,18 +32,48 @@
             </nav>
 
             <div class="study-list">
-              <div v-for="(stmt, i) in uniqueStatements" :key="stmt.id" class="study-card">
-                <span class="study-index">{{ i + 1 }}</span>
-                <div class="study-body">
-                  <div class="study-jp">
-                    <template v-if="stmt.japanese !== stmt.kana">
-                      <ruby v-for="(t, ti) in stmt.tokens" :key="ti">
-                        {{ t.text }}<rt>{{ t.kana }}</rt>
-                      </ruby>
-                    </template>
-                    <template v-else>{{ stmt.japanese }}</template>
+              <div v-for="(stmt, i) in uniqueStatements" :key="stmt.id" class="study-entry">
+                <div
+                  class="study-card"
+                  :class="{
+                    'study-card--clickable': isVocab,
+                    'study-card--open': isVocab && expandedId === stmt.id,
+                  }"
+                  :role="isVocab ? 'button' : undefined"
+                  :tabindex="isVocab ? 0 : undefined"
+                  :aria-expanded="isVocab ? expandedId === stmt.id : undefined"
+                  @click="onStudyCardClick(stmt)"
+                  @keydown.enter.prevent="onStudyCardClick(stmt)"
+                  @keydown.space.prevent="onStudyCardClick(stmt)"
+                >
+                  <span class="study-index">{{ i + 1 }}</span>
+                  <div class="study-body">
+                    <div class="study-jp">
+                      <template v-if="stmt.japanese !== stmt.kana">
+                        <ruby v-for="(t, ti) in stmt.tokens" :key="ti">
+                          {{ t.text }}<rt>{{ t.kana }}</rt>
+                        </ruby>
+                      </template>
+                      <template v-else>{{ stmt.japanese }}</template>
+                    </div>
+                    <div v-if="!isSingleKana" class="study-zh">{{ stmt.chinese }}</div>
                   </div>
-                  <div v-if="!isSingleKana" class="study-zh">{{ stmt.chinese }}</div>
+                  <span v-if="isVocab && cardFor(stmt)" class="study-expand-hint" aria-hidden="true">
+                    {{ expandedId === stmt.id ? "单词卡 ▲" : "单词卡 ▼" }}
+                  </span>
+                </div>
+                <div
+                  v-if="isVocab && expandedId === stmt.id && expandedCard"
+                  class="study-word-panel"
+                >
+                  <JpWordFunctionalCard
+                    :card="expandedCard"
+                    layout="inline"
+                    :playing="speakingId === expandedCard.id"
+                    :accents="pitchAccentsFor(expandedCard)"
+                    @speak="speakCard"
+                    @details="openDetail"
+                  />
                 </div>
               </div>
             </div>
@@ -55,13 +85,28 @@
         </template>
       </div>
     </main>
+
+    <JpWordDetailDialog
+      v-if="detailCard"
+      :card="detailCard"
+      :examples="detailExamples"
+      :source="examplesSource"
+      :playing="speakingId === detailCard.id"
+      :playing-example-id="speakingExampleId"
+      :accents="pitchAccentsFor(detailCard)"
+      @close="closeDetail"
+      @speak="speakCard"
+      @speak-example="speakExample"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
+import JpWordFunctionalCard from "~/components/jp/JpWordFunctionalCard.vue";
+import JpWordDetailDialog from "~/components/jp/JpWordDetailDialog.vue";
 import {
   fetchCoursePacks,
   fetchCourse,
@@ -72,7 +117,21 @@ import {
   isVocabPack,
 } from "~/composables/jp/useJpCourses";
 import { isSingleKanaCourseId } from "~/composables/jp/useJpRomaji";
-import { preloadJapaneseInOrder, preloadProgress } from "~/composables/jp/useJpSound";
+import { preloadJapaneseInOrder, preloadProgress, speakJapanese, speakJapaneseWord } from "~/composables/jp/useJpSound";
+import { fetchDataJson } from "~/composables/jp/useJpData";
+import { lookupPitchAccents, type PitchAccentFile } from "~/utils/jpPitchAccent";
+import {
+  buildDictWordCards,
+  cleanWordSurface,
+  normalizeDictText,
+  wordCardId,
+  type DictLevel,
+  type DictWordCard,
+  type DictWordExample,
+  type DictWordExampleFile,
+  type DictWordExampleSource,
+  type DictWordRow,
+} from "~/utils/jpWordCards";
 import { speechTextForStatement } from "~/utils/jpTtsText";
 import type { JpStatement } from "~/types/jp";
 
@@ -114,6 +173,141 @@ const practiceCount = computed(() =>
     isVocabPack(coursePackId.value) ? 1 : undefined,
   ),
 );
+
+// ===== 单词课（jp-gaokao / jp-n5..jp-n1）：点击词条 → 原位展开单词卡（2026-12-26） =====
+const isVocab = computed(() => isVocabPack(coursePackId.value));
+const dictLevels = ref<DictLevel[]>([]);
+const dictLoaded = ref(false);
+const dictLoading = ref(false);
+const cardsById = ref<Map<string, DictWordCard>>(new Map());
+const examplesByCard = ref<Record<string, DictWordExampleFile["examples"][string]>>({});
+const examplesSource = ref<DictWordExampleSource | null>(null);
+const pitchAccentFile = ref<PitchAccentFile | null>(null);
+const expandedId = ref<string | null>(null);
+const detailId = ref<string | null>(null);
+const speakingId = ref("");
+const speakingExampleId = ref<number | null>(null);
+const runtimeConfig = useRuntimeConfig();
+const wordTtsUrl = String(runtimeConfig.public.wordTtsUrl || "");
+
+/** 词条 → 词卡 id（和 jpWordCards.buildDictWordCards 用同一套清洗/归一化） */
+function cardIdFor(stmt: JpStatement): string {
+  const surface = cleanWordSurface(stmt.japanese);
+  const reading = normalizeDictText(stmt.kana) || surface;
+  return wordCardId(surface, reading);
+}
+
+function cardFor(stmt: JpStatement): DictWordCard | null {
+  return cardsById.value.get(cardIdFor(stmt)) || null;
+}
+
+const expandedCard = computed<DictWordCard | null>(() => {
+  const stmt = uniqueStatements.value.find((s) => s.id === expandedId.value);
+  return stmt ? cardFor(stmt) : null;
+});
+
+/** 词典数据懒加载：点开第一张单词卡时才拉（words.json ~4.7MB，别拖慢学习页首屏） */
+async function loadDictOnce(): Promise<void> {
+  if (dictLoaded.value || dictLoading.value) return;
+  dictLoading.value = true;
+  try {
+    const [wordsData, examplesData, accentsData] = await Promise.all([
+      fetchDataJson<{ levels?: DictLevel[]; words?: DictWordRow[] }>("dict/words.json"),
+      fetchDataJson<DictWordExampleFile>("dict/word-examples.json").catch(() => null),
+      fetchDataJson<PitchAccentFile>("dict/word-accents.json").catch(() => null),
+    ]);
+    dictLevels.value = wordsData.levels || [];
+    const cards = buildDictWordCards(wordsData.words || [], dictLevels.value);
+    const map = new Map<string, DictWordCard>();
+    for (const card of cards) map.set(card.id, card);
+    cardsById.value = map;
+    examplesByCard.value = examplesData?.examples || {};
+    examplesSource.value = examplesData?.source || null;
+    pitchAccentFile.value = accentsData || null;
+    dictLoaded.value = true;
+  } catch (err) {
+    console.warn("加载词库数据失败（学习页单词卡暂不可用）：", err);
+  } finally {
+    dictLoading.value = false;
+  }
+}
+
+async function onStudyCardClick(stmt: JpStatement): Promise<void> {
+  if (!isVocab.value) return;
+  if (!dictLoaded.value) await loadDictOnce();
+  if (!cardsById.value.has(cardIdFor(stmt))) return; // 没有对应词卡就不展开
+  expandedId.value = expandedId.value === stmt.id ? null : stmt.id;
+}
+
+function openDetail(card: DictWordCard): void {
+  speakingExampleId.value = null;
+  detailId.value = card.id;
+}
+
+function closeDetail(): void {
+  detailId.value = null;
+}
+
+const detailCard = computed(() =>
+  detailId.value ? cardsById.value.get(detailId.value) || null : null,
+);
+const detailExamples = computed(() =>
+  detailCard.value ? examplesByCard.value[detailCard.value.id] || [] : [],
+);
+
+function pitchAccentsFor(card: DictWordCard): number[] {
+  return lookupPitchAccents(pitchAccentFile.value, card.surface, card.reading);
+}
+
+let speakingTimer: ReturnType<typeof setTimeout> | null = null;
+function clearSpeakingTimer(): void {
+  if (speakingTimer) {
+    clearTimeout(speakingTimer);
+    speakingTimer = null;
+  }
+}
+
+async function speakCard(card: DictWordCard): Promise<void> {
+  clearSpeakingTimer();
+  speakingExampleId.value = null;
+  speakingId.value = card.id;
+  try {
+    const accents = pitchAccentsFor(card);
+    await speakJapaneseWord(card.audioText || card.reading, {
+      accent: accents[0],
+      baseUrl: wordTtsUrl,
+      surface: card.surface,
+    });
+  } catch (err) {
+    console.warn("播放单词发音失败：", err);
+  }
+  if (speakingId.value !== card.id) return;
+  speakingTimer = setTimeout(() => {
+    if (speakingId.value === card.id) speakingId.value = "";
+    speakingTimer = null;
+  }, 600);
+}
+
+async function speakExample(example: DictWordExample): Promise<void> {
+  const exampleId = example.jaId;
+  clearSpeakingTimer();
+  speakingId.value = "";
+  speakingExampleId.value = exampleId;
+  try {
+    await speakJapanese(example.japanese);
+  } catch (err) {
+    console.warn("播放例句发音失败：", err);
+  }
+  if (speakingExampleId.value !== exampleId) return;
+  speakingTimer = setTimeout(() => {
+    if (speakingExampleId.value === exampleId) speakingExampleId.value = null;
+    speakingTimer = null;
+  }, 600);
+}
+
+onBeforeUnmount(() => {
+  clearSpeakingTimer();
+});
 
 onMounted(async () => {
   const packId = coursePackId.value;
@@ -407,4 +601,37 @@ const preloadText = computed(() => {
     font-size: 14px;
   }
 }
+
+/* ===== 单词课：点击词条原位展开单词卡（2026-12-26） ===== */
+.study-entry {
+  display: flex;
+  flex-direction: column;
+}
+.study-card--clickable {
+  cursor: pointer;
+}
+.study-card--clickable:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+.study-card--open {
+  border-color: #7dd3fc;
+  box-shadow: 0 6px 20px rgba(125, 211, 252, 0.25);
+}
+.study-expand-hint {
+  flex-shrink: 0;
+  align-self: center;
+  font-size: 12px;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+.study-word-panel {
+  margin-top: -2px;
+  padding: 14px 16px 18px;
+  background: #f8fcff;
+  border: 1px solid #d7efff;
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+}
+
 </style>

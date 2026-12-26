@@ -63,6 +63,7 @@ const ROUTES = [
   "/terms/",
   "/jp-game/jp-growing/jp-grow-01",
   "/jp-study/jp-growing/jp-grow-01",
+    "/jp-study/jp-n5/jp-n5-01",
 ];
 
 /**
