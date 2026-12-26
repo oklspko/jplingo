@@ -21,12 +21,12 @@
       "id": "02",
       "chinese": "……末，……尾",
       "japanese": "〜末",
-      "kana": "〜末",
-      "romaji": "~末",
+      "kana": "〜まつ",
+      "romaji": "~matsu",
       "tokens": [
         {
           "text": "〜末",
-          "kana": "〜末"
+          "kana": "〜まつ"
         }
       ]
     },
@@ -34,12 +34,12 @@
       "id": "03",
       "chinese": "小……；稍微……",
       "japanese": "小〜",
-      "kana": "こ〜",
-      "romaji": "ko~",
+      "kana": "しょう〜",
+      "romaji": "shou~",
       "tokens": [
         {
           "text": "小〜",
-          "kana": "こ〜"
+          "kana": "しょう〜"
         }
       ]
     },
@@ -60,12 +60,12 @@
       "id": "05",
       "chinese": "……层楼",
       "japanese": "〜建て",
-      "kana": "〜建て",
-      "romaji": "~建te",
+      "kana": "〜だて",
+      "romaji": "~date",
       "tokens": [
         {
           "text": "〜建て",
-          "kana": "〜建て"
+          "kana": "〜だて"
         }
       ]
     },
@@ -73,12 +73,12 @@
       "id": "06",
       "chinese": "（表示房屋）……所，……栋",
       "japanese": "〜軒",
-      "kana": "〜軒",
-      "romaji": "~軒",
+      "kana": "〜けん",
+      "romaji": "~ken",
       "tokens": [
         {
           "text": "〜軒",
-          "kana": "〜軒"
+          "kana": "〜けん"
         }
       ]
     },
@@ -86,12 +86,12 @@
       "id": "07",
       "chinese": "（表示产地）……制造",
       "japanese": "〜製",
-      "kana": "〜製",
-      "romaji": "~製",
+      "kana": "〜せい",
+      "romaji": "~sei",
       "tokens": [
         {
           "text": "〜製",
-          "kana": "〜製"
+          "kana": "〜せい"
         }
       ]
     },
@@ -99,12 +99,12 @@
       "id": "08",
       "chinese": "……费；……时代；表示年龄范围",
       "japanese": "〜代",
-      "kana": "〜代",
-      "romaji": "~代",
+      "kana": "〜だい",
+      "romaji": "~dai",
       "tokens": [
         {
           "text": "〜代",
-          "kana": "〜代"
+          "kana": "〜だい"
         }
       ]
     },
@@ -125,12 +125,12 @@
       "id": "10",
       "chinese": "（牛、马等）……头，匹；（昆虫）……只",
       "japanese": "〜頭",
-      "kana": "〜頭",
-      "romaji": "~頭",
+      "kana": "〜とう",
+      "romaji": "~tou",
       "tokens": [
         {
           "text": "〜頭",
-          "kana": "〜頭"
+          "kana": "〜とう"
         }
       ]
     },
@@ -307,12 +307,12 @@
       "id": "24",
       "chinese": "……种（方法、种类等）",
       "japanese": "〜通り",
-      "kana": "〜通り",
-      "romaji": "~通ri",
+      "kana": "〜とおり",
+      "romaji": "~toori",
       "tokens": [
         {
           "text": "〜通り",
-          "kana": "〜通り"
+          "kana": "〜とおり"
         }
       ]
     },
@@ -320,12 +320,12 @@
       "id": "25",
       "chinese": "按照……；程度",
       "japanese": "〜通り",
-      "kana": "〜通り",
-      "romaji": "~通ri",
+      "kana": "〜とおり",
+      "romaji": "~toori",
       "tokens": [
         {
           "text": "〜通り",
-          "kana": "〜通り"
+          "kana": "〜とおり"
         }
       ]
     },
@@ -372,12 +372,12 @@
       "id": "29",
       "chinese": "面向……，以……为对象",
       "japanese": "〜向け",
-      "kana": "〜向け",
-      "romaji": "~向ke",
+      "kana": "〜むけ",
+      "romaji": "~muke",
       "tokens": [
         {
           "text": "〜向け",
-          "kana": "〜向け"
+          "kana": "〜むけ"
         }
       ]
     },
@@ -385,12 +385,12 @@
       "id": "30",
       "chinese": "……寺",
       "japanese": "〜寺",
-      "kana": "〜寺",
-      "romaji": "~寺",
+      "kana": "〜てら",
+      "romaji": "~tera",
       "tokens": [
         {
           "text": "〜寺",
-          "kana": "〜寺"
+          "kana": "〜てら"
         }
       ]
     }

@@ -86,12 +86,12 @@
       "id": "07",
       "chinese": "有点……",
       "japanese": "〜気味",
-      "kana": "〜気味",
-      "romaji": "~気味",
+      "kana": "〜ぎみ",
+      "romaji": "~gimi",
       "tokens": [
         {
           "text": "〜気味",
-          "kana": "〜気味"
+          "kana": "〜ぎみ"
         }
       ]
     },
@@ -99,12 +99,12 @@
       "id": "08",
       "chinese": "……用法，……运用",
       "japanese": "〜遣い",
-      "kana": "〜遣い",
-      "romaji": "~遣i",
+      "kana": "〜づかい",
+      "romaji": "~zukai",
       "tokens": [
         {
           "text": "〜遣い",
-          "kana": "〜遣い"
+          "kana": "〜づかい"
         }
       ]
     },
@@ -112,12 +112,12 @@
       "id": "09",
       "chinese": "……节",
       "japanese": "〜祭",
-      "kana": "〜祭",
-      "romaji": "~祭",
+      "kana": "〜まつり",
+      "romaji": "~matsuri",
       "tokens": [
         {
           "text": "〜祭",
-          "kana": "〜祭"
+          "kana": "〜まつり"
         }
       ]
     },
@@ -164,12 +164,12 @@
       "id": "13",
       "chinese": "……份",
       "japanese": "〜前",
-      "kana": "〜前",
-      "romaji": "~前",
+      "kana": "〜まえ",
+      "romaji": "~mae",
       "tokens": [
         {
           "text": "〜前",
-          "kana": "〜前"
+          "kana": "〜まえ"
         }
       ]
     },
@@ -229,12 +229,12 @@
       "id": "18",
       "chinese": "防……，遮……",
       "japanese": "〜避け",
-      "kana": "〜避け",
-      "romaji": "~避ke",
+      "kana": "〜さけ",
+      "romaji": "~sake",
       "tokens": [
         {
           "text": "〜避け",
-          "kana": "〜避け"
+          "kana": "〜さけ"
         }
       ]
     },
@@ -242,12 +242,12 @@
       "id": "19",
       "chinese": "……状态，……样子",
       "japanese": "〜風",
-      "kana": "〜風",
-      "romaji": "~風",
+      "kana": "〜ふう",
+      "romaji": "~fuu",
       "tokens": [
         {
           "text": "〜風",
-          "kana": "〜風"
+          "kana": "〜ふう"
         }
       ]
     },
@@ -255,12 +255,12 @@
       "id": "20",
       "chinese": "离开……，脱离……",
       "japanese": "〜離れ",
-      "kana": "〜離れ",
-      "romaji": "~離re",
+      "kana": "〜ばなれ",
+      "romaji": "~banare",
       "tokens": [
         {
           "text": "〜離れ",
-          "kana": "〜離れ"
+          "kana": "〜ばなれ"
         }
       ]
     },
@@ -268,12 +268,12 @@
       "id": "21",
       "chinese": "带领……，与……结伴",
       "japanese": "〜連れ",
-      "kana": "〜連れ",
-      "romaji": "~連re",
+      "kana": "〜づれ",
+      "romaji": "~zure",
       "tokens": [
         {
           "text": "〜連れ",
-          "kana": "〜連れ"
+          "kana": "〜づれ"
         }
       ]
     },
@@ -385,12 +385,12 @@
       "id": "30",
       "chinese": "纯；真；正",
       "japanese": "真〜",
-      "kana": "ま〜",
-      "romaji": "ma~",
+      "kana": "しん〜",
+      "romaji": "shin~",
       "tokens": [
         {
           "text": "真〜",
-          "kana": "ま〜"
+          "kana": "しん〜"
         }
       ]
     }

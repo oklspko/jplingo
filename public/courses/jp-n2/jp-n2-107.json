@@ -190,12 +190,12 @@
       "id": "15",
       "chinese": "（计算鸟或兔子的量词）……只",
       "japanese": "〜羽",
-      "kana": "〜羽",
-      "romaji": "~羽",
+      "kana": "〜わ",
+      "romaji": "~wa",
       "tokens": [
         {
           "text": "〜羽",
-          "kana": "〜羽"
+          "kana": "〜わ"
         }
       ]
     },
@@ -203,12 +203,12 @@
       "id": "16",
       "chinese": "带有……；……样子；隶属……",
       "japanese": "〜付き",
-      "kana": "〜付き",
-      "romaji": "~付ki",
+      "kana": "〜つき",
+      "romaji": "~tsuki",
       "tokens": [
         {
           "text": "〜付き",
-          "kana": "〜付き"
+          "kana": "〜つき"
         }
       ]
     },

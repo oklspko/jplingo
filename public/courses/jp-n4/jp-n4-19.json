@@ -47,12 +47,12 @@
       "id": "04",
       "chinese": "……出来；开始……",
       "japanese": "〜出す",
-      "kana": "〜出す",
-      "romaji": "~出su",
+      "kana": "〜だす",
+      "romaji": "~dasu",
       "tokens": [
         {
           "text": "〜出す",
-          "kana": "〜出す"
+          "kana": "〜だす"
         }
       ]
     },

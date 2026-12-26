@@ -21,12 +21,12 @@
       "id": "02",
       "chinese": "超过……；过分……，过度……",
       "japanese": "〜過ぎ",
-      "kana": "〜過ぎ",
-      "romaji": "~過gi",
+      "kana": "〜すぎ",
+      "romaji": "~sugi",
       "tokens": [
         {
           "text": "〜過ぎ",
-          "kana": "〜過ぎ"
+          "kana": "〜すぎ"
         }
       ]
     },
@@ -47,12 +47,12 @@
       "id": "04",
       "chinese": "（人的复数）……们",
       "japanese": "〜達",
-      "kana": "〜達",
-      "romaji": "~達",
+      "kana": "〜たち",
+      "romaji": "~tachi",
       "tokens": [
         {
           "text": "〜達",
-          "kana": "〜達"
+          "kana": "〜たち"
         }
       ]
     },
@@ -60,12 +60,12 @@
       "id": "05",
       "chinese": "（附在表示年月、时间、地点的词语后）整整……，整个……",
       "japanese": "〜中",
-      "kana": "〜中",
-      "romaji": "~中",
+      "kana": "〜じゅう",
+      "romaji": "~juu",
       "tokens": [
         {
           "text": "〜中",
-          "kana": "〜中"
+          "kana": "〜じゅう"
         }
       ]
     },
@@ -73,12 +73,12 @@
       "id": "06",
       "chinese": "……杯；计算船、章鱼、乌贼等的量词",
       "japanese": "〜杯",
-      "kana": "〜杯",
-      "romaji": "~杯",
+      "kana": "〜はい",
+      "romaji": "~hai",
       "tokens": [
         {
           "text": "〜杯",
-          "kana": "〜杯"
+          "kana": "〜はい"
         }
       ]
     },
@@ -86,12 +86,12 @@
       "id": "07",
       "chinese": "第……号，第……个",
       "japanese": "〜番目",
-      "kana": "〜番目",
-      "romaji": "~番目",
+      "kana": "〜ばんめ",
+      "romaji": "~banme",
       "tokens": [
         {
           "text": "〜番目",
-          "kana": "〜番目"
+          "kana": "〜ばんめ"
         }
       ]
     },
@@ -99,12 +99,12 @@
       "id": "08",
       "chinese": "（表达敬意）……先生，……女士",
       "japanese": "〜様",
-      "kana": "〜様",
-      "romaji": "~様",
+      "kana": "〜さま",
+      "romaji": "~sama",
       "tokens": [
         {
           "text": "〜様",
-          "kana": "〜様"
+          "kana": "〜さま"
         }
       ]
     },
@@ -203,12 +203,12 @@
       "id": "16",
       "chinese": "……方法",
       "japanese": "〜方",
-      "kana": "〜方",
-      "romaji": "~方",
+      "kana": "〜かた",
+      "romaji": "~kata",
       "tokens": [
         {
           "text": "〜方",
-          "kana": "〜方"
+          "kana": "〜かた"
         }
       ]
     },
@@ -372,12 +372,12 @@
       "id": "29",
       "chinese": "从事某种买卖的店或人；具有某种性格的人",
       "japanese": "〜屋",
-      "kana": "〜屋",
-      "romaji": "~屋",
+      "kana": "〜や",
+      "romaji": "~ya",
       "tokens": [
         {
           "text": "〜屋",
-          "kana": "〜屋"
+          "kana": "〜や"
         }
       ]
     },
@@ -385,12 +385,12 @@
       "id": "30",
       "chinese": "像……般的；……（上）的；关于",
       "japanese": "〜的",
-      "kana": "〜的",
-      "romaji": "~的",
+      "kana": "〜てき",
+      "romaji": "~teki",
       "tokens": [
         {
           "text": "〜的",
-          "kana": "〜的"
+          "kana": "〜てき"
         }
       ]
     }

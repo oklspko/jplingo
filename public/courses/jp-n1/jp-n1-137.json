@@ -21,12 +21,12 @@
       "id": "02",
       "chinese": "……只，……艘",
       "japanese": "〜隻",
-      "kana": "〜隻",
-      "romaji": "~隻",
+      "kana": "〜せき",
+      "romaji": "~seki",
       "tokens": [
         {
           "text": "〜隻",
-          "kana": "〜隻"
+          "kana": "〜せき"
         }
       ]
     },
@@ -34,12 +34,12 @@
       "id": "03",
       "chinese": "……先生，……女士，……台启",
       "japanese": "〜殿",
-      "kana": "〜殿",
-      "romaji": "~殿",
+      "kana": "〜どの",
+      "romaji": "~dono",
       "tokens": [
         {
           "text": "〜殿",
-          "kana": "〜殿"
+          "kana": "〜どの"
         }
       ]
     },
@@ -177,12 +177,12 @@
       "id": "14",
       "chinese": "古老，陈旧的，以前的",
       "japanese": "古〜",
-      "kana": "ふる〜",
-      "romaji": "furu~",
+      "kana": "こ〜",
+      "romaji": "ko~",
       "tokens": [
         {
           "text": "古〜",
-          "kana": "ふる〜"
+          "kana": "こ〜"
         }
       ]
     },
@@ -320,12 +320,12 @@
       "id": "25",
       "chinese": "隔着……；某一期间一直……",
       "japanese": "〜越し",
-      "kana": "〜越し",
-      "romaji": "~越shi",
+      "kana": "〜ごし",
+      "romaji": "~goshi",
       "tokens": [
         {
           "text": "〜越し",
-          "kana": "〜越し"
+          "kana": "〜ごし"
         }
       ]
     },

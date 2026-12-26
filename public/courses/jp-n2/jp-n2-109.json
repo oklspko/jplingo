@@ -177,12 +177,12 @@
       "id": "14",
       "chinese": "寄给……，发给……",
       "japanese": "〜宛て",
-      "kana": "〜宛て",
-      "romaji": "~宛te",
+      "kana": "〜あて",
+      "romaji": "~ate",
       "tokens": [
         {
           "text": "〜宛て",
-          "kana": "〜宛て"
+          "kana": "〜あて"
         }
       ]
     },
@@ -255,12 +255,12 @@
       "id": "20",
       "chinese": "……界",
       "japanese": "〜界",
-      "kana": "〜界",
-      "romaji": "~界",
+      "kana": "〜かい",
+      "romaji": "~kai",
       "tokens": [
         {
           "text": "〜界",
-          "kana": "〜界"
+          "kana": "〜かい"
         }
       ]
     },
@@ -385,12 +385,12 @@
       "id": "30",
       "chinese": "根据，视……而定；听其自然，任其发展；一结束就立刻……",
       "japanese": "〜次第",
-      "kana": "〜次第",
-      "romaji": "~次第",
+      "kana": "〜しだい",
+      "romaji": "~shidai",
       "tokens": [
         {
           "text": "〜次第",
-          "kana": "〜次第"
+          "kana": "〜しだい"
         }
       ]
     }

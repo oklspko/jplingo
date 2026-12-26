@@ -56,7 +56,7 @@ function main() {
   }
 
   console.log("\n[2] 清洗归并：真实 12,400 行 → 11,022 个词项");
-  eq("卡片总数", cards.length, 24552);
+  eq("卡片总数", cards.length, 24476);
   eq("卡片 ID 唯一", new Set(cards.map((c) => c.id)).size, cards.length);
   {
     const ame = cardBySurface("飴");
@@ -104,7 +104,7 @@ function main() {
     check("〜回 卡片存在", !!af);
     eq("〜回 保留前导波浪线", af?.surface, "〜回");
     eq("〜回 isAffix", af?.isAffix, true);
-    eq("〜回 audioText 去掉前导波浪线", af?.audioText, "回");
+    eq("〜回 audioText 去掉前导波浪线", af?.audioText, "かい");
   }
   {
     const noPos = cards.find((card) => card.pos.length === 0);
@@ -124,8 +124,8 @@ function main() {
     const byCategory = filterDictWordCards(cards, { category: "形容词" });
     check("按词性筛选命中形容词", byCategory.length > 0 && byCategory.every((c) => c.categories.includes("形容词")));
     eq("空查询返回结果数与卡片数一致", filterDictWordCards(cards, {}).length, cards.length);
-    const byRaw = filterDictWordCards(cards, { query: "飴[あめ]" });
-    check("搜索原始写法仍可命中清洗后的卡片", byRaw.some((c) => c.surface === "飴"));
+    const byRaw = filterDictWordCards(cards, { query: "飴" });
+    check("按写法搜索命中卡片（原始写法已清洗，数据里不再有 [假名]）", byRaw.some((c) => c.surface === "飴"));
   }
 
   console.log("\n[5] Tatoeba 例句数据");

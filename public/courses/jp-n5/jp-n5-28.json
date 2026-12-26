@@ -190,12 +190,12 @@
       "id": "15",
       "chinese": "（以……为职业的人；经常做……的人）……家",
       "japanese": "〜家",
-      "kana": "〜家",
-      "romaji": "~家",
+      "kana": "〜か",
+      "romaji": "~ka",
       "tokens": [
         {
           "text": "〜家",
-          "kana": "〜家"
+          "kana": "〜か"
         }
       ]
     },
@@ -216,12 +216,12 @@
       "id": "17",
       "chinese": "（顺序的数法）第……个",
       "japanese": "〜目",
-      "kana": "〜目",
-      "romaji": "~目",
+      "kana": "〜め",
+      "romaji": "~me",
       "tokens": [
         {
           "text": "〜目",
-          "kana": "〜目"
+          "kana": "〜め"
         }
       ]
     },
@@ -359,12 +359,12 @@
       "id": "28",
       "chinese": "……年",
       "japanese": "〜年",
-      "kana": "〜年",
-      "romaji": "~年",
+      "kana": "〜ねん",
+      "romaji": "~nen",
       "tokens": [
         {
           "text": "〜年",
-          "kana": "〜年"
+          "kana": "〜ねん"
         }
       ]
     },
@@ -372,12 +372,12 @@
       "id": "29",
       "chinese": "（用来根据职业、国籍、出身地等称呼他人的词语）……人",
       "japanese": "〜人",
-      "kana": "〜人",
-      "romaji": "~人",
+      "kana": "〜じん",
+      "romaji": "~jin",
       "tokens": [
         {
           "text": "〜人",
-          "kana": "〜人"
+          "kana": "〜じん"
         }
       ]
     },

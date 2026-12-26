@@ -1,7 +1,7 @@
 {
-  "version": "sha256:ddbe9fdf0ec5924a458664bf2aa62cdc",
+  "version": "sha256:340b1ca3f857c58636a247d49d3da0fa",
   "base": "https://www.jplingo.cn",
-  "bytes": 16063347,
+  "bytes": 16062411,
   "files": [
     {
       "path": "courses/course-pack.json",
@@ -715,8 +715,8 @@
     },
     {
       "path": "courses/jp-n1/jp-n1-137.json",
-      "size": 8397,
-      "sha256": "0ed58e883512c0e5971b848b34833956398b11c74aa5bcdf82851644cd90baf0"
+      "size": 8402,
+      "sha256": "b66fa1e7d4677b8cf72109431ad93dbb8dceac6430794737573e298432fb7854"
     },
     {
       "path": "courses/jp-n1/jp-n1-138.json",
@@ -1090,8 +1090,8 @@
     },
     {
       "path": "courses/jp-n1/jp-n1-87.json",
-      "size": 8589,
-      "sha256": "697f89804a737c5aec6c35dfdc0f20e7e5eeb2310b6a11fc2537b27c73e1e617"
+      "size": 8611,
+      "sha256": "c58d9f442b381f3b933359d6681a48378a34d779867ddf74a7895441c235c47f"
     },
     {
       "path": "courses/jp-n1/jp-n1-88.json",
@@ -1245,18 +1245,18 @@
     },
     {
       "path": "courses/jp-n2/jp-n2-107.json",
-      "size": 8466,
-      "sha256": "d810e857cbd2ef54f288f5b8801775d08d13dda520ea850950865bbc4e3b1b54"
+      "size": 8465,
+      "sha256": "c237dcc66bb24b010de680c5a2cd439e652d615438e8b22e27bad17c38b888d9"
     },
     {
       "path": "courses/jp-n2/jp-n2-108.json",
-      "size": 8417,
-      "sha256": "34b8038863f2d9c9f458cc361b873eff02e2d68ba29571527d01ee605a9c8578"
+      "size": 8463,
+      "sha256": "cc3912bc5b9c72e74f1b36b8ddbbeda16fb893ef24ce2e060c754dc2483805b5"
     },
     {
       "path": "courses/jp-n2/jp-n2-109.json",
-      "size": 8599,
-      "sha256": "407bcbf0986e57958c1fa79f99aa3da70a800f288b672d1948ace1d207bef01b"
+      "size": 8609,
+      "sha256": "2e20237e8897a835833ea71c46cc971aa93ce6b262f56450e95ba5714329e485"
     },
     {
       "path": "courses/jp-n2/jp-n2-11.json",
@@ -1955,8 +1955,8 @@
     },
     {
       "path": "courses/jp-n3/jp-n3-49.json",
-      "size": 8116,
-      "sha256": "eb4a3bfb0e8ba618a7d8df627ba6f2a6dbd53a0b2d057eec7216966df7744085"
+      "size": 8114,
+      "sha256": "c587b0924af589e9ebdd1ac49e2ee01859337cf4768f0a4be2537706febf5917"
     },
     {
       "path": "courses/jp-n3/jp-n3-50.json",
@@ -2010,18 +2010,18 @@
     },
     {
       "path": "courses/jp-n3/jp-n3-60.json",
-      "size": 8138,
-      "sha256": "38dbaae609c47f69b085d264ceda74d455f2bc7fa5b5dcde471874e8031d4639"
+      "size": 8201,
+      "sha256": "7c316fea95fc7387aeb7de30a55683cae4f1401b13badb4e7d426311c527faaa"
     },
     {
       "path": "courses/jp-n3/jp-n3-61.json",
-      "size": 8075,
-      "sha256": "d86165ccdd1e9440f5c84202b47d02616775ea692f13d2e1d1547dc70ff23a54"
+      "size": 8134,
+      "sha256": "4ff91b663a5cf21d7800015205f5b3c86b78c6c830b4b0f95957501bd59412ff"
     },
     {
       "path": "courses/jp-n3/jp-n3-62.json",
-      "size": 7080,
-      "sha256": "2ef9c261ee758bed1ea00cd292de9a0b96aef30a4d3fb94a92a4c0e52c9a75f3"
+      "size": 7105,
+      "sha256": "04a80edf458a07129db67053d552d64f6508ec475e66f264e41bcd6f6130c532"
     },
     {
       "path": "courses/jp-n4/course-pack.json",
@@ -2120,8 +2120,8 @@
     },
     {
       "path": "courses/jp-n4/jp-n4-19.json",
-      "size": 8103,
-      "sha256": "2bfe7f60d7b0071b83e2f88c1b135d8aa064f943366c4b45373388b5f957fb4f"
+      "size": 8102,
+      "sha256": "6c53a8d5c15733bb6b33ac5ef8e07be3fb3c13b1cf7999aacb5973efca84f593"
     },
     {
       "path": "courses/jp-n4/jp-n4-20.json",
@@ -2160,13 +2160,13 @@
     },
     {
       "path": "courses/jp-n4/jp-n4-27.json",
-      "size": 8222,
-      "sha256": "7551090ca119c22c237fe160b3036a5a363f6f17cf39b388b8913a9c940b5e01"
+      "size": 8272,
+      "sha256": "ca33df3c488ea8a8e6378931678e9303fe19e8aae089a297eefc17942b88575e"
     },
     {
       "path": "courses/jp-n4/jp-n4-28.json",
-      "size": 2790,
-      "sha256": "430e93f551e116a5ba1a6fd2ec10dc487daad91e8f4d223179f3692b2d6b923b"
+      "size": 2804,
+      "sha256": "202c01896183fd8e459144ea893b5c2bf39fbe7fe22214bc5a6c68636f5b9e27"
     },
     {
       "path": "courses/jp-n5/course-pack.json",
@@ -2175,8 +2175,8 @@
     },
     {
       "path": "courses/jp-n5/jp-n5-01.json",
-      "size": 8261,
-      "sha256": "a94466725d883084420497f2695eee55730e4d8329e5add847a98977dfeb7ff2"
+      "size": 8274,
+      "sha256": "87790e32dc10fd5e12b18af4ab851735e506a7da27b050eef7f0ffd579093e15"
     },
     {
       "path": "courses/jp-n5/jp-n5-02.json",
@@ -2250,8 +2250,8 @@
     },
     {
       "path": "courses/jp-n5/jp-n5-16.json",
-      "size": 7542,
-      "sha256": "0e715e932f925d25838158cb44b209aea226c6add1506561ebb1bdf4b58d55ee"
+      "size": 7550,
+      "sha256": "6e83336a6bb8c70a047a21350cb5f49219f57a313e8790f6dd1b2b60bb9e5d8f"
     },
     {
       "path": "courses/jp-n5/jp-n5-17.json",
@@ -2305,13 +2305,13 @@
     },
     {
       "path": "courses/jp-n5/jp-n5-27.json",
-      "size": 8333,
-      "sha256": "aabf2a90eb25ce0aadfc8f726518ea872683fb78c88034690bb443d843eac7e8"
+      "size": 8391,
+      "sha256": "7cfe900d3be95ff93d8d62dd844437cbc5cf17479e6e1c5cbceb093957f5caaf"
     },
     {
       "path": "courses/jp-n5/jp-n5-28.json",
-      "size": 8101,
-      "sha256": "c6710dd01ef6de7e43479cca345f9f0e13fcd2e9e26fa4e014d2177c8a4e2b21"
+      "size": 8111,
+      "sha256": "94bfb0a0aba8139511c42a3a58f0341ad3a63ad721f338683618f8f7d2e89caa"
     },
     {
       "path": "courses/jp-n5/jp-n5-29.json",
@@ -2400,8 +2400,8 @@
     },
     {
       "path": "dict/word-accents.json",
-      "size": 1125226,
-      "sha256": "bde8113bf8d8e4d4e188f0aecd3f8fad5b9bec224d8477f0ac31071ba93e565a"
+      "size": 1125137,
+      "sha256": "0c721799481b9f618ab04a278fd714a4dccbaf19d4727e53106eccac5720f76c"
     },
     {
       "path": "dict/word-examples.json",
@@ -2410,8 +2410,8 @@
     },
     {
       "path": "dict/words.json",
-      "size": 4944921,
-      "sha256": "19257de75ba86e8dda7fc0f3a54b4b3d44a2d8bcfc9c4f5c3e2349c84a1de194"
+      "size": 4943695,
+      "sha256": "0fff5371dbbbee366c4ca4d3e337e39997c0224caff9b58f7a6e8cc661e61669"
     }
   ]
 }

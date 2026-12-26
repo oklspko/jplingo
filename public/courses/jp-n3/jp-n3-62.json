@@ -8,12 +8,12 @@
       "id": "01",
       "chinese": "等级；……做法，……流派",
       "japanese": "〜流",
-      "kana": "〜流",
-      "romaji": "~流",
+      "kana": "〜りゅう",
+      "romaji": "~ryuu",
       "tokens": [
         {
           "text": "〜流",
-          "kana": "〜流"
+          "kana": "〜りゅう"
         }
       ]
     },
@@ -73,12 +73,12 @@
       "id": "06",
       "chinese": "随便，自由",
       "japanese": "〜放題",
-      "kana": "〜放題",
-      "romaji": "~放題",
+      "kana": "〜ほうだい",
+      "romaji": "~houdai",
       "tokens": [
         {
           "text": "〜放題",
-          "kana": "〜放題"
+          "kana": "〜ほうだい"
         }
       ]
     },
@@ -151,12 +151,12 @@
       "id": "12",
       "chinese": "具有特别资格的人",
       "japanese": "〜士",
-      "kana": "〜士",
-      "romaji": "~士",
+      "kana": "〜し",
+      "romaji": "~shi",
       "tokens": [
         {
           "text": "〜士",
-          "kana": "〜士"
+          "kana": "〜し"
         }
       ]
     },

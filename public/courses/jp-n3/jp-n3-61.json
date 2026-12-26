@@ -8,12 +8,12 @@
       "id": "01",
       "chinese": "……所",
       "japanese": "〜所",
-      "kana": "〜所",
-      "romaji": "~所",
+      "kana": "〜しょ",
+      "romaji": "~sho",
       "tokens": [
         {
           "text": "〜所",
-          "kana": "〜所"
+          "kana": "〜しょ"
         }
       ]
     },
@@ -21,12 +21,12 @@
       "id": "02",
       "chinese": "……书，……单据",
       "japanese": "〜書",
-      "kana": "〜書",
-      "romaji": "~書",
+      "kana": "〜しょ",
+      "romaji": "~sho",
       "tokens": [
         {
           "text": "〜書",
-          "kana": "〜書"
+          "kana": "〜しょ"
         }
       ]
     },
@@ -60,12 +60,12 @@
       "id": "05",
       "chinese": "……双",
       "japanese": "〜足",
-      "kana": "〜足",
-      "romaji": "~足",
+      "kana": "〜そく",
+      "romaji": "~soku",
       "tokens": [
         {
           "text": "〜足",
-          "kana": "〜足"
+          "kana": "〜そく"
         }
       ]
     },
@@ -73,12 +73,12 @@
       "id": "06",
       "chinese": "（书信或文件等）……封，……份",
       "japanese": "〜通",
-      "kana": "〜通",
-      "romaji": "~通",
+      "kana": "〜つう",
+      "romaji": "~tsuu",
       "tokens": [
         {
           "text": "〜通",
-          "kana": "〜通"
+          "kana": "〜つう"
         }
       ]
     },
@@ -86,12 +86,12 @@
       "id": "07",
       "chinese": "……宿",
       "japanese": "〜泊",
-      "kana": "〜泊",
-      "romaji": "~泊",
+      "kana": "〜はく",
+      "romaji": "~haku",
       "tokens": [
         {
           "text": "〜泊",
-          "kana": "〜泊"
+          "kana": "〜はく"
         }
       ]
     },
@@ -112,12 +112,12 @@
       "id": "09",
       "chinese": "……费；……材料",
       "japanese": "〜料",
-      "kana": "〜料",
-      "romaji": "~料",
+      "kana": "〜りょう",
+      "romaji": "~ryou",
       "tokens": [
         {
           "text": "〜料",
-          "kana": "〜料"
+          "kana": "〜りょう"
         }
       ]
     },
@@ -385,12 +385,12 @@
       "id": "30",
       "chinese": "……本子，……簿",
       "japanese": "〜帳",
-      "kana": "〜帳",
-      "romaji": "~帳",
+      "kana": "〜ちょう",
+      "romaji": "~chou",
       "tokens": [
         {
           "text": "〜帳",
-          "kana": "〜帳"
+          "kana": "〜ちょう"
         }
       ]
     }

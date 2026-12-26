@@ -34,12 +34,12 @@
       "id": "03",
       "chinese": "……回，次",
       "japanese": "〜回",
-      "kana": "〜回",
-      "romaji": "~回",
+      "kana": "〜かい",
+      "romaji": "~kai",
       "tokens": [
         {
           "text": "〜回",
-          "kana": "〜回"
+          "kana": "〜かい"
         }
       ]
     },
@@ -47,12 +47,12 @@
       "id": "04",
       "chinese": "大概……，……左右；时期",
       "japanese": "〜頃",
-      "kana": "〜頃",
-      "romaji": "~頃",
+      "kana": "〜ころ",
+      "romaji": "~koro",
       "tokens": [
         {
           "text": "〜頃",
-          "kana": "〜頃"
+          "kana": "〜ころ"
         }
       ]
     },

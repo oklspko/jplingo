@@ -8,12 +8,12 @@
       "id": "01",
       "chinese": "……个月",
       "japanese": "〜か月",
-      "kana": "〜か月",
-      "romaji": "~ka月",
+      "kana": "〜かげつ",
+      "romaji": "~kagetsu",
       "tokens": [
         {
           "text": "〜か月",
-          "kana": "〜か月"
+          "kana": "〜かげつ"
         }
       ]
     },
@@ -47,12 +47,12 @@
       "id": "04",
       "chinese": "……层，……楼",
       "japanese": "〜階",
-      "kana": "〜階",
-      "romaji": "~階",
+      "kana": "〜かい",
+      "romaji": "~kai",
       "tokens": [
         {
           "text": "〜階",
-          "kana": "〜階"
+          "kana": "〜かい"
         }
       ]
     },
@@ -60,12 +60,12 @@
       "id": "05",
       "chinese": "（用于同辈或下级男性姓名后）小……",
       "japanese": "〜君",
-      "kana": "〜君",
-      "romaji": "~君",
+      "kana": "〜くん",
+      "romaji": "~kun",
       "tokens": [
         {
           "text": "〜君",
-          "kana": "〜君"
+          "kana": "〜くん"
         }
       ]
     },
@@ -73,12 +73,12 @@
       "id": "06",
       "chinese": "（用于数小而圆的物体）……个",
       "japanese": "〜個",
-      "kana": "〜個",
-      "romaji": "~個",
+      "kana": "〜こ",
+      "romaji": "~ko",
       "tokens": [
         {
           "text": "〜個",
-          "kana": "〜個"
+          "kana": "〜こ"
         }
       ]
     },
@@ -86,12 +86,12 @@
       "id": "07",
       "chinese": "（用来数笔记本，书本等）……册，……本",
       "japanese": "〜冊",
-      "kana": "〜冊",
-      "romaji": "~冊",
+      "kana": "〜さつ",
+      "romaji": "~satsu",
       "tokens": [
         {
           "text": "〜冊",
-          "kana": "〜冊"
+          "kana": "〜さつ"
         }
       ]
     },
@@ -112,12 +112,12 @@
       "id": "09",
       "chinese": "（量词）……个人；（那个人所固有的性格、能力和经历）……人",
       "japanese": "〜人",
-      "kana": "〜人",
-      "romaji": "~人",
+      "kana": "〜にん",
+      "romaji": "~nin",
       "tokens": [
         {
           "text": "〜人",
-          "kana": "〜人"
+          "kana": "〜にん"
         }
       ]
     },
@@ -138,12 +138,12 @@
       "id": "11",
       "chinese": "（表达顺序或序号）……号",
       "japanese": "〜番",
-      "kana": "〜番",
-      "romaji": "~番",
+      "kana": "〜ばん",
+      "romaji": "~ban",
       "tokens": [
         {
           "text": "〜番",
-          "kana": "〜番"
+          "kana": "〜ばん"
         }
       ]
     },
@@ -151,12 +151,12 @@
       "id": "12",
       "chinese": "（猫、狗、鸟、鱼、虫等小动物）……只，……条",
       "japanese": "〜匹",
-      "kana": "〜匹",
-      "romaji": "~匹",
+      "kana": "〜ひき",
+      "romaji": "~hiki",
       "tokens": [
         {
           "text": "〜匹",
-          "kana": "〜匹"
+          "kana": "〜ひき"
         }
       ]
     },
@@ -164,12 +164,12 @@
       "id": "13",
       "chinese": "（细长物的）……支，把，瓶",
       "japanese": "〜本",
-      "kana": "〜本",
-      "romaji": "~本",
+      "kana": "〜ほん",
+      "romaji": "~hon",
       "tokens": [
         {
           "text": "〜本",
-          "kana": "〜本"
+          "kana": "〜ほん"
         }
       ]
     },
@@ -177,12 +177,12 @@
       "id": "14",
       "chinese": "（纸、板、货币、盘子等薄而扁平的东西）……张，……枚",
       "japanese": "〜枚",
-      "kana": "〜枚",
-      "romaji": "~枚",
+      "kana": "〜まい",
+      "romaji": "~mai",
       "tokens": [
         {
           "text": "〜枚",
-          "kana": "〜枚"
+          "kana": "〜まい"
         }
       ]
     },
