@@ -3,12 +3,14 @@
 r"""
 jplingo 单词高低音 TTS 服务（第二期）
 
-GET /tts/word?reading=はし&accent=2[&v=1]  →  audio/wav（44.1kHz mono）
+GET /tts/word?reading=はし&accent=2[&v=2]  →  audio/wav（44.1kHz mono）
 GET /healthz                              →  JSON 状态
 
 做什么：
   1. 用与 jplingo APK 相同的 Supertonic-3 int8 模型合成单词（sherpa-onnx）；
-  2. 用 WORLD 声码器只改 F0（保留音色、音长、拍内原始起伏）：
+  2. 最小干预：先检查原始合成音频的每拍 F0；如果字典要求的高/低分组
+     已经明显成立（高拍全部高于低拍且相对差 ≥5%），直接返回原音、不经过 WORLD。
+     否则用 WORLD 声码器只改 F0（保留音色、音长、拍内原始起伏）：
        高音（一声）≈ 1.30× 基准 F0 高平微拱
        低音（三声）≈ 0.72–0.88× 基准 F0 轻降
      （与 D:\my-project\tts-samples\pitch-test-tone-natural 试听版同一算法）
@@ -46,8 +48,9 @@ except Exception as exc:  # 启动时缺依赖给出明确提示
     print(f"[word-tts] 缺少依赖：{exc}（pip install -r requirements.txt）", file=sys.stderr)
     raise
 
-ALGO_VERSION = "natural-v1"
+ALGO_VERSION = "minimal-v2"
 FRAME_MS = 5.0
+NATURAL_ACCENT_MIN_GAP = 0.05
 SMALL = set("ぁぃぅぇぉゃゅょゎゕゖァィゥェォャュョヮヵヶ")
 READING_RE = re.compile(r"^[ぁ-ゖァ-ヺー]+$")
 MODEL_FILES = [
@@ -96,13 +99,10 @@ def contour(high: bool, phase: float, decl: float) -> float:
     return r * d
 
 
-def adjust_pitch(samples: np.ndarray, sr: int, reading: str, accent: int) -> np.ndarray:
-    """用 WORLD 只改 F0：保留每拍内部的原始 F0 起伏，把整拍平移到目标高/低档位。"""
+def _analyze_word_f0(samples: np.ndarray, sr: int, reading: str, accent: int):
     n = len(split_moras(reading))
     flags = high_flags(accent, n)
     f0, t = pw.harvest(samples, sr, f0_floor=60.0, f0_ceil=600.0, frame_period=FRAME_MS)
-    sp = pw.cheaptrick(samples, f0, t, sr)
-    ap = pw.d4c(samples, f0, t, sr)
     hop = int(sr * FRAME_MS / 1000.0)
     rms = np.array([np.sqrt(np.mean(samples[i:i + hop] ** 2)) for i in range(0, len(samples) - hop + 1, hop)])
     if len(rms) < len(f0):
@@ -113,15 +113,62 @@ def adjust_pitch(samples: np.ndarray, sr: int, reading: str, accent: int) -> np.
     if len(active) < 10:
         active = np.where(f0 > 0)[0]
     if len(active) < 2:
-        return samples
+        return None
     a0, a1 = int(active[0]), int(active[-1])
     base = float(np.median(f0[f0 > 0])) if (f0 > 0).any() else 180.0
     bounds = [int(round(a0 + (a1 - a0 + 1) * i / n)) for i in range(n + 1)]
-    mora_med = []
+    mora_med: list[float | None] = []
     for mi in range(n):
         seg = f0[bounds[mi]:bounds[mi + 1]]
         seg = seg[seg > 0]
-        mora_med.append(float(np.median(seg)) if len(seg) >= 3 else base)
+        mora_med.append(float(np.median(seg)) if len(seg) >= 3 else None)
+    return {
+        "n": n, "flags": flags, "f0": f0, "t": t, "a0": a0, "a1": a1,
+        "base": base, "bounds": bounds, "mora_med": mora_med,
+    }
+
+
+def natural_accent_matches(flags: list[bool], mora_med: list[float | None]) -> bool:
+    """自然合成是否已经符合字典高低（保守判定，避免把读错的音频原样返回）。
+
+    条件（只用有声的拍）：
+      - 目标高拍、低拍都至少有一拍有声；
+      - 目标高拍的平均 F0 比低拍高 >= NATURAL_ACCENT_MIN_GAP（相对总体均值，留 5%）；
+      - 高拍中位 F0 > 低拍中位 F0（用中位数抗单拍测量噪声）。
+    数据不可靠（缺高/低组读音）时返回 False，走 F0 修正，优先保证音准。
+    """
+    high = [m for m, flag in zip(mora_med, flags) if flag and m is not None]
+    low = [m for m, flag in zip(mora_med, flags) if (not flag) and m is not None]
+    if not high or not low:
+        return False
+    hmean = sum(high) / len(high)
+    lmean = sum(low) / len(low)
+    overall = (sum(high) + sum(low)) / (len(high) + len(low))
+    if overall <= 0:
+        return False
+    gap = (hmean - lmean) / overall
+    return gap >= NATURAL_ACCENT_MIN_GAP and float(np.median(high)) > float(np.median(low))
+
+
+def adjust_pitch(samples: np.ndarray, sr: int, reading: str, accent: int) -> tuple[np.ndarray, bool]:
+    """最小干预：原音已符合目标高低 → 原样返回 (samples, False)；
+    否则用 WORLD 只改 F0（保留拍内原始起伏、整拍平移到目标高/低档位），返回 (y, True)。"""
+    info = _analyze_word_f0(samples, sr, reading, accent)
+    if info is None:
+        return samples, False
+    if natural_accent_matches(info["flags"], info["mora_med"]):
+        # 自然合成已经读对：完全不经过 WORLD，保留原始音色与自然度
+        return samples, False
+    f0 = info["f0"]
+    t = info["t"]
+    n = info["n"]
+    flags = info["flags"]
+    base = info["base"]
+    bounds = info["bounds"]
+    mora_med = info["mora_med"]
+    a0, a1 = info["a0"], info["a1"]
+    sp = pw.cheaptrick(samples, f0, t, sr)
+    ap = pw.d4c(samples, f0, t, sr)
     new_f0 = f0.copy()
     for mi in range(n):
         i0, i1 = bounds[mi], bounds[mi + 1]
@@ -142,7 +189,7 @@ def adjust_pitch(samples: np.ndarray, sr: int, reading: str, accent: int) -> np.
         pad = np.pad(new_f0, (4, 4), mode="edge")
         sm = np.convolve(pad, k, mode="valid")
         new_f0[nz] = np.maximum(sm[nz], 1.0)
-    return pw.synthesize(new_f0, sp, ap, sr, frame_period=FRAME_MS)
+    return pw.synthesize(new_f0, sp, ap, sr, frame_period=FRAME_MS), True
 
 
 class WordTtsEngine:
@@ -219,7 +266,8 @@ class WordTtsEngine:
             a = tts.generate(synth_text, g)
             samples = np.asarray(a.samples, dtype=np.float64)
             sr = a.sample_rate
-            y = adjust_pitch(samples, sr, reading, accent)
+            y, modified = adjust_pitch(samples, sr, reading, accent)
+            decision = "F0修正" if modified else "原音已符合(未改)"
             pcm = (np.clip(y, -1.0, 1.0) * 32767.0).astype("<i2").tobytes()
             tmp = path + f".tmp-{os.getpid()}-{threading.get_ident()}"
             with wave.open(tmp, "wb") as w:
@@ -229,7 +277,7 @@ class WordTtsEngine:
                 w.writeframes(pcm)
             os.replace(tmp, path)
             print(
-                f"[word-tts] 合成 {reading} accent={accent} {len(y)/sr:.2f}s 耗时 {time.time()-t0:.2f}s → {os.path.basename(path)}",
+                f"[word-tts] 合成 {reading} accent={accent} {len(y)/sr:.2f}s 耗时 {time.time()-t0:.2f}s [{decision}] → {os.path.basename(path)}",
                 flush=True,
             )
             return open(path, "rb").read()
