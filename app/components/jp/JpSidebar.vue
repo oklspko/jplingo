@@ -44,6 +44,7 @@
         <span class="nav-label">{{ item.label }}</span>
       </a>
       <a
+        v-if="!isNative"
         href="/jp-courses"
         class="nav-item nav-item--courses"
         :class="{ active: isActive('/jp-courses') }"

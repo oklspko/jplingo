@@ -10,7 +10,7 @@
             <p class="community-sub">
               下载社区分享的日语课程包 · 导入后出现在「课程」页，作者更新后自动同步
             </p>
-            <a v-if="communityAdmin" href="/jp-admin" class="dl-admin-link">🛡️ 审核管理</a>
+            <a v-if="!isNative && communityAdmin" href="/jp-admin" class="dl-admin-link">🛡️ 审核管理</a>
           </div>
           <div class="dl-stats">
             <div class="dl-stat"><b>{{ approved.length }}</b><span>册课程包</span></div>
@@ -41,7 +41,7 @@
             <option v-for="lv in levelOptions" :key="lv" :value="lv">{{ lv }}</option>
           </select>
           <button type="button" class="c-btn" @click="refresh">🔄 刷新 / 检查更新</button>
-          <button type="button" class="c-btn c-btn--upload" @click="openUpload()">⬆️ 上传我的课程</button>
+          <button v-if="!isNative" type="button" class="c-btn c-btn--upload" @click="openUpload()">⬆️ 上传我的课程</button>
         </div>
 
         <!-- ===== 系列收纳（同一教材的分册归为一组，依次展开） ===== -->
@@ -93,7 +93,7 @@
                   <div class="course-actions">
                     <button type="button" class="c-btn c-btn--primary" @click="doImport(c)">📥 导入到课程</button>
                     <button type="button" class="c-btn c-btn--ghost" @click="doDownload(c)">下载 JSON</button>
-                    <button v-if="isOwner(c)" type="button" class="c-btn" @click="openManage(c)">
+                    <button v-if="!isNative && isOwner(c)" type="button" class="c-btn" @click="openManage(c)">
                       ✏️ 命名 / 分级
                     </button>
                     <span v-if="isSubscribed(c.id)" class="sub-tag">已导入 · 自动更新 ✓</span>
@@ -106,11 +106,11 @@
         <div v-else class="community-empty">
           <div class="empty-emoji">📭</div>
           <p>还没有符合条件的已上架课程。</p>
-          <button type="button" class="c-btn c-btn--primary empty-upload-btn" @click="openUpload()">⬆️ 上传第一门课程</button>
+          <button v-if="!isNative" type="button" class="c-btn c-btn--primary empty-upload-btn" @click="openUpload()">⬆️ 上传第一门课程</button>
         </div>
 
         <!-- ===== 我的上传（含待审核 / 未通过）：上传者命名 / 分级管理 ===== -->
-        <section v-if="myCourses.length" id="my-uploads" class="my-uploads">
+        <section v-if="!isNative && myCourses.length" id="my-uploads" class="my-uploads">
           <h2 class="my-title">📤 我的上传 <span class="my-count">{{ myCourses.length }}</span></h2>
           <ul class="my-list">
             <li v-for="c in myCourses" :key="c.id" class="my-item">
@@ -157,7 +157,7 @@
           </ul>
         </section>
 
-        <p class="admin-entry">
+        <p v-if="!isNative" class="admin-entry">
           <a href="/jp-admin">🛡️ 管理员审核入口 →</a>
         </p>
       </div>
@@ -215,6 +215,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from "vue";
+import { Capacitor } from "@capacitor/core";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
 import { useJpAuth } from "~/composables/jp/useJpAuth";
 import {
@@ -235,6 +236,8 @@ import {
 } from "~/composables/jp/useJpCommunity";
 
 const { user: authUser } = useJpAuth();
+// 2026-12-31：APK（原生端）不提供上传 / 审核 / 我的上传管理（只读下载）；网页端不变
+const isNative = Capacitor.isNativePlatform();
 const query = ref("");
 const levelFilter = ref("");
 const notice = ref("");

@@ -44,27 +44,11 @@
         <section class="me-section">
           <h2>🧭 更多入口</h2>
           <div class="links-grid">
-            <a href="/jp-words" class="link-card">
-              <span class="link-icon">🗂️</span>
+            <a v-for="l in moreLinks" :key="l.href" :href="l.href" class="link-card">
+              <span class="link-icon">{{ l.icon }}</span>
               <span class="link-text">
-                <span class="link-label">词库</span>
-                <span class="link-desc">单词检索 · 按等级词性浏览</span>
-              </span>
-              <span class="link-arrow">→</span>
-            </a>
-            <a href="/jp-editor" class="link-card">
-              <span class="link-icon">✏️</span>
-              <span class="link-text">
-                <span class="link-label">编辑器</span>
-                <span class="link-desc">课程制作 · 自定义课程包</span>
-              </span>
-              <span class="link-arrow">→</span>
-            </a>
-            <a href="/jp-grammar" class="link-card">
-              <span class="link-icon">🔎</span>
-              <span class="link-text">
-                <span class="link-label">语法条词典</span>
-                <span class="link-desc">按五十音 · N5–N1 检索语法条</span>
+                <span class="link-label">{{ l.label }}</span>
+                <span class="link-desc">{{ l.desc }}</span>
               </span>
               <span class="link-arrow">→</span>
             </a>
@@ -406,6 +390,23 @@ const { streak, todayMinutes, totalDuration, masteredTotal, showResetModal, conf
 // 账号：user / signOut 来自 useJpAuth；「立即同步」复用上面这一份 syncNow（别再造第二个 record）
 const { user, syncing, syncMsg, onLogout, onDeleteAccount, onSync } = useJpMeAccount(syncNow);
 const isNative = Capacitor.isNativePlatform();
+
+/**
+ * 「我的 → 更多入口」：2026-12-31 APK 专属调整
+ * · 原生 APK：课程下载入口收进这里（网页端仍在侧栏，不变）
+ * · 按文字长短排序：label 字数升序（同字数保持原顺序）→ 词库 → 编辑器 → 课程下载 → 语法条词典
+ */
+const moreLinks = computed(() => {
+  const links = [
+    { href: "/jp-words", icon: "🗂️", label: "词库", desc: "单词检索 · 按等级词性浏览" },
+    { href: "/jp-editor", icon: "✏️", label: "编辑器", desc: "课程制作 · 自定义课程包" },
+    { href: "/jp-grammar", icon: "🔎", label: "语法条词典", desc: "按五十音 · N5–N1 检索语法条" },
+  ];
+  if (isNative) {
+    links.push({ href: "/jp-courses", icon: "📥", label: "课程下载", desc: "下载社区课程包 · 有网自动更新" });
+  }
+  return links.sort((a, b) => a.label.length - b.label.length);
+});
 const runtimeConfig = useRuntimeConfig();
 const appVersion = runtimeConfig.public.appVersion;
 

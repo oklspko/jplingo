@@ -83,6 +83,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
+import { Capacitor } from "@capacitor/core";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
 import { currentUser } from "~/composables/jp/useJpAuth";
 import {
@@ -196,6 +197,11 @@ async function remove(c: CommunityCourse): Promise<void> {
     showNotice("操作失败：" + (err?.message || "未知错误"));
   }
 }
+
+// APK_NATIVE_GUARD：原生端不提供审核功能，直接回「我的」
+onMounted(() => {
+  if (Capacitor.isNativePlatform()) navigateTo("/jp-me");
+});
 
 onMounted(async () => {
   await initCommunity();
