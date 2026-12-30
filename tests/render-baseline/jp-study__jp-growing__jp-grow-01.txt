@@ -1,10 +1,10 @@
 # route: /jp-study/jp-growing/jp-grow-01
 # source: headless-browser-cdp
-# appVersion: 1.2.73
+# appVersion: 1.2.76
 # title: jp-lingo · 日语连词成句
 # visible-nodes: 685
-# html-bytes-bucket: ~74000
-# tags: a=16 aside=1 body=1 div=264 footer=1 h1=1 header=1 img=1 main=1 nav=2 p=4 rt=252 ruby=252 span=117
+# html-bytes-bucket: ~75000
+# tags: a=16 aside=1 body=1 div=264 footer=1 h1=1 header=1 img=1 main=1 nav=2 p=4 rt=252 ruby=252 span=117 svg=1
 # ids: [role=button]=276 #__nuxt=1 #teleports=1
 # --- visible text ---
 📚

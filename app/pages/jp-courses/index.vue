@@ -43,33 +43,62 @@
           <button type="button" class="c-btn" @click="refresh">🔄 刷新 / 检查更新</button>
         </div>
 
-        <section v-if="visibleCourses.length" class="course-grid">
-          <article v-for="(c, ci) in visibleCourses" :key="c.id" class="course-card">
-            <div class="course-cover" :class="'tone-' + (ci % 5)">
-              <span class="cover-icon">{{ coverIcon(c.title) }}</span>
-              <span class="cover-level">{{ c.level || "通用" }}</span>
-              <span class="cover-ver">v{{ c.version }}</span>
-            </div>
-            <div class="course-body">
-              <h2 class="course-title">{{ c.title }}</h2>
-              <p class="course-desc">{{ c.description || "（作者没有填写简介）" }}</p>
+        <!-- ===== 系列收纳（同一教材的分册归为一组，依次展开） ===== -->
+        <section v-if="groups.length" class="series-list">
+          <article
+            v-for="g in groups"
+            :key="g.key"
+            class="series-card"
+            :class="{ 'is-open': openSeries === g.key }"
+          >
+            <button
+              type="button"
+              class="series-head"
+              :aria-expanded="openSeries === g.key"
+              @click="toggleSeries(g.key)"
+            >
+              <span class="series-icon" aria-hidden="true">{{ g.icon }}</span>
+              <span class="series-name">{{ g.label }}</span>
+              <span class="series-meta">{{ g.courses.length }} 册 · {{ g.courseCount }} 课 · {{ g.statementCount }} 词</span>
+              <span class="series-arrow" aria-hidden="true">{{ openSeries === g.key ? "▾" : "▸" }}</span>
+            </button>
 
-              <div class="course-stats">
-                <div class="stat"><b>{{ c.courseCount }}</b><span>课</span></div>
-                <div class="stat"><b>{{ c.statementCount }}</b><span>词</span></div>
-                <div class="stat"><b>{{ c.downloads }}</b><span>人次导入</span></div>
-              </div>
+            <div v-if="openSeries === g.key" class="series-body">
+              <div
+                v-for="c in g.courses"
+                :key="c.id"
+                class="course-item"
+                :class="{ 'is-open': openCourseId === c.id }"
+              >
+                <button
+                  type="button"
+                  class="course-row"
+                  :aria-expanded="openCourseId === c.id"
+                  @click="toggleCourse(c)"
+                >
+                  <span class="row-title">{{ c.title }}</span>
+                  <span class="row-tag">{{ c.level || "通用" }}</span>
+                  <span class="row-sub">{{ c.courseCount }} 课 · {{ c.statementCount }} 词</span>
+                  <span class="row-arrow" aria-hidden="true">{{ openCourseId === c.id ? "▾" : "▸" }}</span>
+                </button>
 
-              <div class="course-meta">
-                <span class="meta-author">👤 {{ c.author }}</span>
-                <span class="meta-date">🕒 {{ fmtDate(c.updatedAt) }}</span>
+                <div v-if="openCourseId === c.id" class="course-detail">
+                  <p class="course-desc">{{ c.description || "（作者没有填写简介）" }}</p>
+                  <div class="course-meta">
+                    <span>👤 {{ c.author }}</span>
+                    <span>🕒 {{ fmtDate(c.updatedAt) }}</span>
+                    <span>v{{ c.version }} · 导入 {{ c.downloads }} 人次</span>
+                  </div>
+                  <div class="course-actions">
+                    <button type="button" class="c-btn c-btn--primary" @click="doImport(c)">📥 导入到课程</button>
+                    <button type="button" class="c-btn c-btn--ghost" @click="doDownload(c)">下载 JSON</button>
+                    <button v-if="isOwner(c)" type="button" class="c-btn" @click="openManage(c)">
+                      ✏️ 命名 / 分级
+                    </button>
+                    <span v-if="isSubscribed(c.id)" class="sub-tag">已导入 · 自动更新 ✓</span>
+                  </div>
+                </div>
               </div>
-
-              <div class="course-actions">
-                <button type="button" class="c-btn c-btn--primary" @click="doImport(c)">📥 导入到课程</button>
-                <button type="button" class="c-btn c-btn--ghost" @click="doDownload(c)">下载 JSON</button>
-              </div>
-              <span v-if="isSubscribed(c.id)" class="sub-tag">已导入 · 自动更新 ✓</span>
             </div>
           </article>
         </section>
@@ -77,6 +106,53 @@
           <div class="empty-emoji">📭</div>
           <p>还没有符合条件的已上架课程。</p>
         </div>
+
+        <!-- ===== 我的上传（含待审核 / 未通过）：上传者命名 / 分级管理 ===== -->
+        <section v-if="myCourses.length" id="my-uploads" class="my-uploads">
+          <h2 class="my-title">📤 我的上传 <span class="my-count">{{ myCourses.length }}</span></h2>
+          <ul class="my-list">
+            <li v-for="c in myCourses" :key="c.id" class="my-item">
+              <div class="my-main">
+                <strong class="my-name">{{ c.title }}</strong>
+                <span class="status-chip" :class="'st-' + c.status">{{ statusLabel(c.status) }}</span>
+                <span class="my-meta">{{ c.level || "未分级" }} · v{{ c.version }} · {{ c.courseCount }} 课</span>
+                <button
+                  v-if="manageId !== c.id"
+                  type="button"
+                  class="c-btn my-manage-btn"
+                  @click="openManage(c)"
+                >✏️ 命名 / 分级</button>
+              </div>
+              <p v-if="c.status === 'rejected' && c.reviewNote" class="my-note">管理员备注：{{ c.reviewNote }}</p>
+              <p v-else-if="c.status === 'pending'" class="my-note">等待管理员审核通过后重新上架…</p>
+
+              <div v-if="manageId === c.id" class="owner-panel">
+                <div class="owner-grid">
+                  <label class="owner-field">课程名称
+                    <input v-model="editTitle" class="o-input" maxlength="80" placeholder="课程名称" />
+                  </label>
+                  <label class="owner-field">分级
+                    <select v-model="editLevel" class="o-input">
+                      <option value="">未分级</option>
+                      <option v-for="lv in editLevelOptions" :key="lv" :value="lv">{{ lv }}</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="owner-field">简介
+                  <input v-model="editDesc" class="o-input" maxlength="200" placeholder="一句话简介" />
+                </label>
+                <div class="owner-actions">
+                  <button type="button" class="c-btn c-btn--primary" :disabled="saving" @click="saveManage(c)">
+                    {{ saving ? "保存中…" : "保存修改" }}
+                  </button>
+                  <button type="button" class="c-btn c-btn--ghost" @click="resetEdit(c)">还原</button>
+                  <button type="button" class="c-btn c-btn--ghost" @click="closeManage">取消</button>
+                  <span class="owner-tip">保存后进入待审核，管理员通过后重新上架（版本 +1）</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </section>
 
         <p class="admin-entry">
           <a href="/jp-admin">🛡️ 管理员审核入口 →</a>
@@ -87,8 +163,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, ref } from "vue";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
+import { useJpAuth } from "~/composables/jp/useJpAuth";
 import {
   checkCommunityUpdates,
   communityAdmin,
@@ -98,9 +175,12 @@ import {
   importCommunityCourse,
   isCommunitySubscribed,
   listApprovedCommunityCourses,
+  listMyCommunityCourses,
+  updateOwnCommunityCourse,
   type CommunityCourse,
 } from "~/composables/jp/useJpCommunity";
 
+const { user: authUser } = useJpAuth();
 const query = ref("");
 const levelFilter = ref("");
 const notice = ref("");
@@ -116,6 +196,7 @@ const approved = computed(() => listApprovedCommunityCourses());
 const levelOptions = computed(() => {
   const set = new Set<string>();
   for (const c of approved.value) if (c.level) set.add(c.level);
+  for (const lv of ["入门", "初级", "中级", "高级"]) set.add(lv);
   return [...set];
 });
 const totalCourses = computed(() => approved.value.reduce((n, c) => n + (c.courseCount || 0), 0));
@@ -136,6 +217,121 @@ function coverIcon(title: string): string {
   if (title.includes("大家")) return "📘";
   if (title.includes("新起点")) return "📗";
   return "📙";
+}
+
+// ===== 系列收纳：同一教材（新标日 / 大家的日语 / 新起点日语）的分册归为一组 =====
+interface CourseGroup {
+  key: string;
+  label: string;
+  icon: string;
+  courses: CommunityCourse[];
+  courseCount: number;
+  statementCount: number;
+}
+
+function seriesKeyOf(c: CommunityCourse): string {
+  const base = (c.title || "").split("·")[0].trim();
+  const m = base.match(/^(新标日|大家的日语|新起点日语)/);
+  return m ? m[1] : base || c.title;
+}
+
+const groups = computed<CourseGroup[]>(() => {
+  const map = new Map<string, CourseGroup>();
+  for (const c of visibleCourses.value) {
+    const key = seriesKeyOf(c);
+    let g = map.get(key);
+    if (!g) {
+      g = { key, label: key, icon: coverIcon(c.title), courses: [], courseCount: 0, statementCount: 0 };
+      map.set(key, g);
+    }
+    g.courses.push(c);
+    g.courseCount += c.courseCount || 0;
+    g.statementCount += c.statementCount || 0;
+  }
+  return [...map.values()];
+});
+
+const openSeries = ref<string | null>(null);
+const openCourseId = ref<string | null>(null);
+
+function toggleSeries(key: string): void {
+  if (openSeries.value === key) {
+    openSeries.value = null;
+    openCourseId.value = null;
+  } else {
+    openSeries.value = key;
+    openCourseId.value = null;
+  }
+}
+function toggleCourse(c: CommunityCourse): void {
+  openCourseId.value = openCourseId.value === c.id ? null : c.id;
+}
+
+// ===== 上传者管理：命名 / 分级 / 简介 =====
+function isOwner(c: CommunityCourse): boolean {
+  return !!authUser.value && !!c.ownerId && c.ownerId === authUser.value.id;
+}
+
+const myCourses = computed(() => {
+  const uid = authUser.value?.id;
+  if (!uid) return [];
+  return listMyCommunityCourses().filter((c) => c.ownerId === uid);
+});
+
+const BASE_LEVELS = ["入门", "初级", "中级", "高级"];
+const manageId = ref<string | null>(null);
+const editTitle = ref("");
+const editLevel = ref("");
+const editDesc = ref("");
+const saving = ref(false);
+const editLevelOptions = computed(() => {
+  const set = new Set<string>(BASE_LEVELS);
+  if (editLevel.value) set.add(editLevel.value);
+  return [...set];
+});
+
+function fillEdit(c: CommunityCourse): void {
+  editTitle.value = c.title || "";
+  editLevel.value = c.level || "";
+  editDesc.value = c.description || "";
+}
+
+function openManage(c: CommunityCourse): void {
+  manageId.value = c.id;
+  fillEdit(c);
+  if (typeof document !== "undefined") {
+    nextTick(() => {
+      document.getElementById("my-uploads")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+}
+function closeManage(): void {
+  manageId.value = null;
+}
+function resetEdit(c: CommunityCourse): void {
+  fillEdit(c);
+}
+
+async function saveManage(c: CommunityCourse): Promise<void> {
+  if (saving.value) return;
+  saving.value = true;
+  try {
+    const updated = await updateOwnCommunityCourse(c.id, {
+      title: editTitle.value,
+      level: editLevel.value,
+      description: editDesc.value,
+    });
+    manageId.value = null;
+    showNotice(`已保存「${updated.title || c.title}」→ 已进入待审核，管理员通过后重新上架 ✓`);
+  } catch (err: any) {
+    showNotice("保存失败：" + (err?.message || "未知错误"));
+  } finally {
+    saving.value = false;
+  }
+}
+
+function statusLabel(s: string): string {
+  return s === "approved" ? "已通过 ✓" : s === "rejected" ? "未通过 ✗" : "待审核";
 }
 
 function isSubscribed(id: string): boolean {
@@ -252,6 +448,22 @@ onMounted(async () => {
   font-size: 13px;
   opacity: 0.93;
 }
+.dl-admin-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s;
+}
+.dl-admin-link:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
 .dl-stats {
   position: relative;
   z-index: 1;
@@ -278,36 +490,6 @@ onMounted(async () => {
 .dl-stat span {
   font-size: 11px;
   opacity: 0.9;
-}
-
-.dl-admin-link {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.18s;
-}
-.dl-admin-link:hover {
-  background: rgba(255, 255, 255, 0.32);
-}
-.admin-entry {
-  text-align: center;
-  margin: 30px 0 0;
-}
-.admin-entry a {
-  font-size: 13px;
-  color: #7ba7bd;
-  text-decoration: none;
-}
-.admin-entry a:hover {
-  color: #0284c7;
-  text-decoration: underline;
 }
 
 .community-mode-tip {
@@ -399,6 +581,10 @@ onMounted(async () => {
 .c-btn:active {
   transform: scale(0.97);
 }
+.c-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 .c-btn--primary {
   background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
   border-color: transparent;
@@ -412,133 +598,154 @@ onMounted(async () => {
   background: transparent;
 }
 
-/* ===== 课程卡片 ===== */
-.course-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 18px;
-}
-.course-card {
+/* ===== 系列折叠卡 ===== */
+.series-list {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+.series-card {
   background: #ffffff;
   border: 1px solid var(--jp-border, #e3f2fc);
-  border-radius: 18px;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(125, 211, 252, 0.14);
+  transition: border-color 0.18s, box-shadow 0.18s;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(125, 211, 252, 0.16);
-  transition:
-    transform var(--jp-dur-base, 0.22s) var(--jp-ease-out, ease),
-    box-shadow var(--jp-dur-base, 0.22s) var(--jp-ease-out, ease),
-    border-color var(--jp-dur-base, 0.22s) var(--jp-ease-out, ease);
 }
-.course-card:hover {
-  transform: translateY(-3px);
+.series-card.is-open {
   border-color: #7dd3fc;
-  box-shadow: 0 14px 34px rgba(56, 189, 248, 0.24);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.18);
 }
-.course-cover {
+.series-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 0.15s;
+}
+.series-head:hover {
+  background: #f5fbff;
+}
+.series-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+.series-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #075985;
+  letter-spacing: 0.5px;
+}
+.series-meta {
+  margin-left: auto;
+  font-size: 12px;
+  color: #7ba7bd;
+  white-space: nowrap;
+}
+.series-arrow {
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+  color: #38bdf8;
+  font-size: 14px;
+}
+.series-body {
+  padding: 0 12px 12px;
+  border-top: 1px dashed #e0f2fe;
+  animation: jp-rise 0.2s var(--jp-ease-out, ease) both;
+}
+
+/* ===== 组内课程行 ===== */
+.course-item {
+  border: 1px solid #eaf7ff;
+  border-radius: 12px;
+  margin-top: 8px;
+  background: #fbfeff;
+  overflow: hidden;
+  transition: border-color 0.18s, background 0.18s;
+}
+.course-item.is-open {
+  border-color: #bae6fd;
+  background: #ffffff;
+}
+.course-row {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 18px;
-  background: linear-gradient(120deg, #e0f2fe 0%, #bae6fd 100%);
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 0.15s;
 }
-.course-cover.tone-1 { background: linear-gradient(120deg, #ede9fe 0%, #ddd6fe 100%); }
-.course-cover.tone-2 { background: linear-gradient(120deg, #dcfce7 0%, #bbf7d0 100%); }
-.course-cover.tone-3 { background: linear-gradient(120deg, #fef3c7 0%, #fde68a 100%); }
-.course-cover.tone-4 { background: linear-gradient(120deg, #ffe4e6 0%, #fecdd3 100%); }
-.cover-icon {
-  font-size: 30px;
-  line-height: 1;
-  filter: drop-shadow(0 3px 4px rgba(7, 89, 133, 0.18));
+.course-row:hover {
+  background: #f0f9ff;
 }
-.cover-level {
-  margin-left: auto;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  font-size: 12px;
-  font-weight: 700;
-  color: #075985;
-}
-.cover-ver {
-  font-size: 11px;
+.row-title {
+  font-size: 14.5px;
   font-weight: 600;
-  color: rgba(7, 89, 133, 0.65);
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
-  padding: 2px 8px;
-}
-.course-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 16px 18px 18px;
-}
-.course-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: #075985;
-  line-height: 1.4;
-}
-.course-desc {
-  margin: 7px 0 0;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: #5b7a8c;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  color: #0c4a6e;
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.course-stats {
-  display: flex;
-  gap: 8px;
-  margin: 14px 0 0;
-}
-.stat {
-  flex: 1;
-  padding: 8px 4px;
-  border-radius: 10px;
-  background: #f4fbff;
-  border: 1px solid #e0f2fe;
-  text-align: center;
-}
-.stat b {
-  display: block;
-  font-size: 17px;
-  font-weight: 700;
+.row-tag {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e0f2fe;
   color: #0369a1;
-  line-height: 1.25;
+  font-size: 11px;
+  font-weight: 700;
 }
-.stat span {
-  font-size: 10.5px;
-  color: #7ba7bd;
-}
-.course-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 12px 0 0;
+.row-sub {
+  flex-shrink: 0;
   font-size: 11.5px;
   color: #7ba7bd;
 }
+.row-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #38bdf8;
+  font-size: 13px;
+}
+
+.course-detail {
+  padding: 6px 16px 16px;
+  animation: jp-rise 0.2s var(--jp-ease-out, ease) both;
+}
+.course-desc {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #5b7a8c;
+}
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: #7ba7bd;
+  margin-bottom: 12px;
+}
 .course-actions {
   display: flex;
-  gap: 8px;
+  align-items: center;
   flex-wrap: wrap;
-  margin-top: 14px;
-}
-.course-actions .c-btn {
-  flex: 1;
-  min-width: 108px;
-  text-align: center;
+  gap: 8px;
 }
 .sub-tag {
   display: inline-block;
-  margin-top: 10px;
   padding: 3px 10px;
   border-radius: 999px;
   background: #ecfdf5;
@@ -546,7 +753,6 @@ onMounted(async () => {
   color: #047857;
   font-size: 11.5px;
   font-weight: 600;
-  align-self: flex-start;
 }
 
 .community-empty {
@@ -560,6 +766,158 @@ onMounted(async () => {
   margin-bottom: 8px;
 }
 
+/* ===== 我的上传（管理） ===== */
+.my-uploads {
+  margin-top: 30px;
+  padding: 18px 20px;
+  border: 1px solid #e0f2fe;
+  border-radius: 16px;
+  background: #ffffff;
+}
+.my-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: #075985;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.my-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 700;
+}
+.my-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.my-item {
+  padding: 10px 12px;
+  border: 1px solid #eaf7ff;
+  border-radius: 12px;
+  background: #fbfeff;
+}
+.my-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.my-name {
+  font-size: 14px;
+  color: #0c4a6e;
+}
+.status-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+}
+.status-chip.st-approved {
+  background: #dcfce7;
+  color: #166534;
+}
+.status-chip.st-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.my-meta {
+  font-size: 11.5px;
+  color: #7ba7bd;
+}
+.my-manage-btn {
+  margin-left: auto;
+  padding: 5px 11px;
+  font-size: 12px;
+}
+.my-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #b45309;
+}
+
+/* ===== 上传者编辑面板 ===== */
+.owner-panel {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  background: #f5fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.owner-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.owner-field {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #5b7a8c;
+  font-weight: 600;
+}
+.o-input {
+  padding: 8px 10px;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #0c4a6e;
+  background: #ffffff;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: inherit;
+}
+.o-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+.owner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.owner-tip {
+  font-size: 11px;
+  color: #7ba7bd;
+}
+
+.admin-entry {
+  text-align: center;
+  margin: 30px 0 0;
+}
+.admin-entry a {
+  font-size: 13px;
+  color: #7ba7bd;
+  text-decoration: none;
+}
+.admin-entry a:hover {
+  color: #0284c7;
+  text-decoration: underline;
+}
+
 @media (max-width: 768px) {
   .community-container {
     padding: 20px 14px 90px;
@@ -571,8 +929,12 @@ onMounted(async () => {
   .dl-hero h1 {
     font-size: 26px;
   }
-  .course-grid {
-    grid-template-columns: 1fr;
+  .series-meta,
+  .row-sub {
+    display: none;
+  }
+  .series-meta {
+    display: none;
   }
 }
 </style>

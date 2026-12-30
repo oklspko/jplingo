@@ -1,5 +1,29 @@
 <template>
   <aside class="jp-sidebar" style="backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25)">
+    <!-- 侧栏背景飞鸟装饰（2026-12-31：替换原半圆弧） -->
+    <svg class="sidebar-bird" viewBox="0 0 220 180" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sidebarBirdGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.55" />
+          <stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.3" />
+          <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.06" />
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#sidebarBirdGrad)" stroke-linecap="round">
+        <!-- 主飞鸟（展翅） -->
+        <path d="M24 64 Q 50 24 84 50 Q 106 22 144 40" stroke-width="6" />
+        <!-- 远处小鸟 -->
+        <path d="M122 104 Q 142 82 164 96 Q 180 78 204 88" stroke-width="4" opacity="0.7" />
+        <!-- 更小的飞鸟 -->
+        <path d="M18 122 Q 28 108 42 116 Q 52 106 64 112" stroke-width="3" opacity="0.55" />
+      </g>
+      <!-- 点缀的羽毛/光点 -->
+      <g fill="#7dd3fc" opacity="0.35">
+        <circle cx="168" cy="48" r="2.2" />
+        <circle cx="192" cy="60" r="1.6" />
+        <circle cx="90" cy="132" r="1.8" />
+      </g>
+    </svg>
     <a href="/jp-home" class="sidebar-header">
       <JpLogo :size="40" />
       <div class="title-block">
@@ -98,39 +122,34 @@ function isActive(path: string) {
   box-shadow: 4px 0 24px rgba(56, 189, 248, 0.08);
 }
 
-/* 半圆弧透明装饰：右侧大圆弧光晕 + 左下小圆弧 */
-.jp-sidebar::before {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  right: -170px;
-  top: 26%;
-  border-radius: 50%;
-  border: 1px solid rgba(56, 189, 248, 0.22);
-  background: radial-gradient(circle at 30% 30%, rgba(186, 230, 253, 0.34), rgba(186, 230, 253, 0) 64%);
-  pointer-events: none;
-  z-index: 0;
-}
-.jp-sidebar::after {
-  content: "";
-  position: absolute;
-  width: 190px;
-  height: 190px;
-  left: -110px;
-  bottom: 6%;
-  border-radius: 50%;
-  border: 1px solid rgba(125, 211, 252, 0.22);
-  background: radial-gradient(circle at 60% 40%, rgba(224, 242, 254, 0.45), rgba(224, 242, 254, 0) 66%);
-  pointer-events: none;
-  z-index: 0;
-}
 .sidebar-header,
 .sidebar-nav,
 .sidebar-footer {
   position: relative;
   z-index: 1;
 }
+/* 侧栏飞鸟装饰（原半圆弧替换） */
+.sidebar-bird {
+  position: absolute;
+  top: 30%;
+  right: -34px;
+  width: 210px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.95;
+  animation: sidebar-bird-drift 9s ease-in-out infinite alternate;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+@keyframes sidebar-bird-drift {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(-8px) rotate(-1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-bird { animation: none; }
+}
+
 .nav-item--courses {
   margin-top: 14px;
 }
@@ -385,8 +404,7 @@ function isActive(path: string) {
 
   .sidebar-footer { display: none; }
 
-  .jp-sidebar::before,
-  .jp-sidebar::after { display: none; }
+  .sidebar-bird { display: none; }
   .nav-item--courses { margin-top: 0; }
 }
 </style>

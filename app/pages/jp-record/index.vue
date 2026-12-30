@@ -274,7 +274,7 @@ async function doLoad() {
     const packTitle = packTitleMap.get(packId) || packId;
     const course = await getCourse(packId, cid);
     // 「已掌握」的唯一来源：词级掌握状态（RULES.md 第 1 节）。只有词汇包有这个概念。
-    const mastery = isCycleTestPack(packId, course.statements || []) ? useJpVocabMemory(packId) : null;
+    const mastery = isCycleTestPack(packId, course?.statements || []) ? useJpVocabMemory(packId) : null;
 
     // 记录里属于这门课的 key（cid/xxx）
     const prefix = `${cid}/`;

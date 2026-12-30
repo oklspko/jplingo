@@ -417,6 +417,52 @@ export async function deleteCommunityCourse(id: string): Promise<void> {
   persistCourses();
 }
 
+/** 上传者管理自己的课程元数据：命名 / 分级 / 简介（2026-12-31） */
+export interface OwnCourseMetaPatch {
+  title?: string;
+  level?: string;
+  description?: string;
+}
+
+/**
+ * 上传者修改自己上传课程的 名称 / 分级 / 简介。
+ * 服务端：直接 update 该行（RLS: owner_id = auth.uid() 可改）；guard 触发器会把 status 重置为 pending（审核通过后重新上架）。
+ */
+export async function updateOwnCommunityCourse(
+  id: string,
+  patch: OwnCourseMetaPatch,
+): Promise<CommunityCourse> {
+  ensureCommunityLoaded();
+  const prev = communityCourses.value.find((c) => c.id === id);
+  if (!prev) throw new Error("课程不存在或无权修改");
+  const title = (patch.title ?? prev.title).trim();
+  if (!title) throw new Error("请填写课程名称");
+  const level = (patch.level ?? prev.level).trim();
+  const description = (patch.description ?? prev.description).trim();
+
+  if (communityMode.value === "server") {
+    const { data: sess } = await sb().auth.getSession();
+    if (!sess.session?.user) throw new Error("请先登录后再管理课程");
+    const { data, error } = await sb()
+      .from("community_courses")
+      .update({ title, level, description, updated_at: nowIso() })
+      .eq("id", id)
+      .select("*")
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!data) throw new Error("没有权限修改这门课程（只有上传者本人可以）");
+    await loadServerCourses();
+    return rowToCourse(data);
+  }
+
+  prev.title = title;
+  prev.level = level;
+  prev.description = description;
+  prev.updatedAt = nowIso();
+  persistCourses();
+  return prev;
+}
+
 // ============ 管理账号 / 审核 ============
 
 export async function loginCommunityAdmin(account: string, password: string): Promise<boolean> {
