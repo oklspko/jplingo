@@ -20,6 +20,14 @@
         <span class="nav-label">{{ item.label }}</span>
       </a>
       <a
+        href="/jp-courses"
+        class="nav-item nav-item--courses"
+        :class="{ active: isActive('/jp-courses') }"
+      >
+        <span class="nav-icon">📥</span>
+        <span class="nav-label">课程下载</span>
+      </a>
+      <a
         v-if="!isNative"
         href="/release"
         class="nav-item nav-item--release"
@@ -61,7 +69,6 @@ async function onLogout() {
 
 const mainTabs = [
   { key: "home", label: "课程", icon: "📚", path: "/jp-home" },
-  { key: "courses", label: "课程下载", icon: "📥", path: "/jp-courses" },
   { key: "record", label: "记录", icon: "📋", path: "/jp-record" },
   { key: "grammar", label: "语法", icon: "📖", path: "/jp-kana-chart" },
   { key: "me", label: "我的", icon: "👤", path: "/jp-me" },
@@ -76,8 +83,10 @@ function isActive(path: string) {
 .jp-sidebar {
   width: 220px;
   min-height: 100vh;
-  background: linear-gradient(180deg, #ffffff 0%, var(--jp-surface-soft) 100%);
-  border-right: 1px solid var(--jp-border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(240, 249, 255, 0.58) 100%);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border-right: 1px solid rgba(125, 211, 252, 0.35);
   display: flex;
   flex-direction: column;
   padding: 24px 0;
@@ -85,6 +94,45 @@ function isActive(path: string) {
   top: 0;
   left: 0;
   z-index: 100;
+  overflow: hidden;
+  box-shadow: 4px 0 24px rgba(56, 189, 248, 0.08);
+}
+
+/* 半圆弧透明装饰：右侧大圆弧光晕 + 左下小圆弧 */
+.jp-sidebar::before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -170px;
+  top: 26%;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: radial-gradient(circle at 30% 30%, rgba(186, 230, 253, 0.34), rgba(186, 230, 253, 0) 64%);
+  pointer-events: none;
+  z-index: 0;
+}
+.jp-sidebar::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  left: -110px;
+  bottom: 6%;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  background: radial-gradient(circle at 60% 40%, rgba(224, 242, 254, 0.45), rgba(224, 242, 254, 0) 66%);
+  pointer-events: none;
+  z-index: 0;
+}
+.sidebar-header,
+.sidebar-nav,
+.sidebar-footer {
+  position: relative;
+  z-index: 1;
+}
+.nav-item--courses {
+  margin-top: 14px;
 }
 
 .sidebar-header {
@@ -336,5 +384,9 @@ function isActive(path: string) {
   .nav-label { flex: 0 0 auto; font-size: 11px; line-height: 1; }
 
   .sidebar-footer { display: none; }
+
+  .jp-sidebar::before,
+  .jp-sidebar::after { display: none; }
+  .nav-item--courses { margin-top: 0; }
 }
 </style>

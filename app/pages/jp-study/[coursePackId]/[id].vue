@@ -41,11 +41,12 @@
                 <div
                   class="study-card"
                   :class="{
-                    'study-card--clickable': isVocab,
+                    'study-card--clickable': isVocab || isGrowing,
                     'study-card--open': isVocab && expandedId === stmt.id,
+                    'study-card--speaking': isGrowing && speakingSentenceId === stmt.id,
                   }"
-                  :role="isVocab ? 'button' : undefined"
-                  :tabindex="isVocab ? 0 : undefined"
+                  :role="isVocab || isGrowing ? 'button' : undefined"
+                  :tabindex="isVocab || isGrowing ? 0 : undefined"
                   :aria-expanded="isVocab ? expandedId === stmt.id : undefined"
                   @click="onStudyCardClick(stmt)"
                   @keydown.enter.prevent="onStudyCardClick(stmt)"
@@ -54,7 +55,21 @@
                   <span class="study-index">{{ i + 1 }}</span>
                   <div class="study-body">
                     <div class="study-jp">
-                      <template v-if="stmt.japanese !== stmt.kana">
+                      <template v-if="isGrowing && isSentenceStmt(stmt)">
+                        <ruby
+                          v-for="(t, ti) in stmt.tokens"
+                          :key="ti"
+                          class="study-token study-token--clickable"
+                          role="button"
+                          tabindex="0"
+                          :title="`查看「${t.text}」的单词卡`"
+                          :aria-label="`查看 ${t.text} 的单词卡`"
+                          @click.stop="openTokenCard(t)"
+                          @keydown.enter.prevent.stop="openTokenCard(t)"
+                          @keydown.space.prevent.stop="openTokenCard(t)"
+                        >{{ t.text }}<rt>{{ t.kana }}</rt></ruby>
+                      </template>
+                      <template v-else-if="stmt.japanese !== stmt.kana">
                         <ruby v-for="(t, ti) in stmt.tokens" :key="ti">
                           {{ t.text }}<rt>{{ t.kana }}</rt>
                         </ruby>
@@ -65,6 +80,14 @@
                   </div>
                   <span v-if="isVocab && cardFor(stmt)" class="study-expand-hint" aria-hidden="true">
                     {{ expandedId === stmt.id ? "单词卡 ▲" : "单词卡 ▼" }}
+                  </span>
+                  <span
+                    v-if="isGrowing"
+                    class="study-grow-hint"
+                    :class="{ 'is-speaking': speakingSentenceId === stmt.id }"
+                    aria-hidden="true"
+                  >
+                    {{ isSentenceStmt(stmt) ? (speakingSentenceId === stmt.id ? "🔊 朗读中…" : "🔊 点击朗读") : "单词卡 ▼" }}
                   </span>
                 </div>
                 <div
@@ -120,6 +143,8 @@ import {
   buildPracticeOrder,
   isMixedCourse,
   isVocabPack,
+  isCycleTestPack,
+  cycleTestCount,
 } from "~/composables/jp/useJpCourses";
 import { isSingleKanaCourseId } from "~/composables/jp/useJpRomaji";
 import { preloadJapaneseInOrder, preloadProgress, speakJapanese, speakJapaneseWord } from "~/composables/jp/useJpSound";
@@ -171,16 +196,17 @@ const uniqueStatements = computed<JpStatement[]>(() => dedupeStatements(statemen
 
 // 练习题数：词汇课（含无分类测试）现在走「循环测试」——每词先排一次，
 // 是否追加取决于答题情况，所以列表/题数按「词数（每词 1 遍）」显示。
-const practiceCount = computed(() =>
-  getPracticeCount(
-    coursePackId.value,
-    statements.value,
-    isVocabPack(coursePackId.value) ? 1 : undefined,
-  ),
-);
+const practiceCount = computed(() => {
+  const st = statements.value;
+  // 循环测试课程（词汇包 / 五十音 / 导入的单词课程）：题数 = 去重词数（高考 30 词 → 30 题，不再 90）
+  if (isCycleTestPack(coursePackId.value, st)) return cycleTestCount(st);
+  return getPracticeCount(coursePackId.value, st);
+});
 
 // ===== 单词课（jp-gaokao / jp-n5..jp-n1）：点击词条 → 原位展开单词卡（2026-12-26） =====
 const isVocab = computed(() => isVocabPack(coursePackId.value));
+// 句子生长课程（jp-growing）：句子点击朗读，句中单词可点击弹单词卡（2026-12-30）
+const isGrowing = computed(() => coursePackId.value === "jp-growing");
 const dictLevels = ref<DictLevel[]>([]);
 const dictLoaded = ref(false);
 const dictLoading = ref(false);
@@ -238,10 +264,96 @@ async function loadDictOnce(): Promise<void> {
 }
 
 async function onStudyCardClick(stmt: JpStatement): Promise<void> {
-  if (!isVocab.value) return;
+  if (isVocab.value) {
+    if (!dictLoaded.value) await loadDictOnce();
+    if (!cardsById.value.has(cardIdFor(stmt))) return; // 没有对应词卡就不展开
+    expandedId.value = expandedId.value === stmt.id ? null : stmt.id;
+    return;
+  }
+  if (!isGrowing.value) return;
+  // 句子生长：句子点击朗读；单词（tokens 只有一个词）点击弹单词卡
+  if (isSentenceStmt(stmt)) {
+    await speakSentence(stmt);
+    return;
+  }
+  await openTokenCard({ text: stmt.japanese, kana: stmt.kana }, stmt.chinese);
+}
+
+/** tokens > 1 视为句子，其余为单词（与 useJpCourses.splitWordsAndSentences 同口径） */
+function isSentenceStmt(stmt: JpStatement): boolean {
+  return (stmt.tokens?.length || 1) > 1;
+}
+
+const speakingSentenceId = ref<string | null>(null);
+let sentenceTimer: ReturnType<typeof setTimeout> | null = null;
+function clearSentenceTimer(): void {
+  if (sentenceTimer) {
+    clearTimeout(sentenceTimer);
+    sentenceTimer = null;
+  }
+}
+
+/** 句子点击朗读（句子生长学习页 2026-12-30） */
+async function speakSentence(stmt: JpStatement): Promise<void> {
+  clearSentenceTimer();
+  clearSpeakingTimer();
+  speakingId.value = "";
+  speakingExampleId.value = null;
+  speakingSentenceId.value = stmt.id;
+  try {
+    await speakJapanese(speechTextForStatement(stmt));
+  } catch (err) {
+    console.warn("播放句子发音失败：", err);
+  }
+  if (speakingSentenceId.value !== stmt.id) return;
+  sentenceTimer = setTimeout(() => {
+    if (speakingSentenceId.value === stmt.id) speakingSentenceId.value = null;
+    sentenceTimer = null;
+  }, 600);
+}
+
+/**
+ * 点击单词 → 弹出单词卡（句子生长学习页 2026-12-30）
+ * 优先查词库（写法+读音精确）；词库没有（活用形 / 未收录）→ 用本课单词释义合成一张极简词卡，保证点了有反馈。
+ */
+async function openTokenCard(t: { text: string; kana: string }, passedMeaning?: string): Promise<void> {
   if (!dictLoaded.value) await loadDictOnce();
-  if (!cardsById.value.has(cardIdFor(stmt))) return; // 没有对应词卡就不展开
-  expandedId.value = expandedId.value === stmt.id ? null : stmt.id;
+  const surface = cleanWordSurface(t.text);
+  const reading = normalizeDictText(t.kana) || surface;
+  const id = wordCardId(surface, reading);
+  let card: DictWordCard | null = cardsById.value.get(id) || null;
+  if (!card) {
+    const all = [...cardsById.value.values()];
+    card = all.find((c) => c.surface === surface) || null;
+  }
+  if (!card) {
+    const wordStmt = uniqueStatements.value.find(
+      (s) => s.japanese === t.text && (s.tokens?.length || 1) <= 1,
+    );
+    const meaning = passedMeaning || wordStmt?.chinese || "";
+    card = {
+      id,
+      surface,
+      reading,
+      showReading: reading !== surface,
+      audioText: reading || surface,
+      meanings: meaning ? [meaning] : [],
+      category: "",
+      categories: [],
+      pos: [],
+      levelIds: [],
+      levelLabels: [],
+      isAffix: false,
+      rawKanji: [surface],
+    };
+    const next = new Map(cardsById.value);
+    next.set(id, card);
+    cardsById.value = next;
+  }
+  clearSpeakingTimer();
+  speakingId.value = "";
+  speakingExampleId.value = null;
+  detailId.value = card.id;
 }
 
 function openDetail(card: DictWordCard): void {
@@ -274,6 +386,8 @@ function clearSpeakingTimer(): void {
 
 async function speakCard(card: DictWordCard): Promise<void> {
   clearSpeakingTimer();
+  clearSentenceTimer();
+  speakingSentenceId.value = null;
   speakingExampleId.value = null;
   speakingId.value = card.id;
   try {
@@ -312,6 +426,7 @@ async function speakExample(example: DictWordExample): Promise<void> {
 
 onBeforeUnmount(() => {
   clearSpeakingTimer();
+  clearSentenceTimer();
 });
 
 onMounted(async () => {
@@ -639,6 +754,46 @@ const preloadText = computed(() => {
   border-radius: 0 0 14px 14px;
 }
 
+
+/* ===== 句子生长：句子点击朗读 + 句中单词点击弹词卡（2026-12-30） ===== */
+.study-token--clickable {
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.15s, color 0.15s;
+  padding: 0 1px;
+}
+.study-token--clickable:hover {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+.study-token--clickable:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+.study-grow-hint {
+  flex-shrink: 0;
+  align-self: center;
+  font-size: 12px;
+  color: #7dd3fc;
+  white-space: nowrap;
+  transition: color 0.18s;
+}
+.study-card--clickable:hover .study-grow-hint {
+  color: #0284c7;
+}
+.study-card--speaking {
+  border-color: #7dd3fc;
+  box-shadow: 0 6px 20px rgba(125, 211, 252, 0.28);
+}
+.study-card--speaking .study-grow-hint {
+  color: #0284c7;
+  font-weight: 600;
+}
+@media (max-width: 768px) {
+  .study-grow-hint {
+    font-size: 11px;
+  }
+}
 
 /* jp-study-motion：统一入场/交互动效（2026-12-26） */
 .study-entry {

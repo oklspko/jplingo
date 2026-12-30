@@ -1,7 +1,7 @@
 {
-  "version": "sha256:340b1ca3f857c58636a247d49d3da0fa",
+  "version": "sha256:4008b847260982d171e3ee030e20c63b",
   "base": "https://www.jplingo.cn",
-  "bytes": 16062411,
+  "bytes": 16058655,
   "files": [
     {
       "path": "courses/course-pack.json",
@@ -10,8 +10,8 @@
     },
     {
       "path": "courses/course-packs.json",
-      "size": 12187,
-      "sha256": "63fd27f214ee986ad8bc75f283493c5e98d050c75226d560f46fead6f0b32b00"
+      "size": 7470,
+      "sha256": "4472d693deafc0af1f5a4824f4ad44a3130602a300148f6275de74c9087cb963"
     },
     {
       "path": "courses/jp-gaokao/course-pack.json",
@@ -430,8 +430,8 @@
     },
     {
       "path": "courses/jp-kana/course-pack.json",
-      "size": 167,
-      "sha256": "144968922bc73b58b919100835aa678b421307e6db66d497f15efabc8980591b"
+      "size": 198,
+      "sha256": "25f7da5dd831191cee6177246a2214bc667228c7a7bfe1e436099f07eacbe461"
     },
     {
       "path": "courses/jp-kana/jp-kana-01.json",
@@ -449,14 +449,19 @@
       "sha256": "d169bfa79e11683a9e41a6ef371a5b933f3126289a3b57280b0528320d85376f"
     },
     {
-      "path": "courses/jp-kana/jp-kana-04.json",
-      "size": 5891,
-      "sha256": "0c51137c0adb558ebd39fa13d3d8e76aeb09d0ced12f28d87c89a1fc4bda6e1b"
+      "path": "courses/jp-kana/jp-kana-06.json",
+      "size": 5707,
+      "sha256": "e73b308523e3c4fcd1cfc685067dd02d017f1a000c53f844054bb17c611d945a"
     },
     {
-      "path": "courses/jp-kana/jp-kana-05.json",
-      "size": 6695,
-      "sha256": "6dd51d94a4b6d8d2d37d812de88bb6fd7e675783a330cbb5d4adc210571f526e"
+      "path": "courses/jp-kana/jp-kana-07.json",
+      "size": 3160,
+      "sha256": "2fc83191ee61df8354f1530f4b8cefb6833f981bfd6cfa47f4f6f6e82a5ef4ff"
+    },
+    {
+      "path": "courses/jp-kana/jp-kana-08.json",
+      "size": 4649,
+      "sha256": "d2288aad3a24765334caaed1273f53167d5779e1438cf4d8791221585d14ea75"
     },
     {
       "path": "courses/jp-n1/course-pack.json",

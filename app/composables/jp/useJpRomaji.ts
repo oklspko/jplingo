@@ -5,7 +5,10 @@ export function isSingleKanaCourseId(courseId: string): boolean {
   return (
     courseId === "jp-kana-01" ||
     courseId === "jp-kana-02" ||
-    courseId === "jp-kana-03"
+    courseId === "jp-kana-03" ||
+    courseId === "jp-kana-06" ||
+    courseId === "jp-kana-07" ||
+    courseId === "jp-kana-08"
   );
 }
 

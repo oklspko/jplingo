@@ -1,6 +1,6 @@
 # route: /jp-me/
 # source: headless-browser-cdp
-# appVersion: 1.2.68
+# appVersion: 1.2.73
 # title: jp-lingo · 日语连词成句
 # visible-nodes: 144
 # html-bytes-bucket: ~20000
@@ -9,14 +9,14 @@
 # --- visible text ---
 📚
 课程
-📥
-课程下载
 📋
 记录
 📖
 语法
 👤
 我的
+📥
+课程下载
 👤
 我的
 学习数据

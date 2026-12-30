@@ -91,7 +91,7 @@
                   <p class="pack-desc">{{ pack.description }}</p>
                   <div class="course-list">
                     <a
-                      v-if="isVocabPack(pack.id)"
+                      v-if="supportsMixedTest(pack.id)"
                       class="course-card mixed-test-card"
                       :href="mixedGameUrl(pack.id)"
                     >
@@ -180,7 +180,7 @@
                         <p class="pack-desc">{{ pack.description }}</p>
                         <div class="course-list">
                           <a
-                            v-if="isVocabPack(pack.id)"
+                            v-if="supportsMixedTest(pack.id)"
                             class="course-card mixed-test-card"
                             :href="mixedGameUrl(pack.id)"
                           >
@@ -332,7 +332,7 @@ import {
 import { toggleSet } from "~/utils/jpCollection";
 // 模板里有 `v-if="isVocabPack(pack.id)"`（两处）——它必须留在页面作用域里，
 // 不能只放进 useJpHomePacks（那样模板绑定会变成未定义，运行时才炸，构建不报错）。
-import { isVocabPack } from "~/composables/jp/useJpCourses";
+import { isVocabPack, supportsMixedTest } from "~/composables/jp/useJpCourses";
 import { useJpHomeCourses } from "~/composables/jp/useJpHomeCourses";
 import { useJpHomePacks } from "~/composables/jp/useJpHomePacks";
 import { useJpHomeUiState } from "~/composables/jp/useJpHomeUiState";
@@ -1022,6 +1022,17 @@ onUnmounted(() => document.removeEventListener("click", closeAllMenus));
    平时保持 hidden 以正确裁出圆角（否则渐变/背景会顶破圆角）。 */
 .course-pack.menu-open,
 .vocab-collection.menu-open {
+  overflow: visible;
+}
+
+/* 三点菜单层级修复（2026-12-30）：打开的菜单要浮在后面的「单词课程」收纳区之上，
+   并且收纳区内部课程包打开菜单时，不能被 .vocab-collection 的 overflow: hidden 裁切。 */
+.course-pack.menu-open,
+.vocab-collection.menu-open {
+  position: relative;
+  z-index: 60;
+}
+.vocab-collection:has(.course-pack.menu-open) {
   overflow: visible;
 }
 

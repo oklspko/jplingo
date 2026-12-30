@@ -265,7 +265,9 @@ import {
   buildPracticeOrder,
   shuffle,
   isMixedCourse,
+  isKanaPack,
   isVocabPack,
+  isCycleTestPack,
 } from "~/composables/jp/useJpCourses";
 import {
   CYCLE_PASS_STREAK,
@@ -319,7 +321,8 @@ const isMixed = computed(
 );
 
 // ===== 单词「循环测试」：连续答对 3 次才通过并写入记录（分类单词课 + 无分类测试共用）=====
-const isCycleTest = computed(() => isVocabPack(coursePackId.value));
+// 循环测试（底层规则）：词汇包 / 五十音 / 任意单词型课程（含上传导入的单词课程）→ loadCourseData 里按语句判定
+const isCycleTest = ref(false);
 /** 每个词已追加过的批次（上限 CYCLE_MAX_EXTRA_BATCHES；仅本次会话） */
 const cycleExtras = reactive<Record<string, number>>({});
 /** 本次会话已通过（连对 3 次）的词 —— 只用于进度条显示，不是「已掌握」的判定数据 */
@@ -746,6 +749,7 @@ async function loadCourseData() {
   } catch {}
   const data = await fetchCourse(packId, id);
   let list = data.statements || [];
+  isCycleTest.value = isCycleTestPack(packId, list);
   allMastered.value = false;
   mixedEmpty.value = false;
   if (isMixed.value) {
@@ -759,7 +763,7 @@ async function loadCourseData() {
   resetCycleState();
   if (isCycleTest.value) {
     // 循环测试：每个词先只排一次，之后按「连续答对 3 次」动态追加（见 onCorrect / onWrong）
-    list = buildCycleQueue(list, shuffle, isMixed.value);
+    list = buildCycleQueue(list, shuffle, isMixed.value || isKanaPack(packId));
     cycleTotal.value = list.length;
   }
   statements.value = (
@@ -916,6 +920,10 @@ function onWrong(stmt: JpStatement) {
     // 答错：连续计数清零 + 撤销 passed（recordWrong 一起做），并自动追加 5 次重复
     const key = stmt.japanese;
     vocabMemory.recordWrong(key);
+    // 2026-12-30 优化：错词不会在接下来 3 个单词内再训练 —— 先清掉紧邻的副本（若有），再按 5–7 词间隔插入
+    for (let i = Math.min(statements.value.length - 1, currentIndex.value + 3); i > currentIndex.value; i--) {
+      if (statements.value[i]?.japanese === key) statements.value.splice(i, 1);
+    }
     const batches = cycleExtras[key] || 0;
     if (batches < CYCLE_MAX_EXTRA_BATCHES) {
       cycleExtras[key] = batches + 1;

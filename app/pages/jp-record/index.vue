@@ -132,6 +132,8 @@ import {
   fetchCourse,
   classifyKind,
   isVocabPack,
+  supportsMixedTest,
+  isCycleTestPack,
   mixedCourseIdOf,
   isMixedCourse,
   type LearnedKind,
@@ -224,7 +226,7 @@ async function doLoad() {
     for (const cid of p.courses || []) packOfCourse.set(cid, p.id);
     // 词汇包还有虚拟的「无分类测试」课程（id = <pack>-all，不在 p.courses 里）。
     // 不登记它，记录页就会把它的记录整批丢掉。
-    if (isVocabPack(p.id)) packOfCourse.set(mixedCourseIdOf(p.id), p.id);
+    if (supportsMixedTest(p.id)) packOfCourse.set(mixedCourseIdOf(p.id), p.id);
   }
 
   // 兜底：课程 id → 课程包的映射不能只依赖 p.courses（热更新缓存里的 course-packs.json
@@ -272,7 +274,7 @@ async function doLoad() {
     const packTitle = packTitleMap.get(packId) || packId;
     const course = await getCourse(packId, cid);
     // 「已掌握」的唯一来源：词级掌握状态（RULES.md 第 1 节）。只有词汇包有这个概念。
-    const mastery = isVocabPack(packId) ? useJpVocabMemory(packId) : null;
+    const mastery = isCycleTestPack(packId, course.statements || []) ? useJpVocabMemory(packId) : null;
 
     // 记录里属于这门课的 key（cid/xxx）
     const prefix = `${cid}/`;

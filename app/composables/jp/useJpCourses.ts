@@ -17,13 +17,54 @@ export function isVocabPack(packId: string): boolean {
   return VOCAB_PACK_IDS.includes(packId);
 }
 
+export const KANA_PACK_ID = "jp-kana";
+
+/** 五十音课程包（平假名 + 片假名 单字课） */
+export function isKanaPack(packId: string): boolean {
+  return packId === KANA_PACK_ID;
+}
+
+/**
+ * 支持「无分类测试」虚拟课程 / 循环测试的课程包：
+ * 词汇包（高考 + N5–N1）之外，五十音也走同一套（2026-12-30：五十音参考单词课程，乱序）。
+ */
+export function supportsMixedTest(packId: string): boolean {
+  return isVocabPack(packId) || isKanaPack(packId);
+}
+
+/**
+ * 单词型课程：所有语句都是单个单词（tokens ≤ 1）。
+ * 2026-12-30：把「单词循环测试」（连对 3 次通过 → 掌握；答错清零并重训）下沉为底层规则，
+ * 上传/导入的单词课程（教材分课单词等）不再依赖 VOCAB_PACK_IDS 白名单。
+ */
+export function isWordStatements(statements: JpStatement[]): boolean {
+  return statements.length > 0 && statements.every((s) => (s.tokens?.length || 1) <= 1);
+}
+
+/**
+ * 是否使用单词「循环测试」：
+ *   · 词汇包（高考、N5–N1）· 五十音（平/片假名）
+ *   · 任何单词型课程（含社区上传/导入的单词课程）
+ *   · 变形练习（jp-transform）与句子生长（jp-growing）有各自的练习形态，不走循环测试
+ */
+export function isCycleTestPack(packId: string, statements: JpStatement[]): boolean {
+  if (isVocabPack(packId) || isKanaPack(packId)) return true;
+  if (packId === "jp-transform" || packId === "jp-growing") return false;
+  return isWordStatements(statements);
+}
+
+/** 循环测试的理论题数 = 去重后的词数（高考词库每词存 3 份 → 30 词而非 90 题） */
+export function cycleTestCount(statements: JpStatement[]): number {
+  return new Set(statements.map((s) => s.japanese)).size;
+}
+
 // 无分类测试的虚拟课程 id：不存在对应 JSON，进入练习时动态聚合该包全部词库
 export function mixedCourseIdOf(packId: string): string {
   return `${packId}-all`;
 }
 
 export function isMixedCourse(packId: string, courseId: string): boolean {
-  return isVocabPack(packId) && courseId === mixedCourseIdOf(packId);
+  return supportsMixedTest(packId) && courseId === mixedCourseIdOf(packId);
 }
 
 export type LearnedKind = "word" | "sentence" | "kana";
@@ -105,11 +146,12 @@ export async function fetchCourseMeta(
   try {
     const course = await fetchCourse(packId, courseId);
     // 词汇课（含无分类测试）走循环测试：题数按「每词 1 遍」显示，追加由练习页按答题情况决定
-    const vocab = isVocabPack(packId);
-    return {
-      title: course.title || courseId,
-      count: getPracticeCount(course.coursePackId || packId, course.statements || [], vocab ? 1 : undefined),
-    };
+    const st = course.statements || [];
+    // 2026-12-30：循环测试课程（词汇包 / 五十音 / 导入的单词课程）题数 = 去重词数（高考 30 词 → 30 题，不再 90）
+    const count = isCycleTestPack(course.coursePackId || packId, st)
+      ? cycleTestCount(st)
+      : getPracticeCount(course.coursePackId || packId, st);
+    return { title: course.title || courseId, count };
   } catch {
     return { title: courseId, count: 0 };
   }
