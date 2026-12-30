@@ -1,5 +1,5 @@
 <template>
-  <aside class="jp-sidebar">
+  <aside class="jp-sidebar" style="backdrop-filter: blur(18px) saturate(1.25); -webkit-backdrop-filter: blur(18px) saturate(1.25)">
     <a href="/jp-home" class="sidebar-header">
       <JpLogo :size="40" />
       <div class="title-block">
