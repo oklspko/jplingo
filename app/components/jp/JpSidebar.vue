@@ -61,6 +61,7 @@ async function onLogout() {
 
 const mainTabs = [
   { key: "home", label: "课程", icon: "📚", path: "/jp-home" },
+  { key: "courses", label: "课程下载", icon: "📥", path: "/jp-courses" },
   { key: "record", label: "记录", icon: "📋", path: "/jp-record" },
   { key: "grammar", label: "语法", icon: "📖", path: "/jp-kana-chart" },
   { key: "me", label: "我的", icon: "👤", path: "/jp-me" },

@@ -1,14 +1,16 @@
 # route: /jp-kana-chart/
 # source: headless-browser-cdp
-# appVersion: 1.2.45
+# appVersion: 1.2.68
 # title: jp-lingo · 日语连词成句
-# visible-nodes: 44
+# visible-nodes: 46
 # html-bytes-bucket: ~230000
-# tags: a=12 aside=1 body=1 div=12 footer=1 h1=1 h2=7 header=1 img=1 main=1 nav=1 p=4 section=7 span=38
+# tags: a=13 aside=1 body=1 div=12 footer=1 h1=1 h2=7 header=1 img=1 main=1 nav=1 p=4 section=7 span=40
 # ids: [role=button]=7 #__nuxt=1 #teleports=1
 # --- visible text ---
 📚
 课程
+📥
+课程下载
 📋
 记录
 📖

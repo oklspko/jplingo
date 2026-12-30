@@ -4,6 +4,7 @@
     <main class="jp-page-main">
       <div class="home-container">
         <header class="home-header">
+            <div v-if="communityNotice" class="community-update-notice">{{ communityNotice }}</div>
           <h1>jp-lingo</h1>
           <p class="subtitle">用连词成句的方式学习日语</p>
           <div v-if="showBeginnerTip" class="beginner-tip">
@@ -315,6 +316,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
+import { checkCommunityUpdates, communityNotice, reloadCommunity } from "~/composables/jp/useJpCommunity";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
 import {
   importPackFromUrl,
@@ -416,6 +418,15 @@ const { showBeginnerTip, toggleTipConfirm, dismissTipForever, dismissTipOnce } =
   useJpHomeTip(tipConfirmOpen);
 
 onMounted(loadAll);
+// 社区课程：已导入的课程有新版本（审核通过）→ 自动写回本机课程（2026-12-30）
+onMounted(async () => {
+  reloadCommunity();
+  try {
+    await checkCommunityUpdates();
+  } catch (err) {
+    console.warn("检查社区课程更新失败：", err);
+  }
+});
 
 onMounted(() => {
   document.addEventListener("click", closeAllMenus);
@@ -1441,5 +1452,18 @@ onUnmounted(() => document.removeEventListener("click", closeAllMenus));
   .vocab-collection {
     animation: none;
   }
+}
+
+.community-update-notice {
+  margin: 0 auto 12px;
+  max-width: 720px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: var(--jp-primary-soft, #e0f2fe);
+  border: 1px solid var(--jp-border-strong, #bae6fd);
+  color: var(--jp-primary-deep, #075985);
+  font-size: 13px;
+  text-align: center;
+  animation: jp-rise 0.24s var(--jp-ease-out, ease) both;
 }
 </style>
