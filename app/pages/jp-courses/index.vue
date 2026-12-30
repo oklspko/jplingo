@@ -78,6 +78,10 @@
             </li>
           </ul>
         </section>
+
+        <p class="admin-entry">
+          <a href="/jp-admin">🛡️ 管理员审核入口 →</a>
+        </p>
       </div>
     </main>
 
@@ -665,6 +669,20 @@ onMounted(async () => {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 6px;
+}
+.admin-entry {
+  margin-top: 34px;
+  text-align: center;
+}
+.admin-entry a {
+  font-size: 12px;
+  color: var(--jp-text-3, #6fa9c8);
+  text-decoration: none;
+  transition: color 0.18s var(--jp-ease-out, ease);
+}
+.admin-entry a:hover {
+  color: var(--jp-primary-strong, #0284c7);
+  text-decoration: underline;
 }
 @media (max-width: 768px) {
   .community-container {
