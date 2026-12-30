@@ -1056,9 +1056,11 @@ onUnmounted(() => document.removeEventListener("click", closeAllMenus));
   right: 0;
   min-width: 148px;
   background: #ffffff;
-  border: 1px solid #e0f2fe;
+  border: 1px solid #bae6fd;
   border-radius: 10px;
-  box-shadow: 0 10px 28px rgba(7, 89, 133, 0.18);
+  /* 2026-12-31：下拉菜单不要再带大范围暗色光晕阴影 —— 之前 0 10px 28px 的阴影会糊在下面的课程包方框上，像被遮挡。
+     改为紧贴边框的极轻阴影 + 清晰边框，只保留 1–2px 的层次感。 */
+  box-shadow: 0 1px 3px rgba(7, 89, 133, 0.08);
   padding: 5px;
   z-index: 30;
   display: flex;
