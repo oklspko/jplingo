@@ -9,7 +9,7 @@
           <h1>管理后台</h1>
           <p class="admin-login-tip">审核、管理用户上传的社区课程</p>
           <label class="admin-field">管理账号
-            <input v-model="account" class="c-input" autocomplete="username" placeholder="账号" @keyup.enter="doLogin" />
+            <input v-model="account" class="c-input" autocomplete="username" placeholder="管理账号（服务器模式：admin@jplingo.cn）" @keyup.enter="doLogin" />
           </label>
           <label class="admin-field">密码
             <input v-model="password" class="c-input" type="password" autocomplete="current-password" placeholder="密码" @keyup.enter="doLogin" />
@@ -89,6 +89,7 @@ import {
   COMMUNITY_ADMIN_ACCOUNT,
   COMMUNITY_ADMIN_PASSWORD,
   communityAdmin,
+  initCommunity,
   listAllCommunityCourses,
   loginCommunityAdmin,
   logoutCommunityAdmin,
@@ -142,44 +143,59 @@ function statusLabel(s: string): string {
   return s === "approved" ? "已通过 ✓" : s === "rejected" ? "未通过 ✗" : "待审核";
 }
 
-function doLogin(): void {
+async function doLogin(): Promise<void> {
   loginError.value = "";
-  if (!loginCommunityAdmin(account.value, password.value)) {
+  if (!(await loginCommunityAdmin(account.value, password.value))) {
     loginError.value = "账号或密码不正确";
     return;
   }
   account.value = "";
   password.value = "";
-  reloadCommunity();
   showNotice("已登录管理后台");
 }
-function doLogout(): void {
-  logoutCommunityAdmin();
+async function doLogout(): Promise<void> {
+  await logoutCommunityAdmin();
   showNotice("");
   loginError.value = "";
 }
-function approve(c: CommunityCourse): void {
-  reviewCommunityCourse(c.id, "approve");
-  showNotice(`已通过「${c.title}」→ 已上架到课程下载页`);
+async function approve(c: CommunityCourse): Promise<void> {
+  try {
+    await reviewCommunityCourse(c.id, "approve");
+    showNotice(`已通过「${c.title}」→ 已上架到课程下载页`);
+  } catch (err: any) {
+    showNotice("操作失败：" + (err?.message || "未知错误"));
+  }
 }
-function reject(c: CommunityCourse): void {
+async function reject(c: CommunityCourse): Promise<void> {
   const note = typeof window !== "undefined" ? window.prompt(`拒绝「${c.title}」的原因（可选）：`, "") : "";
   if (note === null) return;
-  reviewCommunityCourse(c.id, "reject", note || "");
-  showNotice(`已拒绝「${c.title}」`);
+  try {
+    await reviewCommunityCourse(c.id, "reject", note || "");
+    showNotice(`已拒绝「${c.title}」`);
+  } catch (err: any) {
+    showNotice("操作失败：" + (err?.message || "未知错误"));
+  }
 }
-function unpublish(c: CommunityCourse): void {
-  unpublishCommunityCourse(c.id);
-  showNotice(`已下架「${c.title}」（回到待审核）`);
+async function unpublish(c: CommunityCourse): Promise<void> {
+  try {
+    await unpublishCommunityCourse(c.id);
+    showNotice(`已下架「${c.title}」（回到待审核）`);
+  } catch (err: any) {
+    showNotice("操作失败：" + (err?.message || "未知错误"));
+  }
 }
-function remove(c: CommunityCourse): void {
+async function remove(c: CommunityCourse): Promise<void> {
   if (typeof window !== "undefined" && !window.confirm(`彻底删除「${c.title}」？`)) return;
-  deleteCommunityCourse(c.id);
-  showNotice(`已删除「${c.title}」`);
+  try {
+    await deleteCommunityCourse(c.id);
+    showNotice(`已删除「${c.title}」`);
+  } catch (err: any) {
+    showNotice("操作失败：" + (err?.message || "未知错误"));
+  }
 }
 
-onMounted(() => {
-  reloadCommunity();
+onMounted(async () => {
+  await initCommunity();
 });
 </script>
 

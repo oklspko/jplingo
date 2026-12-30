@@ -16,6 +16,10 @@
           </div>
         </header>
 
+        <div v-if="communityMode === 'local'" class="community-mode-tip">
+          当前为<strong>本机模式</strong>（数据只保存在这个浏览器里 · 演示管理员 admin / jplingo-admin）—— 服务器版需先在服务器执行 <code>0002_community_courses.sql</code>
+        </div>
+
         <div v-if="notice" class="community-notice">{{ notice }}</div>
 
         <div class="community-toolbar">
@@ -135,6 +139,8 @@ import JpSidebar from "~/components/jp/JpSidebar.vue";
 import {
   checkCommunityUpdates,
   communityAdmin,
+  communityMode,
+  initCommunity,
   deleteCommunityCourse,
   downloadCommunityCourse,
   importCommunityCourse,
@@ -260,7 +266,7 @@ async function submitUpload(): Promise<void> {
   }
   submitting.value = true;
   try {
-    const c = submitCommunityCourse({
+    const c = await submitCommunityCourse({
       title: uploadTitle.value,
       description: uploadDesc.value,
       author: uploadAuthor.value || "匿名作者",
@@ -297,21 +303,25 @@ async function doDownload(c: CommunityCourse): Promise<void> {
     showNotice("下载失败：" + (err?.message || "未知错误"));
   }
 }
-function doDelete(c: CommunityCourse): void {
+async function doDelete(c: CommunityCourse): Promise<void> {
   if (typeof window !== "undefined" && !window.confirm(`删除「${c.title}」？`)) return;
-  deleteCommunityCourse(c.id);
-  showNotice(`已删除「${c.title}」`);
+  try {
+    await deleteCommunityCourse(c.id);
+    showNotice(`已删除「${c.title}」`);
+  } catch (err: any) {
+    showNotice("删除失败：" + (err?.message || "未知错误"));
+  }
 }
 
 async function refresh(): Promise<void> {
-  reloadCommunity();
+  await initCommunity(true);
   const r = await checkCommunityUpdates();
   if (r.updated.length) showNotice(`已自动更新课程：${r.updated.join("、")}`);
   else showNotice("已刷新课程列表（没有需要更新的课程）");
 }
 
 onMounted(async () => {
-  reloadCommunity();
+  await initCommunity();
   const r = await checkCommunityUpdates();
   if (r.updated.length) showNotice(`已自动更新课程：${r.updated.join("、")}`);
 });
@@ -350,6 +360,21 @@ onMounted(async () => {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+.community-mode-tip {
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.community-mode-tip code {
+  background: #fef3c7;
+  padding: 1px 6px;
+  border-radius: 6px;
 }
 .community-notice {
   margin: 12px 0;

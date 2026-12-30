@@ -1,12 +1,14 @@
 // 社区课程：上传 → 管理员审核 → 上架 → 下载 / 导入 → 后续版本自动更新
 //
-// 当前部署没有可用的服务端（自托管 Supabase 未开放建表给本机），所以社区数据先存
-// 本机 localStorage（同一浏览器多标签共享）。数据形状与后续迁 Supabase 的表
-// community_courses（见 self-host/db/0002_community_courses.sql）保持一致。
+// 双模式（自动）：
+//   · 服务器模式：线上 Supabase（api.jplingo.cn）里有 community_courses 表 → 走服务端（真·跨用户）
+//   · 本机模式：表还没建（没跑 self-host/db/0002_community_courses.sql）→ 回退 localStorage
+// initCommunity() 会探测表是否存在并切换；页面 onMounted 时调用。
 import { ref } from "vue";
 import type { JpCourse, JpCoursePack } from "~/types/jp";
 import { importPackFromData } from "~/composables/jp/useJpImportedPacks";
 import { buildSingleCoursePack, saveOrShareJson } from "~/composables/jp/useJpExport";
+import { useJpSupabaseClient } from "~/composables/jp/useJpAuth";
 
 export type CommunityStatus = "pending" | "approved" | "rejected";
 
@@ -32,6 +34,7 @@ export interface CommunityCourse {
   statementCount: number;
   packIds: string[];
   payload: CommunityPayload;
+  ownerId?: string;
 }
 
 export interface CommunitySubscription {
@@ -45,7 +48,7 @@ const STORE_KEY = "jp-lingo-community-v1";
 const SUBS_KEY = "jp-lingo-community-subs-v1";
 const ADMIN_KEY = "jp-lingo-community-admin-v1";
 
-/** 演示管理账号（本机版固定账号；后续接服务器后改成 Supabase 账号 + community_admins 表） */
+/** 本机模式的演示管理账号（服务器模式：用 Supabase 账号 admin@jplingo.cn + community_admins 表） */
 export const COMMUNITY_ADMIN_ACCOUNT = "admin";
 export const COMMUNITY_ADMIN_PASSWORD = "jplingo-admin";
 
@@ -53,7 +56,14 @@ export const communityCourses = ref<CommunityCourse[]>([]);
 export const communitySubs = ref<CommunitySubscription[]>([]);
 export const communityAdmin = ref(false);
 export const communityNotice = ref("");
+/** "server" = Supabase 服务端（跨用户）；"local" = 本机 localStorage 回退 */
+export const communityMode = ref<"local" | "server">("local");
 let loaded = false;
+let serverChecked = false;
+
+function sb() {
+  return useJpSupabaseClient();
+}
 
 function readJson<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -83,7 +93,7 @@ export function ensureCommunityLoaded(): void {
   } catch {}
 }
 
-/** 重新从 localStorage 读取（别的标签页改过数据时用） */
+/** 只重新读本机存储（本机模式用） */
 export function reloadCommunity(): void {
   loaded = false;
   ensureCommunityLoaded();
@@ -96,6 +106,92 @@ function persistSubs(): void {
   writeJson(SUBS_KEY, communitySubs.value);
 }
 
+// ============ 服务端 ============
+
+function rowToCourse(row: any): CommunityCourse {
+  return {
+    id: String(row.id),
+    title: row.title || "",
+    description: row.description || "",
+    author: row.author || "匿名作者",
+    level: row.level || "",
+    status: (row.status || "pending") as CommunityStatus,
+    version: Number(row.version) || 1,
+    createdAt: row.created_at || "",
+    updatedAt: row.updated_at || row.created_at || "",
+    reviewNote: row.review_note || "",
+    reviewedAt: row.reviewed_at || "",
+    downloads: Number(row.downloads) || 0,
+    courseCount: Number(row.course_count) || 0,
+    statementCount: Number(row.statement_count) || 0,
+    packIds: Array.isArray(row.pack_ids) ? row.pack_ids : [],
+    payload: row.payload as CommunityPayload,
+    ownerId: row.owner_id || undefined,
+  };
+}
+
+async function loadServerCourses(): Promise<void> {
+  try {
+    const { data, error } = await sb()
+      .from("community_courses")
+      .select("*")
+      .order("updated_at", { ascending: false });
+    if (error) {
+      console.warn("[community] 读取课程失败：", error.message);
+      return;
+    }
+    communityCourses.value = (data || []).map(rowToCourse);
+    loaded = true;
+  } catch (err) {
+    console.warn("[community] 读取课程异常：", err);
+  }
+}
+
+async function restoreAdminSession(): Promise<void> {
+  try {
+    const { data } = await sb().auth.getSession();
+    const user = data.session?.user;
+    if (!user) {
+      communityAdmin.value = false;
+      return;
+    }
+    const { data: row } = await sb()
+      .from("community_admins")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+    communityAdmin.value = !!row;
+  } catch {
+    communityAdmin.value = false;
+  }
+}
+
+/**
+ * 探测并初始化社区数据：能用服务端就用服务端（communityMode = "server"），否则本机模式。
+ * 页面 onMounted 时调用（传 force=true 可强制刷新）。
+ */
+export async function initCommunity(force = false): Promise<void> {
+  ensureCommunityLoaded();
+  if (typeof window === "undefined") return;
+  if (serverChecked && !force) return;
+  serverChecked = true;
+  try {
+    const { error } = await sb().from("community_courses").select("id").limit(1);
+    if (error) {
+      communityMode.value = "local";
+      return;
+    }
+    communityMode.value = "server";
+    await loadServerCourses();
+    await restoreAdminSession();
+  } catch (err) {
+    console.warn("[community] 探测服务端失败，使用本机模式：", err);
+    communityMode.value = "local";
+  }
+}
+
+// ============ 列表 ============
+
 export function listApprovedCommunityCourses(): CommunityCourse[] {
   ensureCommunityLoaded();
   return communityCourses.value
@@ -103,6 +199,7 @@ export function listApprovedCommunityCourses(): CommunityCourse[] {
     .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
 }
 
+/** 我的上传：本机模式=全部（都是本机传的）；服务端模式=只算自己的 */
 export function listMyCommunityCourses(): CommunityCourse[] {
   ensureCommunityLoaded();
   return [...communityCourses.value].sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
@@ -194,7 +291,6 @@ export interface SubmitCommunityInput {
   author?: string;
   level?: string;
   payload: CommunityPayload;
-  /** 传入 = 给已有课程上传新版本（version+1，重新进入待审核） */
   existingId?: string;
 }
 
@@ -202,16 +298,73 @@ function nowIso(): string {
   return new Date().toISOString();
 }
 
-export function submitCommunityCourse(input: SubmitCommunityInput): CommunityCourse {
+export async function submitCommunityCourse(input: SubmitCommunityInput): Promise<CommunityCourse> {
   ensureCommunityLoaded();
   const title = (input.title || "").trim();
   if (!title) throw new Error("请填写课程标题");
   const stats = normalizeCommunityPayload(input.payload);
+  const iso = nowIso();
 
+  if (communityMode.value === "server") {
+    const { data: sess } = await sb().auth.getSession();
+    const user = sess.session?.user;
+    if (!user) throw new Error("请先登录后再上传（右上角 登录 / 注册）");
+    if (input.existingId) {
+      const prev = communityCourses.value.find((c) => c.id === input.existingId);
+      const { data, error } = await sb()
+        .from("community_courses")
+        .update({
+          title,
+          description: (input.description ?? prev?.description ?? "").trim(),
+          author: (input.author ?? prev?.author ?? "").trim(),
+          level: (input.level ?? prev?.level ?? stats.level ?? "").trim(),
+          payload: stats.payload,
+          version: (prev?.version || 1) + 1,
+          status: "pending",
+          review_note: "",
+          reviewed_by: null,
+          reviewed_at: null,
+          course_count: stats.courseCount,
+          statement_count: stats.statementCount,
+          pack_ids: stats.packIds,
+          updated_at: iso,
+        })
+        .eq("id", input.existingId)
+        .select("*")
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      if (!data) throw new Error("没有权限更新这门课程");
+      await loadServerCourses();
+      return rowToCourse(data);
+    }
+    const { data, error } = await sb()
+      .from("community_courses")
+      .insert({
+        owner_id: user.id,
+        owner_email: user.email || "",
+        title,
+        description: (input.description || "").trim(),
+        author: (input.author || "匿名作者").trim() || "匿名作者",
+        level: (input.level ?? stats.level ?? "").trim(),
+        payload: stats.payload,
+        version: 1,
+        status: "pending",
+        course_count: stats.courseCount,
+        statement_count: stats.statementCount,
+        pack_ids: stats.packIds,
+      })
+      .select("*")
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!data) throw new Error("上传失败");
+    await loadServerCourses();
+    return rowToCourse(data);
+  }
+
+  // ---- 本机模式 ----
   const prev = input.existingId
     ? communityCourses.value.find((c) => c.id === input.existingId)
     : undefined;
-  const iso = nowIso();
   if (prev) {
     prev.title = title;
     prev.description = (input.description ?? prev.description ?? "").trim();
@@ -229,7 +382,6 @@ export function submitCommunityCourse(input: SubmitCommunityInput): CommunityCou
     persistCourses();
     return prev;
   }
-
   const course: CommunityCourse = {
     id: "cc-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     title,
@@ -253,17 +405,47 @@ export function submitCommunityCourse(input: SubmitCommunityInput): CommunityCou
   return course;
 }
 
-export function deleteCommunityCourse(id: string): void {
+export async function deleteCommunityCourse(id: string): Promise<void> {
   ensureCommunityLoaded();
+  if (communityMode.value === "server") {
+    const { error } = await sb().from("community_courses").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    await loadServerCourses();
+    return;
+  }
   communityCourses.value = communityCourses.value.filter((c) => c.id !== id);
   persistCourses();
 }
 
 // ============ 管理账号 / 审核 ============
 
-export function loginCommunityAdmin(account: string, password: string): boolean {
-  const ok =
-    account.trim() === COMMUNITY_ADMIN_ACCOUNT && password === COMMUNITY_ADMIN_PASSWORD;
+export async function loginCommunityAdmin(account: string, password: string): Promise<boolean> {
+  ensureCommunityLoaded();
+  if (communityMode.value === "server") {
+    try {
+      const { data, error } = await sb().auth.signInWithPassword({
+        email: account.trim(),
+        password,
+      });
+      if (error || !data.user) return false;
+      const { data: row } = await sb()
+        .from("community_admins")
+        .select("user_id")
+        .eq("user_id", data.user.id)
+        .maybeSingle();
+      if (!row) {
+        await sb().auth.signOut();
+        return false;
+      }
+      communityAdmin.value = true;
+      await loadServerCourses();
+      return true;
+    } catch (err) {
+      console.warn("[community] 管理员登录失败：", err);
+      return false;
+    }
+  }
+  const ok = account.trim() === COMMUNITY_ADMIN_ACCOUNT && password === COMMUNITY_ADMIN_PASSWORD;
   if (!ok) return false;
   communityAdmin.value = true;
   try {
@@ -272,19 +454,42 @@ export function loginCommunityAdmin(account: string, password: string): boolean 
   return true;
 }
 
-export function logoutCommunityAdmin(): void {
+export async function logoutCommunityAdmin(): Promise<void> {
   communityAdmin.value = false;
+  if (communityMode.value === "server") {
+    try {
+      await sb().auth.signOut();
+    } catch {}
+    await loadServerCourses();
+    return;
+  }
   try {
     localStorage.removeItem(ADMIN_KEY);
   } catch {}
 }
 
-export function reviewCommunityCourse(
+export async function reviewCommunityCourse(
   id: string,
   action: "approve" | "reject",
   note = "",
-): CommunityCourse | null {
+): Promise<CommunityCourse | null> {
   ensureCommunityLoaded();
+  if (communityMode.value === "server") {
+    if (!communityAdmin.value) throw new Error("需要管理员登录");
+    const { data: sess } = await sb().auth.getSession();
+    const { error } = await sb()
+      .from("community_courses")
+      .update({
+        status: action === "approve" ? "approved" : "rejected",
+        review_note: action === "reject" ? note.trim() : "",
+        reviewed_by: sess.session?.user?.id ?? null,
+        reviewed_at: nowIso(),
+      })
+      .eq("id", id);
+    if (error) throw new Error(error.message);
+    await loadServerCourses();
+    return communityCourses.value.find((c) => c.id === id) ?? null;
+  }
   if (!communityAdmin.value) throw new Error("需要管理员登录");
   const c = communityCourses.value.find((x) => x.id === id);
   if (!c) return null;
@@ -296,8 +501,18 @@ export function reviewCommunityCourse(
 }
 
 /** 下架已通过的课程（回到待审核） */
-export function unpublishCommunityCourse(id: string): void {
+export async function unpublishCommunityCourse(id: string): Promise<void> {
   ensureCommunityLoaded();
+  if (communityMode.value === "server") {
+    if (!communityAdmin.value) throw new Error("需要管理员登录");
+    const { error } = await sb()
+      .from("community_courses")
+      .update({ status: "pending", reviewed_at: null })
+      .eq("id", id);
+    if (error) throw new Error(error.message);
+    await loadServerCourses();
+    return;
+  }
   if (!communityAdmin.value) throw new Error("需要管理员登录");
   const c = communityCourses.value.find((x) => x.id === id);
   if (!c) return;
@@ -318,13 +533,50 @@ export function isCommunitySubscribed(courseId: string): boolean {
   return communitySubs.value.some((s) => s.courseId === courseId);
 }
 
+async function serverPayloadOf(id: string): Promise<{ payload: CommunityPayload; c: CommunityCourse }> {
+  const { data, error } = await sb()
+    .from("community_courses")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error("找不到该课程");
+  const c = rowToCourse(data);
+  return { payload: c.payload, c };
+}
+
+async function bumpDownloads(id: string, c?: CommunityCourse): Promise<void> {
+  if (communityMode.value === "server") {
+    try {
+      await sb().rpc("increment_community_download", { cid: id });
+      const local = communityCourses.value.find((x) => x.id === id);
+      if (local) local.downloads = (local.downloads || 0) + 1;
+    } catch {}
+    return;
+  }
+  const local = c || communityCourses.value.find((x) => x.id === id);
+  if (local) {
+    local.downloads = (local.downloads || 0) + 1;
+    persistCourses();
+  }
+}
+
 /** 导入课程到本机（写入「导入课程包」→ 首页课程页 / 练习页可直接用）并记下订阅（用于后续自动更新） */
 export async function importCommunityCourse(courseId: string): Promise<CommunityCourse> {
   ensureCommunityLoaded();
-  const c = communityCourses.value.find((x) => x.id === courseId);
-  if (!c) throw new Error("找不到该课程");
+  let c: CommunityCourse | undefined;
+  let payload: CommunityPayload | undefined;
+  if (communityMode.value === "server") {
+    const got = await serverPayloadOf(courseId);
+    c = got.c;
+    payload = got.payload;
+  } else {
+    c = communityCourses.value.find((x) => x.id === courseId);
+    payload = c?.payload;
+  }
+  if (!c || !payload) throw new Error("找不到该课程");
   if (c.status !== "approved") throw new Error("该课程尚未通过审核，暂时不能导入");
-  await importPackFromData(JSON.parse(JSON.stringify(c.payload)));
+  await importPackFromData(JSON.parse(JSON.stringify(payload)));
   const sub = communitySubs.value.find((s) => s.courseId === courseId);
   if (sub) {
     sub.version = c.version;
@@ -339,38 +591,74 @@ export async function importCommunityCourse(courseId: string): Promise<Community
     });
   }
   persistSubs();
-  c.downloads = (c.downloads || 0) + 1;
-  persistCourses();
+  await bumpDownloads(courseId, c);
   return c;
 }
 
 export async function downloadCommunityCourse(courseId: string): Promise<void> {
   ensureCommunityLoaded();
-  const c = communityCourses.value.find((x) => x.id === courseId);
-  if (!c) throw new Error("找不到该课程");
+  let c: CommunityCourse | undefined;
+  let payload: CommunityPayload | undefined;
+  if (communityMode.value === "server") {
+    const got = await serverPayloadOf(courseId);
+    c = got.c;
+    payload = got.payload;
+  } else {
+    c = communityCourses.value.find((x) => x.id === courseId);
+    payload = c?.payload;
+  }
+  if (!c || !payload) throw new Error("找不到该课程");
   if (c.status !== "approved") throw new Error("该课程尚未通过审核");
   const safe = (c.title || "community-course").replace(/[\\/:*?"<>|]/g, "_").slice(0, 60);
-  await saveOrShareJson(c.payload, `jp-lingo-${safe}-v${c.version}.json`);
-  c.downloads = (c.downloads || 0) + 1;
-  persistCourses();
+  await saveOrShareJson(payload, `jp-lingo-${safe}-v${c.version}.json`);
+  await bumpDownloads(courseId, c);
 }
 
 /**
  * 自动更新：已导入的课程如果作者发了新版本并被管理员审核通过 → 自动把新版写回本机导入存储。
- * 由首页 / 课程下载页加载时调用。
+ * 由首页 / 课程下载页加载时调用（先 initCommunity()）。
  */
 export async function checkCommunityUpdates(): Promise<{ updated: string[]; checked: number }> {
   ensureCommunityLoaded();
   const updated: string[] = [];
-  if (!communitySubs.value.length) return { updated, checked: 0 };
-  for (const sub of communitySubs.value) {
-    const c = communityCourses.value.find((x) => x.id === sub.courseId);
+  const subs = [...communitySubs.value];
+  if (!subs.length) return { updated, checked: 0 };
+
+  let pool: CommunityCourse[] = communityCourses.value;
+  if (communityMode.value === "server") {
+    try {
+      const ids = subs.map((s) => s.courseId);
+      const { data, error } = await sb()
+        .from("community_courses")
+        .select("*")
+        .in("id", ids)
+        .eq("status", "approved");
+      if (error) {
+        console.warn("[community] 检查更新失败：", error.message);
+        return { updated, checked: subs.length };
+      }
+      pool = (data || []).map(rowToCourse);
+    } catch (err) {
+      console.warn("[community] 检查更新异常：", err);
+      return { updated, checked: subs.length };
+    }
+  }
+
+  for (const sub of subs) {
+    const c = pool.find((x) => x.id === sub.courseId);
     if (!c || c.status !== "approved") continue;
     if (c.version <= (sub.version || 0)) continue;
     try {
-      await importPackFromData(JSON.parse(JSON.stringify(c.payload)));
+      const payload: CommunityPayload = JSON.parse(JSON.stringify(c.payload));
+      await importPackFromData(payload);
       sub.version = c.version;
       sub.title = c.title;
+      const local = communityCourses.value.find((x) => x.id === c.id);
+      if (local) {
+        local.version = c.version;
+        local.title = c.title;
+        local.payload = payload;
+      }
       updated.push(c.title);
     } catch (err) {
       console.warn("自动更新社区课程失败：", c.title, err);
@@ -380,5 +668,5 @@ export async function checkCommunityUpdates(): Promise<{ updated: string[]; chec
     persistSubs();
     communityNotice.value = `已自动更新课程：${updated.join("、")}`;
   }
-  return { updated, checked: communitySubs.value.length };
+  return { updated, checked: subs.length };
 }

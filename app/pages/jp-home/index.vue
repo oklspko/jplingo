@@ -316,7 +316,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
-import { checkCommunityUpdates, communityNotice, reloadCommunity } from "~/composables/jp/useJpCommunity";
+import { checkCommunityUpdates, communityNotice, initCommunity } from "~/composables/jp/useJpCommunity";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
 import {
   importPackFromUrl,
@@ -420,7 +420,7 @@ const { showBeginnerTip, toggleTipConfirm, dismissTipForever, dismissTipOnce } =
 onMounted(loadAll);
 // 社区课程：已导入的课程有新版本（审核通过）→ 自动写回本机课程（2026-12-30）
 onMounted(async () => {
-  reloadCommunity();
+  await initCommunity();
   try {
     await checkCommunityUpdates();
   } catch (err) {
