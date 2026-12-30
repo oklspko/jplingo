@@ -10,6 +10,7 @@
             <p class="community-sub">
               下载社区分享的日语课程包 · 导入后出现在「课程」页，作者更新后自动同步
             </p>
+            <a v-if="communityAdmin" href="/jp-admin" class="dl-admin-link">🛡️ 审核管理</a>
           </div>
           <div class="dl-stats">
             <div class="dl-stat"><b>{{ approved.length }}</b><span>册课程包</span></div>
@@ -76,6 +77,10 @@
           <div class="empty-emoji">📭</div>
           <p>还没有符合条件的已上架课程。</p>
         </div>
+
+        <p class="admin-entry">
+          <a href="/jp-admin">🛡️ 管理员审核入口 →</a>
+        </p>
       </div>
     </main>
   </div>
@@ -86,6 +91,7 @@ import { computed, onMounted, ref } from "vue";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
 import {
   checkCommunityUpdates,
+  communityAdmin,
   communityMode,
   initCommunity,
   downloadCommunityCourse,
@@ -272,6 +278,36 @@ onMounted(async () => {
 .dl-stat span {
   font-size: 11px;
   opacity: 0.9;
+}
+
+.dl-admin-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s;
+}
+.dl-admin-link:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+.admin-entry {
+  text-align: center;
+  margin: 30px 0 0;
+}
+.admin-entry a {
+  font-size: 13px;
+  color: #7ba7bd;
+  text-decoration: none;
+}
+.admin-entry a:hover {
+  color: #0284c7;
+  text-decoration: underline;
 }
 
 .community-mode-tip {
