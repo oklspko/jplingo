@@ -147,7 +147,7 @@
                   </button>
                   <button type="button" class="c-btn c-btn--ghost" @click="resetEdit(c)">还原</button>
                   <button type="button" class="c-btn c-btn--ghost" @click="closeManage">取消</button>
-                  <span class="owner-tip">保存后进入待审核，管理员通过后重新上架（版本 +1）</span>
+                  <span class="owner-tip">{{ ownerTip }}</span>
                 </div>
               </div>
             </li>
@@ -284,6 +284,13 @@ const editTitle = ref("");
 const editLevel = ref("");
 const editDesc = ref("");
 const saving = ref(false);
+// 管理员（含既是上传者又是管理员的 lsp）改元数据即时生效（guard 触发器对 admin 跳过）；
+// 普通上传者保存后会被 guard 置为 pending，需管理员审核通过后重新上架。
+const ownerTip = computed(() =>
+  communityAdmin.value
+    ? "你是管理员：保存后立即生效（无需审核）"
+    : "保存后进入待审核，管理员通过后重新上架",
+);
 const editLevelOptions = computed(() => {
   const set = new Set<string>(BASE_LEVELS);
   if (editLevel.value) set.add(editLevel.value);
@@ -322,7 +329,11 @@ async function saveManage(c: CommunityCourse): Promise<void> {
       description: editDesc.value,
     });
     manageId.value = null;
-    showNotice(`已保存「${updated.title || c.title}」→ 已进入待审核，管理员通过后重新上架 ✓`);
+    if (updated.status === "approved") {
+      showNotice(`已保存「${updated.title || c.title}」✓`);
+    } else {
+      showNotice(`已保存「${updated.title || c.title}」→ 已进入待审核，管理员通过后重新上架 ✓`);
+    }
   } catch (err: any) {
     showNotice("保存失败：" + (err?.message || "未知错误"));
   } finally {
