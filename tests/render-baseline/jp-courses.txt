@@ -1,6 +1,6 @@
 # route: /jp-courses/
 # source: headless-browser-cdp
-# appVersion: 1.2.70
+# appVersion: 1.2.72
 # title: jp-lingo · 日语连词成句
 # visible-nodes: 33
 # html-bytes-bucket: ~8300
@@ -22,7 +22,7 @@
 ⬆️ 上传课程
 当前为
 本机模式
-（数据只保存在这个浏览器里 · 演示管理员 admin / jplingo-admin）—— 服务器版需先在服务器执行
+（数据只保存在这个浏览器里）—— 服务器版需先在服务器执行
 0002_community_courses.sql
 全部等级
 🔄 刷新 / <更新检查>

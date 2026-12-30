@@ -17,7 +17,8 @@
 
 ## 管理账号（演示）
 
-- 账号 `admin` / 密码 `jplingo-admin`（`COMMUNITY_ADMIN_ACCOUNT` / `COMMUNITY_ADMIN_PASSWORD`，见 `useJpCommunity.ts`）
+- **审核账号（服务器模式）：lsp → `1661769641@qq.com` / `123456`**（该 user_id 已在服务端 `community_admins` 表中；登录 `/jp-admin/` 即可审核）
+- 本机模式回退用的演示账号：`admin` / `jplingo-admin`（`COMMUNITY_ADMIN_ACCOUNT` / `COMMUNITY_ADMIN_PASSWORD`，仅表不存在时的本机回退；界面上不再显示提示）
 
 ## 数据存哪
 

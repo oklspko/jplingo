@@ -17,7 +17,7 @@
         </header>
 
         <div v-if="communityMode === 'local'" class="community-mode-tip">
-          当前为<strong>本机模式</strong>（数据只保存在这个浏览器里 · 演示管理员 admin / jplingo-admin）—— 服务器版需先在服务器执行 <code>0002_community_courses.sql</code>
+          当前为<strong>本机模式</strong>（数据只保存在这个浏览器里）—— 服务器版需先在服务器执行 <code>0002_community_courses.sql</code>
         </div>
 
         <div v-if="notice" class="community-notice">{{ notice }}</div>

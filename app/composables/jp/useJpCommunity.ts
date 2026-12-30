@@ -48,7 +48,7 @@ const STORE_KEY = "jp-lingo-community-v1";
 const SUBS_KEY = "jp-lingo-community-subs-v1";
 const ADMIN_KEY = "jp-lingo-community-admin-v1";
 
-/** 本机模式的演示管理账号（服务器模式：用 Supabase 账号 admin@jplingo.cn + community_admins 表） */
+/** 本机模式回退用的管理账号（服务器模式：Supabase 账号 + community_admins 表 —— 审核账号绑定为 lsp / 1661769641@qq.com） */
 export const COMMUNITY_ADMIN_ACCOUNT = "admin";
 export const COMMUNITY_ADMIN_PASSWORD = "jplingo-admin";
 

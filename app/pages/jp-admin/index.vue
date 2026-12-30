@@ -9,14 +9,13 @@
           <h1>管理后台</h1>
           <p class="admin-login-tip">审核、管理用户上传的社区课程</p>
           <label class="admin-field">管理账号
-            <input v-model="account" class="c-input" autocomplete="username" placeholder="管理账号（服务器模式：admin@jplingo.cn）" @keyup.enter="doLogin" />
+            <input v-model="account" class="c-input" autocomplete="username" placeholder="管理账号邮箱" @keyup.enter="doLogin" />
           </label>
           <label class="admin-field">密码
             <input v-model="password" class="c-input" type="password" autocomplete="current-password" placeholder="密码" @keyup.enter="doLogin" />
           </label>
           <p v-if="loginError" class="admin-error">{{ loginError }}</p>
           <button type="button" class="c-btn c-btn--primary admin-login-btn" @click="doLogin">登录管理后台</button>
-          <p class="admin-hint">演示管理账号：<code>admin</code> / <code>jplingo-admin</code></p>
         </section>
 
         <!-- 已登录：审核管理 -->
@@ -24,7 +23,7 @@
           <header class="admin-header">
             <div>
               <h1>🛡️ 课程审核管理</h1>
-              <p class="admin-sub">审核通过后，课程会出现在「课程下载」页；已导入用户会自动收到新版本</p>
+              <p class="admin-sub">审核通过后，课程会出现在「课程下载」页；已导入用户会自动收到新版本 · 当前审核账号：<b>{{ reviewerName }}</b></p>
             </div>
             <div class="admin-header-actions">
               <a href="/jp-courses" class="c-btn">📥 课程下载页</a>
@@ -85,9 +84,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue";
 import JpSidebar from "~/components/jp/JpSidebar.vue";
+import { currentUser } from "~/composables/jp/useJpAuth";
 import {
-  COMMUNITY_ADMIN_ACCOUNT,
-  COMMUNITY_ADMIN_PASSWORD,
   communityAdmin,
   initCommunity,
   listAllCommunityCourses,
@@ -120,6 +118,11 @@ function showNotice(text: string): void {
   noticeTimer = setTimeout(() => (notice.value = ""), 5000);
 }
 
+const reviewerName = computed(() => {
+  const u = currentUser.value;
+  const meta = (u?.user_metadata || {}) as Record<string, unknown>;
+  return String(meta.display_name || meta.name || meta.nickname || u?.email || "管理员");
+});
 const all = computed(() => listAllCommunityCourses());
 const counts = computed(() => ({
   pending: all.value.filter((c) => c.status === "pending").length,

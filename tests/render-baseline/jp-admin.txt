@@ -1,10 +1,10 @@
 # route: /jp-admin/
 # source: headless-browser-cdp
-# appVersion: 1.2.68
+# appVersion: 1.2.72
 # title: jp-lingo · 日语连词成句
-# visible-nodes: 28
-# html-bytes-bucket: ~7600
-# tags: a=12 aside=1 body=1 button=1 code=2 div=6 footer=1 h1=1 img=1 input=2 label=2 main=1 nav=1 p=5 section=1 span=13
+# visible-nodes: 24
+# html-bytes-bucket: ~7400
+# tags: a=12 aside=1 body=1 button=1 div=6 footer=1 h1=1 img=1 input=2 label=2 main=1 nav=1 p=4 section=1 span=13
 # ids: #__nuxt=1 #teleports=1
 # --- visible text ---
 📚
@@ -23,10 +23,6 @@
 管理账号
 密码
 登录管理后台
-演示管理账号：
-admin
-/
-jplingo-admin
 📮 意见反馈：
 1661769641@qq.com
 隐私政策

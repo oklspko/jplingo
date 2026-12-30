@@ -12,7 +12,7 @@
 | user id | `f398d8ad-ff26-436b-bf51-177ae2e666da` |
 | 用途 | 默认的普通用户测试账号（上传、审核流程测试）；上传的教材课程 author = `lsp` |
 
-> 管理账号：`admin@jplingo.cn` / `JpLingo@Admin2026`（见 docs/community-courses.md）
+> 审核账号（已与 lsp 绑定）：`1661769641@qq.com` / `123456` → 登录 `/jp-admin/` 即可审核（服务端 `community_admins` 已加入 lsp 的 user_id）
 
 ## 已上架的教材分册（community_courses，全部 approved v1，author=lsp）
 
