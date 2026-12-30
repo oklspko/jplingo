@@ -41,6 +41,7 @@
             <option v-for="lv in levelOptions" :key="lv" :value="lv">{{ lv }}</option>
           </select>
           <button type="button" class="c-btn" @click="refresh">🔄 刷新 / 检查更新</button>
+          <button type="button" class="c-btn c-btn--upload" @click="openUpload()">⬆️ 上传我的课程</button>
         </div>
 
         <!-- ===== 系列收纳（同一教材的分册归为一组，依次展开） ===== -->
@@ -105,6 +106,7 @@
         <div v-else class="community-empty">
           <div class="empty-emoji">📭</div>
           <p>还没有符合条件的已上架课程。</p>
+          <button type="button" class="c-btn c-btn--primary empty-upload-btn" @click="openUpload()">⬆️ 上传第一门课程</button>
         </div>
 
         <!-- ===== 我的上传（含待审核 / 未通过）：上传者命名 / 分级管理 ===== -->
@@ -122,6 +124,7 @@
                   class="c-btn my-manage-btn"
                   @click="openManage(c)"
                 >✏️ 命名 / 分级</button>
+                <button type="button" class="c-btn my-ver-btn" @click="openVersion(c)">⬆️ 上传新版本</button>
               </div>
               <p v-if="c.status === 'rejected' && c.reviewNote" class="my-note">管理员备注：{{ c.reviewNote }}</p>
               <p v-else-if="c.status === 'pending'" class="my-note">等待管理员审核通过后重新上架…</p>
@@ -159,6 +162,54 @@
         </p>
       </div>
     </main>
+
+    <!-- ===== 上传我的课程 / 上传新版本（2026-12-31 补回） ===== -->
+    <div v-if="uploadOpen" class="upload-overlay" @click.self="uploadOpen = false">
+      <section class="upload-card" role="dialog" aria-modal="true" aria-labelledby="upload-title">
+        <div class="upload-head">
+          <h2 id="upload-title" class="upload-title">{{ editingId ? "⬆️ 上传新版本" : "⬆️ 上传我的课程" }}</h2>
+          <button type="button" class="upload-close" aria-label="关闭" @click="uploadOpen = false">×</button>
+        </div>
+        <p class="upload-tip">
+          {{ editingId ? "新版本会重新进入待审核；通过后，已导入该课程的用户会自动更新。" : "支持课程包 JSON（coursePacks + courses）或单课 JSON（id + statements）—— 在 /jp-editor/ 编辑后「导出」的文件即可。" }}
+        </p>
+        <p v-if="editingId" class="upload-cur">当前课程：{{ editingTitle }}（v{{ editingVersion }} → v{{ editingVersion + 1 }}）</p>
+
+        <label class="upload-file">
+          <input type="file" accept=".json,application/json" @change="handleFile" />
+          <span class="upload-file-ico" aria-hidden="true">📄</span>
+          <span>{{ uploadPayload ? "已选择 — 可重新选择 JSON 文件" : "选择课程包 JSON 文件" }}</span>
+        </label>
+        <p v-if="uploadError" class="upload-error">{{ uploadError }}</p>
+        <p v-if="uploadSummary" class="upload-summary">{{ uploadSummary }}</p>
+
+        <label class="upload-field">课程名称
+          <input v-model="uploadTitle" class="o-input" placeholder="例如：N5 生活口语 30 句" />
+        </label>
+        <div class="upload-row">
+          <label class="upload-field">作者
+            <input v-model="uploadAuthor" class="o-input" placeholder="你的昵称" />
+          </label>
+          <label class="upload-field">分级
+            <select v-model="uploadLevel" class="o-input">
+              <option value="">未分级</option>
+              <option v-for="lv in uploadLevelOptions" :key="lv" :value="lv">{{ lv }}</option>
+            </select>
+          </label>
+        </div>
+        <label class="upload-field">简介
+          <textarea v-model="uploadDesc" class="o-input upload-textarea" rows="2" placeholder="一句话介绍这门课"></textarea>
+        </label>
+
+        <div class="upload-actions">
+          <button type="button" class="c-btn c-btn--ghost" :disabled="submitting" @click="uploadOpen = false">取消</button>
+          <button type="button" class="c-btn c-btn--primary" :disabled="submitting || !uploadPayload" @click="submitUpload">
+            {{ submitting ? "提交中…" : editingId ? "提交新版本（待审核）" : "提交审核" }}
+          </button>
+        </div>
+        <p class="upload-foot-tip">上传需要登录（右上角 登录 / 注册）· 提交后等待管理员审核通过才会上架</p>
+      </section>
+    </div>
   </div>
 </template>
 
@@ -176,8 +227,11 @@ import {
   isCommunitySubscribed,
   listApprovedCommunityCourses,
   listMyCommunityCourses,
+  normalizeCommunityPayload,
+  submitCommunityCourse,
   updateOwnCommunityCourse,
   type CommunityCourse,
+  type CommunityPayload,
 } from "~/composables/jp/useJpCommunity";
 
 const { user: authUser } = useJpAuth();
@@ -338,6 +392,114 @@ async function saveManage(c: CommunityCourse): Promise<void> {
     showNotice("保存失败：" + (err?.message || "未知错误"));
   } finally {
     saving.value = false;
+  }
+}
+
+// ===== 上传我的课程 / 上传新版本 =====
+const uploadOpen = ref(false);
+const submitting = ref(false);
+const uploadError = ref("");
+const uploadSummary = ref("");
+const uploadPayload = ref<CommunityPayload | null>(null);
+const uploadTitle = ref("");
+const uploadAuthor = ref("");
+const uploadLevel = ref("");
+const uploadDesc = ref("");
+const editingId = ref("");
+const editingTitle = ref("");
+const editingVersion = ref(1);
+
+const uploadLevelOptions = computed(() => {
+  const set = new Set<string>(["入门", "初级", "中级", "高级"]);
+  if (uploadLevel.value) set.add(uploadLevel.value);
+  return [...set];
+});
+
+function resetUploadForm(): void {
+  uploadError.value = "";
+  uploadSummary.value = "";
+  uploadPayload.value = null;
+  uploadTitle.value = "";
+  uploadAuthor.value = authUser.value?.user_metadata?.display_name || authUser.value?.user_metadata?.name || "";
+  uploadLevel.value = "";
+  uploadDesc.value = "";
+  editingId.value = "";
+  editingTitle.value = "";
+  editingVersion.value = 1;
+}
+
+function openUpload(): void {
+  if (!authUser.value) {
+    showNotice("请先登录后再上传（右上角 登录 / 注册）");
+    return;
+  }
+  resetUploadForm();
+  uploadOpen.value = true;
+}
+
+function openVersion(c: CommunityCourse): void {
+  if (!authUser.value) {
+    showNotice("请先登录后再上传（右上角 登录 / 注册）");
+    return;
+  }
+  resetUploadForm();
+  editingId.value = c.id;
+  editingTitle.value = c.title;
+  editingVersion.value = c.version;
+  uploadTitle.value = c.title;
+  uploadAuthor.value = c.author;
+  uploadLevel.value = c.level;
+  uploadDesc.value = c.description;
+  uploadOpen.value = true;
+}
+
+async function handleFile(e: Event): Promise<void> {
+  const input = e.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) return;
+  uploadError.value = "";
+  uploadSummary.value = "";
+  uploadPayload.value = null;
+  try {
+    if (file.size > 5 * 1024 * 1024) throw new Error("文件太大（上限 5MB）");
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const parsed = normalizeCommunityPayload(data);
+    uploadPayload.value = parsed.payload;
+    if (!editingId.value && !uploadTitle.value.trim()) uploadTitle.value = parsed.title;
+    if (!uploadLevel.value) uploadLevel.value = parsed.level;
+    uploadSummary.value = `✓ 已解析：${parsed.courseCount} 课 · ${parsed.statementCount} 句 · 课程包 ${parsed.packIds.join(" / ")}`;
+  } catch (err: any) {
+    uploadError.value = err?.message || "解析课程包失败";
+  }
+}
+
+async function submitUpload(): Promise<void> {
+  if (!uploadPayload.value) {
+    uploadError.value = "请先选择课程包 JSON 文件";
+    return;
+  }
+  submitting.value = true;
+  uploadError.value = "";
+  try {
+    const c = await submitCommunityCourse({
+      title: uploadTitle.value,
+      description: uploadDesc.value,
+      author: uploadAuthor.value || "匿名作者",
+      level: uploadLevel.value,
+      payload: uploadPayload.value,
+      existingId: editingId.value || undefined,
+    });
+    uploadOpen.value = false;
+    showNotice(
+      editingId.value
+        ? `已提交「${c.title}」v${c.version}，等待管理员审核`
+        : `已上传「${c.title}」，等待管理员审核`,
+    );
+  } catch (err: any) {
+    uploadError.value = err?.message || "提交失败";
+  } finally {
+    submitting.value = false;
   }
 }
 
@@ -854,6 +1016,152 @@ onMounted(async () => {
   margin-left: auto;
   padding: 5px 11px;
   font-size: 12px;
+}
+.my-ver-btn {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+.c-btn--upload {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.c-btn--upload:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #fff;
+}
+.empty-upload-btn {
+  margin-top: 10px;
+}
+
+/* ===== 上传弹窗 ===== */
+.upload-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 720;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(8, 47, 73, 0.42);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  overflow-y: auto;
+}
+.upload-card {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(8, 47, 73, 0.28);
+  padding: 20px 22px 18px;
+  animation: jp-rise 0.22s var(--jp-ease-out, ease) both;
+}
+.upload-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.upload-title {
+  margin: 0;
+  font-size: 19px;
+  color: #075985;
+}
+.upload-close {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 9px;
+  background: #f0f9ff;
+  color: #0369a1;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.upload-close:hover {
+  background: #e0f2fe;
+}
+.upload-tip {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #5b7a8c;
+}
+.upload-cur {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #0369a1;
+  font-weight: 600;
+}
+.upload-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px dashed #7dd3fc;
+  border-radius: 12px;
+  background: #f5fbff;
+  color: #0369a1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+.upload-file input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.upload-file-ico {
+  font-size: 18px;
+}
+.upload-error {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #dc2626;
+}
+.upload-summary {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #047857;
+  font-weight: 600;
+}
+.upload-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5b7a8c;
+  flex: 1;
+  min-width: 0;
+}
+.upload-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.upload-textarea {
+  resize: vertical;
+}
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.upload-foot-tip {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #7ba7bd;
+  text-align: right;
 }
 .my-note {
   margin: 6px 0 0;
