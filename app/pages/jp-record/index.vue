@@ -245,6 +245,38 @@ async function doLoad() {
   const studiedSet = new Set(record.value.studiedStatements);
   const completedSet = new Set(record.value.completedCourses);
 
+  // 2026-12-31 性能：原来在 for 循环里串行 await getCourse(...) —— 学了几十门课就要串行等几十次
+  // 这里先按「并发 8」把学过的课程全部预取进 courseCache；后面的 await getCourse 会直接命中缓存。
+  {
+    const need: { cid: string; packId: string }[] = [];
+    for (const cid of new Set(record.value.studiedCourses)) {
+      const pid = inferPackId(cid);
+      if (pid) need.push({ cid, packId: pid });
+    }
+    let cursor = 0;
+    const workers = Array.from({ length: Math.min(8, need.length) }, async () => {
+      while (cursor < need.length) {
+        const item = need[cursor++];
+        await getCourse(item.packId, item.cid);
+      }
+    });
+    await Promise.all(workers);
+  }
+
+  // 2026-12-31 性能：记录 key 按课程分组（原来每门课里 filter 整个数组 → O(课程×记录)）
+  const keysByCourse = new Map<string, string[]>();
+  for (const k of record.value.studiedStatements) {
+    const slash = k.indexOf("/");
+    if (slash <= 0) continue;
+    const kc = k.slice(0, slash);
+    let arr = keysByCourse.get(kc);
+    if (!arr) {
+      arr = [];
+      keysByCourse.set(kc, arr);
+    }
+    arr.push(k);
+  }
+
   const rows: CourseRow[] = [];
   const itemRows: ItemRow[] = [];
 
@@ -278,7 +310,7 @@ async function doLoad() {
 
     // 记录里属于这门课的 key（cid/xxx）
     const prefix = `${cid}/`;
-    const keysOfCourse = record.value.studiedStatements.filter((k) => k.startsWith(prefix));
+    const keysOfCourse = keysByCourse.get(cid) || [];
 
     if (!course) {
       // 课程数据暂时取不到（离线缺包/缓存损坏）：课程行照常显示，词数用记录条数兜底，
