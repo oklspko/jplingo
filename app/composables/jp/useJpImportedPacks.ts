@@ -279,3 +279,56 @@ export function removeImportedPack(packId: string) {
   }
   saveStore();
 }
+
+/**
+ * 2026-12-31：导入课程的单词 → 词库检索并更新
+ * 对每个「单词型」导入课程（语句 tokens ≤ 1）逐词查词库：
+ *   精确（写法+读音） → 按写法 → 去活用找原型（泊まります→泊まる …）
+ * 命中后用词库释义更新 chinese（前 3 个释义用「；」连接），并记录 dictId。
+ * 返回发生变化的词条数。离线/加载失败时静默返回 0。
+ */
+export async function refreshImportedCoursesFromDict(): Promise<number> {
+  if (typeof window === "undefined") return 0;
+  const st = getStore();
+  if (!st.packs.length) return 0;
+  try {
+    const { fetchDataJson } = await import("~/composables/jp/useJpData");
+    const { buildDictWordCards, cleanWordSurface, normalizeDictText, wordCardId } = await import("~/utils/jpWordCards");
+    const { guessDictionaryForms } = await import("~/utils/jpConjugation");
+    const wd = await fetchDataJson<{ words?: any[]; levels?: any[] }>("dict/words.json");
+    const cards = buildDictWordCards(wd.words || [], wd.levels || []);
+    const byId = new Map<string, any>();
+    const bySurface = new Map<string, any>();
+    for (const c of cards) {
+      byId.set(c.id, c);
+      if (!bySurface.has(c.surface)) bySurface.set(c.surface, c);
+    }
+    let changed = 0;
+    for (const course of Object.values(st.courses)) {
+      const list = course?.statements || [];
+      if (!list.length || !list.every((x: any) => (x.tokens?.length || 1) <= 1)) continue; // 仅单词型课程
+      for (const s of list as any[]) {
+        const sf = cleanWordSurface(s.japanese);
+        const rd = normalizeDictText(s.kana) || sf;
+        let card: any = byId.get(wordCardId(sf, rd)) || bySurface.get(sf) || null;
+        if (!card) {
+          // 变形词（ます形/て形…）→ 去活用找原型词卡
+          for (const bg of guessDictionaryForms(s.japanese, s.kana)) {
+            const hit = bySurface.get(bg.surface) || byId.get(wordCardId(bg.surface, bg.kana));
+            if (hit) { card = hit; break; }
+          }
+        }
+        if (!card) continue;
+        const meaning = (card.meanings || []).filter(Boolean).slice(0, 3).join("；");
+        if (!meaning) continue;
+        if (s.chinese !== meaning) { s.chinese = meaning; changed++; }
+        if (s.dictId !== card.id) { s.dictId = card.id; changed++; }
+      }
+    }
+    if (changed) saveStore();
+    return changed;
+  } catch (err) {
+    console.warn("[imported-dict] 词库检索更新失败（跳过）：", err);
+    return 0;
+  }
+}

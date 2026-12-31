@@ -41,13 +41,13 @@
                 <div
                   class="study-card"
                   :class="{
-                    'study-card--clickable': isVocab || isGrowing,
-                    'study-card--open': isVocab && expandedId === stmt.id,
+                    'study-card--clickable': wordCardEnabled || isGrowing,
+                    'study-card--open': wordCardEnabled && expandedId === stmt.id,
                     'study-card--speaking': isGrowing && speakingSentenceId === stmt.id,
                   }"
-                  :role="isVocab || isGrowing ? 'button' : undefined"
-                  :tabindex="isVocab || isGrowing ? 0 : undefined"
-                  :aria-expanded="isVocab ? expandedId === stmt.id : undefined"
+                  :role="wordCardEnabled || isGrowing ? 'button' : undefined"
+                  :tabindex="wordCardEnabled || isGrowing ? 0 : undefined"
+                  :aria-expanded="wordCardEnabled ? expandedId === stmt.id : undefined"
                   @click="onStudyCardClick(stmt)"
                   @keydown.enter.prevent="onStudyCardClick(stmt)"
                   @keydown.space.prevent="onStudyCardClick(stmt)"
@@ -78,7 +78,7 @@
                     </div>
                     <div v-if="!isSingleKana" class="study-zh">{{ stmt.chinese }}</div>
                   </div>
-                  <span v-if="isVocab && cardFor(stmt)" class="study-expand-hint" aria-hidden="true">
+                  <span v-if="wordCardEnabled && cardFor(stmt)" class="study-expand-hint" aria-hidden="true">
                     {{ expandedId === stmt.id ? "单词卡 ▲" : "单词卡 ▼" }}
                   </span>
                   <span
@@ -91,7 +91,7 @@
                   </span>
                 </div>
                 <div
-                  v-if="isVocab && expandedId === stmt.id && expandedCard"
+                  v-if="wordCardEnabled && expandedId === stmt.id && expandedCard"
                   class="study-word-panel"
                 >
                   <JpWordFunctionalCard
@@ -166,6 +166,7 @@ import {
 } from "~/utils/jpWordCards";
 import { speechTextForStatement } from "~/utils/jpTtsText";
 import { guessDictionaryForms } from "~/utils/jpConjugation";
+import { getImportedPacks, refreshImportedCoursesFromDict } from "~/composables/jp/useJpImportedPacks";
 import type { JpStatement } from "~/types/jp";
 
 const route = useRoute();
@@ -208,6 +209,14 @@ const practiceCount = computed(() => {
 
 // ===== 单词课（jp-gaokao / jp-n5..jp-n1）：点击词条 → 原位展开单词卡（2026-12-26） =====
 const isVocab = computed(() => isVocabPack(coursePackId.value));
+// 2026-12-31：导入的单词型课程（教材分课单词等）也启用「点击词条 → 单词卡」
+const isImportedWordCourse = computed(() => {
+  if (isVocab.value || isGrowing.value || isSingleKana.value) return false;
+  const st = statements.value;
+  if (!st.length || !st.every((x) => (x.tokens?.length || 1) <= 1)) return false;
+  return getImportedPacks().some((pk) => pk.id === coursePackId.value);
+});
+const wordCardEnabled = computed(() => isVocab.value || isImportedWordCourse.value);
 // 句子生长课程（jp-growing）：句子点击朗读，句中单词可点击弹单词卡（2026-12-30）
 const isGrowing = computed(() => coursePackId.value === "jp-growing");
 const dictLevels = ref<DictLevel[]>([]);
@@ -232,7 +241,13 @@ function cardIdFor(stmt: JpStatement): string {
 }
 
 function cardFor(stmt: JpStatement): DictWordCard | null {
-  return cardsById.value.get(cardIdFor(stmt)) || null;
+  const direct = cardsById.value.get(cardIdFor(stmt));
+  if (direct) return direct;
+  // 2026-12-31：导入单词课程里的变形词（泊まります → 泊まる）→ 用去活用找原型词卡
+  for (const bg of guessDictionaryForms(stmt.japanese, stmt.kana)) {
+    for (const c of cardsById.value.values()) if (c.surface === bg.surface) return c;
+  }
+  return null;
 }
 
 const expandedCard = computed<DictWordCard | null>(() => {
@@ -267,9 +282,9 @@ async function loadDictOnce(): Promise<void> {
 }
 
 async function onStudyCardClick(stmt: JpStatement): Promise<void> {
-  if (isVocab.value) {
+  if (wordCardEnabled.value) {
     if (!dictLoaded.value) await loadDictOnce();
-    if (!cardsById.value.has(cardIdFor(stmt))) return; // 没有对应词卡就不展开
+    if (!cardFor(stmt)) return; // 没有对应词卡就不展开
     expandedId.value = expandedId.value === stmt.id ? null : stmt.id;
     return;
   }
@@ -461,6 +476,12 @@ onBeforeUnmount(() => {
 onMounted(async () => {
   const packId = coursePackId.value;
   const id = courseId.value;
+  // 2026-12-31：打开导入课程时做一次「词库检索更新」（旧导入也会被刷新为词库释义）
+  if (getImportedPacks().some((pk) => pk.id === packId)) {
+    try {
+      await refreshImportedCoursesFromDict();
+    } catch {}
+  }
   try {
     const packs = await fetchCoursePacks();
     const pack = packs.find((p) => p.id === packId);

@@ -10,6 +10,8 @@ export interface JpStatement {
   kana: string;
   romaji: string;
   tokens: JpToken[];
+  /** 词库命中记录（导入课程词库检索更新时写入；词卡 id） */
+  dictId?: string;
 }
 
 export interface JpCourse {

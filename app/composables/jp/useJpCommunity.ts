@@ -623,6 +623,11 @@ export async function importCommunityCourse(courseId: string): Promise<Community
   if (!c || !payload) throw new Error("找不到该课程");
   if (c.status !== "approved") throw new Error("该课程尚未通过审核，暂时不能导入");
   await importPackFromData(JSON.parse(JSON.stringify(payload)));
+  // 2026-12-31：导入后立即做词库检索更新（导入课程单词 chinese 用词库释义刷新 + dictId）
+  try {
+    const m = await import("~/composables/jp/useJpImportedPacks");
+    await m.refreshImportedCoursesFromDict();
+  } catch {}
   const sub = communitySubs.value.find((s) => s.courseId === courseId);
   if (sub) {
     sub.version = c.version;
