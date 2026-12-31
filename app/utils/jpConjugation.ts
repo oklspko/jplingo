@@ -1,0 +1,210 @@
+import type { DictWordCard } from "~/utils/jpWordCards";
+
+/**
+ * 用言（动词・形容词）的活用（变形）生成 —— 2026-12-31
+ *
+ * 词库 words.json 只给了辞书形；这里按词尾＋品词推断活用类型并生成常见变形，
+ * 用于「单词卡片 → 活用 · 变形」折叠展示（默认收纳，点击展开）。
+ *
+ * 支持：五段动词 / 一段动词 / サ変（する）/ カ変（来る）/ い形容词 / な形容词。
+ * 注意：自动推断无法覆盖所有特例（如 行く→行って、ある→ない 已特判；
+ * 罕见五段动词靠 GODAN_RU_EXCEPTIONS 列表兜底）。生成结果仅用于展示参考。
+ */
+
+export interface ConjForm {
+  /** 变形名（如 ます形 / て形 / た形 …） */
+  label: string;
+  /** 带汉字写法（如 食べます） */
+  text: string;
+  /** 假名读音（如 たべます） */
+  kana: string;
+}
+
+export type ConjKind = "godan" | "ichidan" | "suru" | "kuru" | "i-adj" | "na-adj";
+
+// 五段动词中以「る」结尾的常见动词（其余 い段/え段+る 视为一段）
+const GODAN_RU_EXCEPTIONS = new Set<string>([
+  "帰る", "かえる", "入る", "はいる", "走る", "はしる", "切る", "きる", "知る", "しる",
+  "要る", "いる", "減る", "へる", "蹴る", "ける", "滑る", "すべる", "喋る", "しゃべる",
+  "焦る", "あせる", "限る", "かぎる", "混じる", "まじる", "交じる", "参る", "まいる",
+  "握る", "にぎる", "照る", "てる", "湿る", "しめる", "茂る", "しげる", "遮る", "さえぎる",
+  "罵る", "ののしる", "陥る", "おちいる", "嘲る", "あざける", "覆る", "くつがえる",
+  "蘇る", "よみがえる", "滞る", "とどこおる", "濁る", "にごる", "練る", "ねる",
+  "捩る", "よじる", "漲る", "みなぎる", "畦る", "うねる", "辿る", "たどる", "語る", "かたる",
+  "砌る", "吝嗇る", "毟る", "むしる", "嚙る", "かじる", "齧る", "くわえる", "咥える",
+  "強いる", "しいる", "老ける", "ふける", "更ける", "いびる", "くねる", "せびる",
+  "のめる", "はみる", "ひねる", "ほざく", "むせる", "やじる", "ゆする", "よみがえる",
+]);
+
+// 以「い」结尾但是な形容词的常见词（きれい系）
+const NA_I_EXCEPTIONS = new Set<string>([
+  "綺麗", "きれい", "嫌い", "きらい", "有名", "ゆうめい", "得意", "とくい", "素敵", "すてき",
+  "幸い", "さいわい", "安易", "あんい", "有為", "ゆうい", "有益", "ゆうえき",
+]);
+
+const I_ROW: Record<string, string> = { う: "い", く: "き", ぐ: "ぎ", す: "し", つ: "ち", ぬ: "に", ぶ: "び", む: "み", る: "り" };
+const A_ROW: Record<string, string> = { う: "わ", く: "か", ぐ: "が", す: "さ", つ: "た", ぬ: "な", ぶ: "ば", む: "ま", る: "ら" };
+const E_ROW: Record<string, string> = { う: "え", く: "け", ぐ: "げ", す: "せ", つ: "て", ぬ: "ね", ぶ: "べ", む: "め", る: "れ" };
+const O_ROW: Record<string, string> = { う: "お", く: "こ", ぐ: "ご", す: "そ", つ: "と", ぬ: "の", ぶ: "ぼ", む: "も", る: "ろ" };
+const TE_ROW: Record<string, string> = { う: "って", つ: "って", る: "って", む: "んで", ぶ: "んで", ぬ: "んで", く: "いて", ぐ: "いで", す: "して" };
+const TA_ROW: Record<string, string> = { う: "った", つ: "った", る: "った", む: "んだ", ぶ: "んだ", ぬ: "んだ", く: "いた", ぐ: "いだ", す: "した" };
+const I_DAN = "いきしちにひみりぎじびぴ";
+const E_DAN = "えけせてねへめれげぜべぺ";
+
+function katakanaToHiragana(s: string): string {
+  return s.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+
+export function detectConjugationKind(
+  surface: string,
+  reading: string,
+  category = "",
+  pos: string[] = [],
+): ConjKind | null {
+  const p = pos.join(" ");
+  const r = katakanaToHiragana(reading || surface || "");
+  const s = surface || "";
+  if (!r) return null;
+
+  // ---- 动词系 ----
+  if (/する$/.test(r)) return "suru";
+  if (/サ変/.test(p) && (category === "动词" || category === "名词")) return "suru";
+  if (r === "くる" || (s.endsWith("来る") && r.endsWith("くる"))) return "kuru";
+  if (category === "动词" || /動|五段|一段/.test(p)) {
+    if (/五段/.test(p)) return "godan";
+    if (/一段/.test(p)) return "ichidan";
+    if (/[自他]?動?1\b|動1/.test(p)) return "godan";
+    if (/[自他]?動?2\b|動2/.test(p)) return "ichidan";
+    if (/動3/.test(p)) return "suru";
+    const last = r.slice(-1);
+    const prev = r.slice(-2, -1);
+    if (last === "る" && (I_DAN.includes(prev) || E_DAN.includes(prev))) {
+      if (GODAN_RU_EXCEPTIONS.has(s) || GODAN_RU_EXCEPTIONS.has(r)) return "godan";
+      return "ichidan";
+    }
+    return "godan";
+  }
+
+  // ---- 形容词系 ----
+  if (category === "形容词" || /形/.test(p)) {
+    if (/ナ形/.test(p)) return "na-adj";
+    if (/イ形/.test(p)) return "i-adj";
+    if (NA_I_EXCEPTIONS.has(s) || NA_I_EXCEPTIONS.has(r)) return "na-adj";
+    if (r.endsWith("い")) return "i-adj";
+    return "na-adj";
+  }
+  return null;
+}
+
+export function getConjugations(
+  card: Pick<DictWordCard, "surface" | "reading" | "category" | "pos">,
+): ConjForm[] {
+  const surface = String(card.surface || "").trim();
+  const reading = katakanaToHiragana(String(card.reading || surface || "").trim());
+  if (!surface || !reading) return [];
+  const kind = detectConjugationKind(surface, reading, card.category || "", card.pos || []);
+  if (!kind) return [];
+
+  const out: ConjForm[] = [];
+  const add = (label: string, text: string, kana: string) => {
+    if (text && !out.some((f) => f.label === label)) out.push({ label, text, kana: kana || text });
+  };
+
+  if (kind === "godan") {
+    const end = reading.slice(-1);
+    const stemS = surface.slice(0, -1);
+    const stemK = reading.slice(0, -1);
+    if (!I_ROW[end] || !A_ROW[end] || !E_ROW[end] || !O_ROW[end] || !TE_ROW[end]) return [];
+    const isIku = surface === "行く" || reading === "いく" || surface === "いく";
+    const isAru = surface === "ある" || reading === "ある";
+    add("ます形", stemS + I_ROW[end] + "ます", stemK + I_ROW[end] + "ます");
+    add("て形", stemS + (isIku ? "って" : TE_ROW[end]), stemK + (isIku ? "って" : TE_ROW[end]));
+    add("た形", stemS + (isIku ? "った" : TA_ROW[end]), stemK + (isIku ? "った" : TA_ROW[end]));
+    if (isAru) {
+      // ある 只保留常见形（ない形=ない；可能/受身等不自然，不列）
+      add("ない形", "ない", "ない");
+      add("ば形", "あれば", "あれば");
+      return out;
+    }
+    add("ない形", stemS + A_ROW[end] + "ない", stemK + A_ROW[end] + "ない");
+    add("可能形", stemS + E_ROW[end] + "る", stemK + E_ROW[end] + "る");
+    add("受身形", stemS + A_ROW[end] + "れる", stemK + A_ROW[end] + "れる");
+    add("使役形", stemS + A_ROW[end] + "せる", stemK + A_ROW[end] + "せる");
+    add("意向形", stemS + O_ROW[end] + "う", stemK + O_ROW[end] + "う");
+    add("命令形", stemS + E_ROW[end], stemK + E_ROW[end]);
+    add("ば形", stemS + E_ROW[end] + "ば", stemK + E_ROW[end] + "ば");
+    return out;
+  }
+
+  if (kind === "ichidan") {
+    const stemS = surface.slice(0, -1);
+    const stemK = reading.slice(0, -1);
+    add("ます形", stemS + "ます", stemK + "ます");
+    add("て形", stemS + "て", stemK + "て");
+    add("た形", stemS + "た", stemK + "た");
+    add("ない形", stemS + "ない", stemK + "ない");
+    add("可能形", stemS + "られる", stemK + "られる");
+    add("受身形", stemS + "られる", stemK + "られる");
+    add("使役形", stemS + "させる", stemK + "させる");
+    add("意向形", stemS + "よう", stemK + "よう");
+    add("命令形", stemS + "ろ", stemK + "ろ");
+    add("ば形", stemS + "れば", stemK + "れば");
+    return out;
+  }
+
+  if (kind === "suru") {
+    const baseS = surface.endsWith("する") ? surface.slice(0, -2) : surface;
+    const baseK = reading.endsWith("する") ? reading.slice(0, -2) : reading;
+    add("ます形", baseS + "します", baseK + "します");
+    add("て形", baseS + "して", baseK + "して");
+    add("た形", baseS + "した", baseK + "した");
+    add("ない形", baseS + "しない", baseK + "しない");
+    add("可能形", baseS + "できる", baseK + "できる");
+    add("受身形", baseS + "される", baseK + "される");
+    add("使役形", baseS + "させる", baseK + "させる");
+    add("意向形", baseS + "しよう", baseK + "しよう");
+    add("命令形", baseS + "しろ", baseK + "しろ");
+    add("ば形", baseS + "すれば", baseK + "すれば");
+    return out;
+  }
+
+  if (kind === "kuru") {
+    const root = surface.endsWith("来る") ? surface.slice(0, -2) + "来" : "来";
+    add("ます形", root + "ます", "きます");
+    add("て形", root + "て", "きて");
+    add("た形", root + "た", "きた");
+    add("ない形", root + "ない", "こない");
+    add("可能形", root + "られる", "こられる");
+    add("受身形", root + "られる", "こられる");
+    add("使役形", root + "させる", "こさせる");
+    add("意向形", root + "よう", "こよう");
+    add("命令形", root + "い", "こい");
+    add("ば形", root + "れば", "くれば");
+    return out;
+  }
+
+  if (kind === "i-adj") {
+    const stemS = surface.slice(0, -1);
+    const stemK = reading.slice(0, -1);
+    add("副詞形", stemS + "く", stemK + "く");
+    add("て形", stemS + "くて", stemK + "くて");
+    add("た形", stemS + "かった", stemK + "かった");
+    add("ない形", stemS + "くない", stemK + "くない");
+    add("ば形", stemS + "ければ", stemK + "ければ");
+    add("丁寧形", surface + "です", reading + "です");
+    return out;
+  }
+
+  if (kind === "na-adj") {
+    add("副詞形", surface + "に", reading + "に");
+    add("て形", surface + "で", reading + "で");
+    add("た形", surface + "だった", reading + "だった");
+    add("ない形", surface + "ではない", reading + "ではない");
+    add("ば形", surface + "なら", reading + "なら");
+    add("名詞修飾", surface + "な", reading + "な");
+    add("丁寧形", surface + "です", reading + "です");
+    return out;
+  }
+
+  return [];
+}

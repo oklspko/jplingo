@@ -1,9 +1,9 @@
 # route: /jp-courses/
 # source: headless-browser-cdp
-# appVersion: 1.2.78
+# appVersion: 1.2.81
 # title: jp-lingo · 日语连词成句
 # visible-nodes: 42
-# html-bytes-bucket: ~10000
+# html-bytes-bucket: ~9700
 # tags: a=13 aside=1 b=3 body=1 button=3 div=15 footer=1 h1=1 header=1 img=1 input=1 main=1 nav=1 p=7 select=1 span=17 strong=1 svg=1
 # ids: #__nuxt=1 #teleports=1
 # --- visible text ---

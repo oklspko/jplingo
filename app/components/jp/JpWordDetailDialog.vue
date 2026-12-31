@@ -100,6 +100,25 @@
               </aside>
             </div>
 
+            <section v-if="conjugations.length" class="word-detail-conj">
+              <button
+                type="button"
+                class="word-detail-conj-toggle"
+                :aria-expanded="conjOpen"
+                @click="conjOpen = !conjOpen"
+              >
+                <span class="word-detail-label">活用 · 变形</span>
+                <span class="word-detail-conj-hint">{{ conjOpen ? "收起 ▲" : `${conjugations.length} 个变形 · 点击展开 ▼` }}</span>
+              </button>
+              <div v-if="conjOpen" class="word-detail-conj-body">
+                <div v-for="c in conjugations" :key="c.label" class="word-detail-conj-item">
+                  <span class="word-detail-conj-name">{{ c.label }}</span>
+                  <span class="word-detail-conj-form">{{ c.text }}</span>
+                  <span v-if="c.kana !== c.text" class="word-detail-conj-kana">{{ c.kana }}</span>
+                </div>
+              </div>
+            </section>
+
             <section class="word-detail-examples" aria-label="例句">
               <div class="word-detail-examples-head">
                 <h3 class="word-detail-label">例句</h3>
@@ -180,8 +199,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import JpPitchAccent from "~/components/jp/JpPitchAccent.vue";
+import { getConjugations } from "~/utils/jpConjugation";
 import {
   splitExampleHighlight,
   type DictWordCard,
@@ -218,6 +238,23 @@ const panelRef = ref<HTMLElement | null>(null);
 const scrollRef = ref<HTMLElement | null>(null);
 const closeButtonRef = ref<HTMLButtonElement | null>(null);
 const titleId = computed(() => `word-detail-title-${props.card.id}`);
+
+// ===== 活用 · 变形（2026-12-31）：用言（动词・形容词）自动生成，默认收纳、点击展开 =====
+const conjOpen = ref(false);
+const conjugations = computed(() =>
+  getConjugations({
+    surface: props.card.surface,
+    reading: props.card.reading,
+    category: props.card.category,
+    pos: props.card.pos,
+  }),
+);
+watch(
+  () => props.card.id,
+  () => {
+    conjOpen.value = false;
+  },
+);
 const sourceInfo = computed(() => props.source || TATOEBA_FALLBACK_SOURCE);
 
 const displayedExamples = computed(() =>
@@ -809,5 +846,64 @@ onBeforeUnmount(cleanup);
   .word-detail-example-speak {
     transition: none;
   }
+}
+
+/* ===== 活用 · 变形（2026-12-31）：默认收纳，点击展开 ===== */
+.word-detail-conj {
+  margin: 6px 0 18px;
+  border: 1px solid #e1edfa;
+  border-radius: 14px;
+  background: #f8fcff;
+  overflow: hidden;
+}
+.word-detail-conj-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.word-detail-conj-toggle:hover {
+  background: #eef8ff;
+}
+.word-detail-conj-hint {
+  font-size: 12px;
+  color: #6b8ba4;
+}
+.word-detail-conj-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+.word-detail-conj-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e8f4ff;
+}
+.word-detail-conj-name {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #0284c7;
+  font-weight: 700;
+}
+.word-detail-conj-form {
+  font-size: 15px;
+  color: #0c4a6e;
+  font-weight: 600;
+}
+.word-detail-conj-kana {
+  font-size: 11px;
+  color: #7ba7bd;
 }
 </style>

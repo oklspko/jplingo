@@ -52,6 +52,26 @@
 
     <p class="word-func-card__meaning">{{ primaryMeaning }}</p>
 
+    <div v-if="conjugations.length" class="word-func-card__conj">
+      <button
+        type="button"
+        class="word-func-card__conj-toggle"
+        :aria-expanded="conjOpen"
+        @click="conjOpen = !conjOpen"
+      >
+        <span class="word-func-card__conj-title">活用 · 变形</span>
+        <span class="word-func-card__conj-count">{{ conjugations.length }} 个</span>
+        <span class="word-func-card__conj-arrow" aria-hidden="true">{{ conjOpen ? "▲" : "▼" }}</span>
+      </button>
+      <div v-if="conjOpen" class="word-func-card__conj-body">
+        <div v-for="c in conjugations" :key="c.label" class="word-func-card__conj-item">
+          <span class="word-func-card__conj-name">{{ c.label }}</span>
+          <span class="word-func-card__conj-text">{{ c.text }}</span>
+          <span v-if="c.kana !== c.text" class="word-func-card__conj-kana">{{ c.kana }}</span>
+        </div>
+      </div>
+    </div>
+
     <footer class="word-func-card__footer">
       <span class="word-func-card__pos">{{ primaryPos }}</span>
       <button
@@ -77,8 +97,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import JpPitchAccent from "~/components/jp/JpPitchAccent.vue";
+import { getConjugations } from "~/utils/jpConjugation";
 import type { DictWordCard } from "~/utils/jpWordCards";
 
 const props = withDefaults(
@@ -106,6 +127,23 @@ const levelBadges = computed(() =>
 const overflowLevels = computed(() => Math.max(0, props.card.levelIds.length - 2));
 const primaryMeaning = computed(() => props.card.meanings[0] || "");
 const primaryPos = computed(() => props.card.pos[0] || "");
+
+// ===== 活用 · 变形（2026-12-31）：用言（动词・形容词）自动生成，默认收纳、点击展开 =====
+const conjOpen = ref(false);
+const conjugations = computed(() =>
+  getConjugations({
+    surface: props.card.surface,
+    reading: props.card.reading,
+    category: props.card.category,
+    pos: props.card.pos,
+  }),
+);
+watch(
+  () => props.card.id,
+  () => {
+    conjOpen.value = false;
+  },
+);
 </script>
 
 <style scoped>
@@ -349,5 +387,75 @@ const primaryPos = computed(() => props.card.pos[0] || "");
     transition: none;
     animation: none;
   }
+}
+
+/* ===== 活用 · 变形（2026-12-31）：默认收纳，点击展开 ===== */
+.word-func-card__conj {
+  margin: 8px 0 4px;
+  padding-top: 8px;
+  border-top: 1px dashed #dbeafe;
+}
+.word-func-card__conj-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #e1edfa;
+  border-radius: 10px;
+  background: #f6fbff;
+  cursor: pointer;
+  font: inherit;
+  color: #2d6fe8;
+  transition: background 0.16s, border-color 0.16s;
+}
+.word-func-card__conj-toggle:hover {
+  background: #eef7ff;
+  border-color: #bfdbfe;
+}
+.word-func-card__conj-title {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.word-func-card__conj-count {
+  font-size: 11px;
+  color: #7ba7bd;
+}
+.word-func-card__conj-arrow {
+  margin-left: auto;
+  font-size: 10px;
+  color: #8bb3d1;
+}
+.word-func-card__conj-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f8fbff;
+  border: 1px solid #e6f2ff;
+}
+.word-func-card__conj-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.word-func-card__conj-name {
+  flex: 0 0 52px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2d6fe8;
+}
+.word-func-card__conj-text {
+  color: #0c4a6e;
+  font-weight: 600;
+}
+.word-func-card__conj-kana {
+  font-size: 11px;
+  color: #7ba7bd;
 }
 </style>
