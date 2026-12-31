@@ -38,6 +38,11 @@ const NA_I_EXCEPTIONS = new Set<string>([
   "幸い", "さいわい", "安易", "あんい", "有為", "ゆうい", "有益", "ゆうえき",
 ]);
 
+// 读音以「する」结尾但其实是五段动词的词（こする＝擦る 等），不要当サ変
+const GODAN_SURU_EXCEPTIONS = new Set<string>([
+  "擦る", "摩る", "揺する", "啜る", "こする", "さする", "ゆする", "すする",
+]);
+
 const I_ROW: Record<string, string> = { う: "い", く: "き", ぐ: "ぎ", す: "し", つ: "ち", ぬ: "に", ぶ: "び", む: "み", る: "り" };
 const A_ROW: Record<string, string> = { う: "わ", く: "か", ぐ: "が", す: "さ", つ: "た", ぬ: "な", ぶ: "ば", む: "ま", る: "ら" };
 const E_ROW: Record<string, string> = { う: "え", く: "け", ぐ: "げ", す: "せ", つ: "て", ぬ: "ね", ぶ: "べ", む: "め", る: "れ" };
@@ -76,7 +81,10 @@ export function detectConjugationKind(
   }
 
   // ===== 2) 无 pos：按词尾推断 =====
-  if (/する$/.test(r)) return "suru";
+  if (/する$/.test(r)) {
+    if (GODAN_SURU_EXCEPTIONS.has(s) || GODAN_SURU_EXCEPTIONS.has(r)) return "godan";
+    return "suru";
+  }
   // カ変：只有「…来る」且读音以 くる 结尾（出来る＝できる 是一段，不能只看汉字结尾）
   if ((s === "来る" || s.endsWith("来る")) && r.endsWith("くる")) return "kuru";
   if (s === "くる" && r === "くる") return "kuru";
