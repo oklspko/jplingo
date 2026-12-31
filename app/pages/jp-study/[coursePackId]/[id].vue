@@ -122,9 +122,11 @@
       :playing="speakingId === detailCard.id"
       :playing-example-id="speakingExampleId"
       :accents="pitchAccentsFor(detailCard)"
+      :base-word="baseWordInfo"
       @close="closeDetail"
       @speak="speakCard"
       @speak-example="speakExample"
+      @open-base="openBaseWord"
     />
   </div>
 </template>
@@ -163,6 +165,7 @@ import {
   type DictWordRow,
 } from "~/utils/jpWordCards";
 import { speechTextForStatement } from "~/utils/jpTtsText";
+import { guessDictionaryForms } from "~/utils/jpConjugation";
 import type { JpStatement } from "~/types/jp";
 
 const route = useRoute();
@@ -285,6 +288,8 @@ function isSentenceStmt(stmt: JpStatement): boolean {
 }
 
 const speakingSentenceId = ref<string | null>(null);
+// 2026-12-31：句子生长里变形词（食べます/食べました/飲んで…）→ 关联其原型词卡（食べる…）
+const baseWordInfo = ref<{ id: string; surface: string; reading: string } | null>(null);
 let sentenceTimer: ReturnType<typeof setTimeout> | null = null;
 function clearSentenceTimer(): void {
   if (sentenceTimer) {
@@ -322,9 +327,11 @@ async function openTokenCard(t: { text: string; kana: string }, passedMeaning?: 
   const reading = normalizeDictText(t.kana) || surface;
   const id = wordCardId(surface, reading);
   let card: DictWordCard | null = cardsById.value.get(id) || null;
+  let cardFromDict = !!card;
   if (!card) {
     const all = [...cardsById.value.values()];
     card = all.find((c) => c.surface === surface) || null;
+    if (card) cardFromDict = true;
   }
   if (!card) {
     const wordStmt = uniqueStatements.value.find(
@@ -350,19 +357,41 @@ async function openTokenCard(t: { text: string; kana: string }, passedMeaning?: 
     next.set(id, card);
     cardsById.value = next;
   }
+  // ===== 变形 → 原型 关联（句子生长课程） =====
+  baseWordInfo.value = null;
+  if (!cardFromDict && isGrowing.value) {
+    const allCards = [...cardsById.value.values()];
+    for (const bg of guessDictionaryForms(t.text, t.kana)) {
+      const hit = allCards.find((c) => c.surface === bg.surface);
+      if (hit) {
+        baseWordInfo.value = { id: hit.id, surface: hit.surface, reading: hit.reading };
+        break;
+      }
+    }
+  }
   clearSpeakingTimer();
   speakingId.value = "";
   speakingExampleId.value = null;
   detailId.value = card.id;
 }
 
+/** 打开「原形」单词卡（由词卡里点击 原形 触发） */
+function openBaseWord(): void {
+  const b = baseWordInfo.value;
+  if (!b) return;
+  baseWordInfo.value = null;
+  detailId.value = b.id;
+}
+
 function openDetail(card: DictWordCard): void {
+  baseWordInfo.value = null;
   speakingExampleId.value = null;
   detailId.value = card.id;
 }
 
 function closeDetail(): void {
   detailId.value = null;
+  baseWordInfo.value = null;
 }
 
 const detailCard = computed(() =>

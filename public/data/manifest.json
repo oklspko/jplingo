@@ -1,7 +1,7 @@
 {
-  "version": "sha256:4008b847260982d171e3ee030e20c63b",
+  "version": "sha256:cc72136a1b575fc1053a007a67114474",
   "base": "https://www.jplingo.cn",
-  "bytes": 16058655,
+  "bytes": 16151678,
   "files": [
     {
       "path": "courses/course-pack.json",
@@ -2410,13 +2410,13 @@
     },
     {
       "path": "dict/word-examples.json",
-      "size": 3670143,
-      "sha256": "7983e901dbf956484aea1951cf4aaac16418efa1276f50b7b392fd5b688908de"
+      "size": 5268013,
+      "sha256": "e98c1b4aa01d248076d82983e0e768932295e064f0528b5516a3a9f7705db048"
     },
     {
       "path": "dict/words.json",
-      "size": 4943695,
-      "sha256": "0fff5371dbbbee366c4ca4d3e337e39997c0224caff9b58f7a6e8cc661e61669"
+      "size": 3438848,
+      "sha256": "b23a3360ba2f0cca5bcf787018d41353a5e6bfdcc3d992aecf21407091da170b"
     }
   ]
 }

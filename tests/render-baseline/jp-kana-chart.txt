@@ -1,6 +1,6 @@
 # route: /jp-kana-chart/
 # source: headless-browser-cdp
-# appVersion: 1.2.83
+# appVersion: 1.2.84
 # title: jp-lingo · 日语连词成句
 # visible-nodes: 46
 # html-bytes-bucket: ~230000

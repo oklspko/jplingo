@@ -100,6 +100,15 @@
               </aside>
             </div>
 
+            <section v-if="baseWord" class="word-detail-base">
+              <button type="button" class="word-detail-base-btn" @click="$emit('open-base')">
+                <span class="word-detail-base-label">🔗 原形</span>
+                <span class="word-detail-base-word">{{ baseWord.surface }}</span>
+                <span v-if="baseWord.reading && baseWord.reading !== baseWord.surface" class="word-detail-base-kana">{{ baseWord.reading }}</span>
+                <span class="word-detail-base-go">查看原形单词卡 →</span>
+              </button>
+            </section>
+
             <section v-if="conjugations.length" class="word-detail-conj">
               <button
                 type="button"
@@ -217,14 +226,17 @@ const props = withDefaults(
     playing?: boolean;
     playingExampleId?: number | null;
     accents?: number[];
+    /** 变形词的原形（句子生长：食べます → 食べる）；点击可打开原形词卡 */
+    baseWord?: { id: string; surface: string; reading: string } | null;
   }>(),
-  { examples: () => [], source: null, playing: false, playingExampleId: null, accents: () => [] },
+  { examples: () => [], source: null, playing: false, playingExampleId: null, accents: () => [], baseWord: null },
 );
 
 const emit = defineEmits<{
   (e: "close"): void;
   (e: "speak", card: DictWordCard): void;
   (e: "speak-example", example: DictWordExample): void;
+  (e: "open-base"): void;
 }>();
 
 const TATOEBA_FALLBACK_SOURCE: DictWordExampleSource = {
@@ -906,4 +918,48 @@ onBeforeUnmount(cleanup);
   font-size: 11px;
   color: #7ba7bd;
 }
+
+/* ===== 变形词 → 原形关联（2026-12-31） ===== */
+.word-detail-base {
+  margin: 4px 0 12px;
+}
+.word-detail-base-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #f0f9ff;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: background 0.16s, border-color 0.16s;
+}
+.word-detail-base-btn:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+.word-detail-base-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0284c7;
+}
+.word-detail-base-word {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+.word-detail-base-kana {
+  font-size: 12px;
+  color: #7ba7bd;
+}
+.word-detail-base-go {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0284c7;
+}
+
 </style>

@@ -222,3 +222,107 @@ export function getConjugations(
 
   return [];
 }
+
+// ============================================================================
+// 反向：变形 → 猜测原形（用于「句子生长」里 食べます/食べました 等变形词 ↔ 原型 关联）
+// ============================================================================
+
+export interface ConjBaseGuess {
+  surface: string;
+  kana: string;
+  /** 命中的变形名（ます形/て形/た形/ない形…） */
+  form: string;
+}
+
+const I_TO_U: Record<string, string> = { い: "う", き: "く", ぎ: "ぐ", し: "す", ち: "つ", に: "ぬ", び: "ぶ", み: "む", り: "る" };
+const A_TO_U: Record<string, string> = { わ: "う", か: "く", が: "ぐ", さ: "す", た: "つ", な: "ぬ", ば: "ぶ", ま: "む", ら: "る" };
+const TE_END: Record<string, string[]> = {
+  って: ["う", "つ", "る"], んで: ["む", "ぶ", "ぬ"], いて: ["く"], いで: ["ぐ"], して: ["す"],
+};
+
+/**
+ * 给一个变形（如 食べます / 食べました / 飲んで / 行った / 食べない …），猜它的辞书形（原型）。
+ * 只做规则猜测并把候选按其生成的变形是否与输入一致做过滤；最终由调用方对照词库确认。
+ */
+export function guessDictionaryForms(surface: string, reading: string): ConjBaseGuess[] {
+  const s0 = String(surface || "").trim();
+  const r0 = katakanaToHiragana(String(reading || surface || "").trim());
+  if (!s0 || !r0) return [];
+  const out: ConjBaseGuess[] = [];
+  const seen = new Set<string>();
+  const add = (sf: string, kn: string, form: string) => {
+    if (!sf || !kn) return;
+    const k = sf + "\u0000" + kn;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push({ surface: sf, kana: kn, form });
+  };
+  function strip(suffix: string): { s: string; r: string } | null {
+    if (!r0.endsWith(suffix)) return null;
+    const r = r0.slice(0, -suffix.length);
+    const s = s0.endsWith(suffix) ? s0.slice(0, -suffix.length) : s0.slice(0, Math.max(0, s0.length - suffix.length));
+    return r ? { s, r } : null;
+  }
+  function fromStem(st: { s: string; r: string }, form: string) {
+    const { s, r } = st;
+    if (r.endsWith("し")) add(s.slice(0, -1) + "する", r.slice(0, -1) + "する", form);
+    if (r.endsWith("き") && s.endsWith("来")) add(s.slice(0, -1) + "来る", r.slice(0, -1) + "くる", form);
+    add(s + "る", r + "る", form); // 一段
+    const u = I_TO_U[r.slice(-1)];
+    if (u) add(s.slice(0, -1) + u, r.slice(0, -1) + u, form); // 五段
+  }
+
+  // ます / ました / ません / ませんでした
+  for (const suf of ["ませんでした", "ません", "ました", "ます"]) {
+    const st = strip(suf);
+    if (st) fromStem(st, suf);
+  }
+
+  // て / た（含 で / だ 音便）
+  for (const suf of ["って", "んで", "いて", "いで", "して", "て", "で", "った", "んだ", "いた", "いだ", "した", "た", "だ"]) {
+    const st = strip(suf);
+    if (!st) continue;
+    const isTa = suf.endsWith("た") || suf.endsWith("だ");
+    const form = isTa ? "た形" : "て形";
+    const ends = TE_END[suf] || TE_END[suf.slice(0, -1) + "て"] || null;
+    if (ends) for (const e of ends) add(st.s.slice(0, -1) + e, st.r.slice(0, -1) + e, form);
+    if (suf === "って" && (st.s === "行" || st.r === "い")) add(st.s + "く", st.r + "く", form); // 行く→行って
+    add(st.s + "る", st.r + "る", form); // 一段
+    if (st.r.slice(-1) === "し") add(st.s.slice(0, -1) + "する", st.r.slice(0, -1) + "する", form);
+    if (st.r === "き" && st.s.endsWith("来")) add(st.s.slice(0, -1) + "来る", "くる", form);
+  }
+
+  // ない（ない形）
+  {
+    const st = strip("ない");
+    if (st) {
+      add(st.s + "る", st.r + "る", "ない形");
+      const u = A_TO_U[st.r.slice(-1)];
+      if (u) add(st.s.slice(0, -1) + u, st.r.slice(0, -1) + u, "ない形");
+      if (st.r === "し") add(st.s.slice(0, -1) + "する", "する", "ない形");
+      if (st.r === "こ" && st.s.endsWith("来")) add(st.s.slice(0, -1) + "来る", "くる", "ない形");
+    }
+  }
+
+  // い形容词 く形（楽しく → 楽しい）
+  if (r0.endsWith("く") && s0.endsWith("く")) {
+    add(s0.slice(0, -1) + "い", r0.slice(0, -1) + "い", "く形");
+  }
+
+  // な形容词 に形（静かに → 静か）
+  if (r0.endsWith("に") && s0.endsWith("に")) add(s0.slice(0, -1), r0.slice(0, -1), "に形");
+
+  // 过滤：生成的变形须与输入一致（按假名或文本；ました/ません 等拿 ます形 替换尾）
+  const altKana = (k: string): string => {
+    for (const suf of ["ませんでした", "ません", "ました"]) {
+      if (r0.endsWith(suf) && k.endsWith("ます")) return k.slice(0, -2) + suf;
+    }
+    return "";
+  };
+  return out.filter((c) => {
+    const forms = getConjugations({ surface: c.surface, reading: c.kana, category: "动词", pos: [] });
+    if (forms.some((f) => f.kana === r0 || f.text === s0 || altKana(f.kana) === r0)) return true;
+    const adjForms = getConjugations({ surface: c.surface, reading: c.kana, category: "形容词", pos: [] });
+    return adjForms.some((f) => f.kana === r0 || f.text === s0);
+  });
+}
