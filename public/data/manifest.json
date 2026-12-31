@@ -1,5 +1,5 @@
 {
-  "version": "sha256:cc72136a1b575fc1053a007a67114474",
+  "version": "sha256:79864dcb27009ac950af8b92fe5eff84",
   "base": "https://www.jplingo.cn",
   "bytes": 16151678,
   "files": [
@@ -2416,7 +2416,7 @@
     {
       "path": "dict/words.json",
       "size": 3438848,
-      "sha256": "b23a3360ba2f0cca5bcf787018d41353a5e6bfdcc3d992aecf21407091da170b"
+      "sha256": "81f9840fd50a306fcafc812aafbadb2a2cbe1a05e736f5ab9ae31e783ffffdfe"
     }
   ]
 }
