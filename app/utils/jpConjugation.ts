@@ -22,18 +22,14 @@ export interface ConjForm {
 
 export type ConjKind = "godan" | "ichidan" | "suru" | "kuru" | "i-adj" | "na-adj";
 
-// 五段动词中以「る」结尾的常见动词（其余 い段/え段+る 视为一段）
+// 五段动词中以「る」结尾的常见动词（只收汉字写法；假名同音词 きる/ねる/かえる 等不在此列）
+// 有 pos 标注（五段・他動 / 他動1 …）时优先信 pos，不依赖这张表。
 const GODAN_RU_EXCEPTIONS = new Set<string>([
-  "帰る", "かえる", "入る", "はいる", "走る", "はしる", "切る", "きる", "知る", "しる",
-  "要る", "いる", "減る", "へる", "蹴る", "ける", "滑る", "すべる", "喋る", "しゃべる",
-  "焦る", "あせる", "限る", "かぎる", "混じる", "まじる", "交じる", "参る", "まいる",
-  "握る", "にぎる", "照る", "てる", "湿る", "しめる", "茂る", "しげる", "遮る", "さえぎる",
-  "罵る", "ののしる", "陥る", "おちいる", "嘲る", "あざける", "覆る", "くつがえる",
-  "蘇る", "よみがえる", "滞る", "とどこおる", "濁る", "にごる", "練る", "ねる",
-  "捩る", "よじる", "漲る", "みなぎる", "畦る", "うねる", "辿る", "たどる", "語る", "かたる",
-  "砌る", "吝嗇る", "毟る", "むしる", "嚙る", "かじる", "齧る", "くわえる", "咥える",
-  "強いる", "しいる", "老ける", "ふける", "更ける", "いびる", "くねる", "せびる",
-  "のめる", "はみる", "ひねる", "ほざく", "むせる", "やじる", "ゆする", "よみがえる",
+  "帰る", "入る", "走る", "切る", "知る", "要る", "減る", "蹴る", "滑る", "喋る",
+  "焦る", "限る", "混じる", "交じる", "参る", "握る", "照る", "湿る", "茂る", "遮る",
+  "罵る", "陥る", "嘲る", "覆る", "蘇る", "滞る", "濁る", "練る", "捩る", "漲る",
+  "畦る", "辿る", "語る", "毟る", "嚙る", "齧る", "強いる", "耽る", "うねる",
+  "ひねる", "いじる", "かじる", "しくじる", "よみがえる", "てる",
 ]);
 
 // 以「い」结尾但是な形容词的常见词（きれい系）
@@ -48,8 +44,8 @@ const E_ROW: Record<string, string> = { う: "え", く: "け", ぐ: "げ", す:
 const O_ROW: Record<string, string> = { う: "お", く: "こ", ぐ: "ご", す: "そ", つ: "と", ぬ: "の", ぶ: "ぼ", む: "も", る: "ろ" };
 const TE_ROW: Record<string, string> = { う: "って", つ: "って", る: "って", む: "んで", ぶ: "んで", ぬ: "んで", く: "いて", ぐ: "いで", す: "して" };
 const TA_ROW: Record<string, string> = { う: "った", つ: "った", る: "った", む: "んだ", ぶ: "んだ", ぬ: "んだ", く: "いた", ぐ: "いだ", す: "した" };
-const I_DAN = "いきしちにひみりぎじびぴ";
-const E_DAN = "えけせてねへめれげぜべぺ";
+const I_DAN = "いきしちにひみりぎじびぴぢ";
+const E_DAN = "えけせてねへめれげぜでべぺ";
 
 function katakanaToHiragana(s: string): string {
   return s.replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
@@ -66,26 +62,36 @@ export function detectConjugationKind(
   const s = surface || "";
   if (!r) return null;
 
-  // ---- 动词系 ----
+  // ===== 1) pos 标注优先（词典里有明确活用类型时最可靠）=====
+  // 他動1 / 自動1 / 動1 / 五段 → 五段；他動2 / 自動2 / 動2 / 一段 → 一段；動3 / サ変 → サ変（来る→カ変）
+  if (/五段/.test(p)) return "godan";
+  if (/一段/.test(p)) return "ichidan";
+  if (/サ変/.test(p)) {
+    return r.endsWith("くる") && s.endsWith("来る") ? "kuru" : "suru";
+  }
+  if (/[自他]?動?1\b|動1/.test(p)) return "godan";
+  if (/[自他]?動?2\b|動2/.test(p)) return "ichidan";
+  if (/動3/.test(p)) {
+    return r.endsWith("くる") && s.endsWith("来る") ? "kuru" : "suru";
+  }
+
+  // ===== 2) 无 pos：按词尾推断 =====
   if (/する$/.test(r)) return "suru";
-  if (/サ変/.test(p) && (category === "动词" || category === "名词")) return "suru";
-  if (r === "くる" || (s.endsWith("来る") && r.endsWith("くる"))) return "kuru";
-  if (category === "动词" || /動|五段|一段/.test(p)) {
-    if (/五段/.test(p)) return "godan";
-    if (/一段/.test(p)) return "ichidan";
-    if (/[自他]?動?1\b|動1/.test(p)) return "godan";
-    if (/[自他]?動?2\b|動2/.test(p)) return "ichidan";
-    if (/動3/.test(p)) return "suru";
+  // カ変：只有「…来る」且读音以 くる 结尾（出来る＝できる 是一段，不能只看汉字结尾）
+  if ((s === "来る" || s.endsWith("来る")) && r.endsWith("くる")) return "kuru";
+  if (s === "くる" && r === "くる") return "kuru";
+  if (category === "动词" || /動/.test(p)) {
     const last = r.slice(-1);
     const prev = r.slice(-2, -1);
     if (last === "る" && (I_DAN.includes(prev) || E_DAN.includes(prev))) {
-      if (GODAN_RU_EXCEPTIONS.has(s) || GODAN_RU_EXCEPTIONS.has(r)) return "godan";
+      // 例外表只按汉字写法匹配（假名同音词不误伤：着る/寝る/変える 等保持一段）
+      if (GODAN_RU_EXCEPTIONS.has(s)) return "godan";
       return "ichidan";
     }
     return "godan";
   }
 
-  // ---- 形容词系 ----
+  // ===== 3) 形容词系 =====
   if (category === "形容词" || /形/.test(p)) {
     if (/ナ形/.test(p)) return "na-adj";
     if (/イ形/.test(p)) return "i-adj";

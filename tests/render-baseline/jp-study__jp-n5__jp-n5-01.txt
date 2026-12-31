@@ -1,6 +1,6 @@
 # route: /jp-study/jp-n5/jp-n5-01
 # source: headless-browser-cdp
-# appVersion: 1.2.81
+# appVersion: 1.2.82
 # title: jp-lingo · 日语连词成句
 # visible-nodes: 127
 # html-bytes-bucket: ~23000
