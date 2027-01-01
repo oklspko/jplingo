@@ -15,7 +15,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
-const archiver = require("archiver");
+const zlib = require("node:zlib");
 
 const ROOT = path.resolve(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, ".output", "public");
@@ -38,25 +38,110 @@ function collectFiles(dir, prefix = "", out = []) {
   return out;
 }
 
+// 自己写 ZIP，不依赖 archiver/第三方包（EdgeOne 等构建环境的依赖安装不可控，
+// 少一个依赖就少一种构建失败；Node 自带 zlib 足够，ZIP 结构也很小）。
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/** 极简 ZIP（deflate，固定时间戳）：只支持 <4GB、<65535 个文件，本项目足够。 */
 function zipFiles(files, zipPath) {
-  return new Promise((resolve, reject) => {
-    const output = fs.createWriteStream(zipPath);
-    const archive = archiver("zip", { zlib: { level: 9 } });
-    output.on("close", () => resolve(archive.pointer()));
-    output.on("error", reject);
-    archive.on("error", reject);
-    archive.on("warning", (err) => {
-      if (err.code === "ENOENT") console.warn("[hot-update] zip warning:", err.message);
-      else reject(err);
-    });
-    archive.pipe(output);
-    // 固定时间戳，尽量让同内容构建产出稳定的 zip（至少 checksum 不会因 mtime 变化）
-    const fixedDate = new Date("2000-01-01T00:00:00Z");
+  const fixedDate = new Date("2000-01-01T00:00:00Z");
+  const dosTime = 0;
+  const dosDate =
+    ((fixedDate.getUTCFullYear() - 1980) << 9) |
+    ((fixedDate.getUTCMonth() + 1) << 5) |
+    fixedDate.getUTCDate();
+  const fd = fs.openSync(zipPath, "w");
+  const entries = [];
+  let offset = 0;
+  try {
     for (const file of files) {
-      archive.file(file.abs, { name: file.rel, date: fixedDate });
+      const data = fs.readFileSync(file.abs);
+      let method = 8;
+      let compressed = zlib.deflateRawSync(data, { level: 6 });
+      if (compressed.length >= data.length) {
+        method = 0;
+        compressed = data;
+      }
+      const crc = crc32(data);
+      const nameBuf = Buffer.from(file.rel, "utf8");
+      const local = Buffer.alloc(30);
+      local.writeUInt32LE(0x04034b50, 0);
+      local.writeUInt16LE(20, 4);
+      local.writeUInt16LE(0x0800, 6); // UTF-8 文件名
+      local.writeUInt16LE(method, 8);
+      local.writeUInt16LE(dosTime, 10);
+      local.writeUInt16LE(dosDate, 12);
+      local.writeUInt32LE(crc, 14);
+      local.writeUInt32LE(compressed.length, 18);
+      local.writeUInt32LE(data.length, 22);
+      local.writeUInt16LE(nameBuf.length, 26);
+      local.writeUInt16LE(0, 28);
+      fs.writeSync(fd, local);
+      fs.writeSync(fd, nameBuf);
+      fs.writeSync(fd, compressed);
+      entries.push({
+        nameBuf,
+        crc,
+        compressedSize: compressed.length,
+        size: data.length,
+        method,
+        offset,
+      });
+      offset += local.length + nameBuf.length + compressed.length;
     }
-    archive.finalize();
-  });
+    const cdStart = offset;
+    let cdSize = 0;
+    for (const e of entries) {
+      const central = Buffer.alloc(46);
+      central.writeUInt32LE(0x02014b50, 0);
+      central.writeUInt16LE(20, 4);
+      central.writeUInt16LE(20, 6);
+      central.writeUInt16LE(0x0800, 8);
+      central.writeUInt16LE(e.method, 10);
+      central.writeUInt16LE(dosTime, 12);
+      central.writeUInt16LE(dosDate, 14);
+      central.writeUInt32LE(e.crc, 16);
+      central.writeUInt32LE(e.compressedSize, 20);
+      central.writeUInt32LE(e.size, 24);
+      central.writeUInt16LE(e.nameBuf.length, 28);
+      central.writeUInt16LE(0, 30);
+      central.writeUInt16LE(0, 32);
+      central.writeUInt16LE(0, 34);
+      central.writeUInt16LE(0, 36);
+      central.writeUInt32LE(0, 38);
+      central.writeUInt32LE(e.offset, 42);
+      fs.writeSync(fd, central);
+      fs.writeSync(fd, e.nameBuf);
+      cdSize += central.length + e.nameBuf.length;
+    }
+    const eocd = Buffer.alloc(22);
+    eocd.writeUInt32LE(0x06054b50, 0);
+    eocd.writeUInt16LE(0, 4);
+    eocd.writeUInt16LE(0, 6);
+    eocd.writeUInt16LE(entries.length, 8);
+    eocd.writeUInt16LE(entries.length, 10);
+    eocd.writeUInt32LE(cdSize, 12);
+    eocd.writeUInt32LE(cdStart, 16);
+    eocd.writeUInt16LE(0, 20);
+    fs.writeSync(fd, eocd);
+    return offset + cdSize + eocd.length;
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 async function main() {
@@ -79,7 +164,7 @@ async function main() {
   const bundleId = `web-${contentHash}`;
   const zipName = `${bundleId}.zip`;
   const zipPath = path.join(HOT_DIR, zipName);
-  const zipBytes = await zipFiles(files, zipPath);
+  const zipBytes = zipFiles(files, zipPath);
   const checksum = sha256(fs.readFileSync(zipPath));
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   const manifest = {
