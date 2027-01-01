@@ -80,6 +80,15 @@ jobs:
       - name: Strip newest hot-update data from APK payload
         run: node scripts/strip-apk-test-data.cjs
 
+      # 页面热更新 zip/manifest 是给线上站点部署、供已安装的 App 下载的，不再塞进 APK；
+      # 只保留很小的 builtin.json，让新装 App 知道「内置页面资源对应哪个 bundleId」。
+      - name: Strip hot-update bundle from APK payload
+        run: |
+          if [ -d .output/public/hot-update ]; then
+            find .output/public/hot-update -maxdepth 1 -type f ! -name builtin.json -delete
+            ls .output/public/hot-update
+          fi
+
       - name: Sync Capacitor web assets
         run: npx cap sync android
 

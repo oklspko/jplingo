@@ -166,48 +166,6 @@
           </div>
         </section>
 
-        <!-- ===== 课程数据（热更新，安卓端） ===== -->
-        <section v-if="dataSupported" class="me-section">
-          <h2>📦 课程数据</h2>
-          <div class="tts-card" :class="dataCardClass">
-            <div class="tts-head">
-              <span class="tts-dot" aria-hidden="true"></span>
-              <span class="tts-status">{{ dataTitle }}</span>
-            </div>
-            <p class="tts-desc">{{ dataDesc }}</p>
-
-            <div v-if="dataUpdating || dataChecking" class="tts-progress">
-              <div class="tts-progress-bar" :style="{ width: dataProgressWidth }"></div>
-            </div>
-            <p v-if="dataProgressText" class="tts-progress-text">{{ dataProgressText }}</p>
-
-            <div class="tts-msgs">
-              <p v-if="dataStatusText" class="tts-msg tts-msg--dim">{{ dataStatusText }}</p>
-              <p class="tts-msg tts-msg--dim">{{ dataVersionLine }}</p>
-              <p v-if="dataError && !dataInfo" class="tts-msg tts-msg--err">{{ dataError }}</p>
-            </div>
-
-            <div class="tts-actions">
-              <button
-                class="tts-btn tts-btn--primary"
-                :disabled="dataChecking || dataUpdating"
-                @click="onApplyDataUpdate"
-              >
-                <span class="tts-btn-icon">{{ dataUpdating ? "⏳" : hasDataUpdate ? "⬇" : "🔄" }}</span>
-                {{ dataUpdating ? "更新中…" : hasDataUpdate ? `立即更新（${dataPendingText}）` : "检查更新" }}
-              </button>
-              <button
-                class="tts-btn tts-btn--ghost"
-                :disabled="dataChecking || dataUpdating || !dataCurrentVersion"
-                @click="onResetData"
-              >
-                <span class="tts-btn-icon">↺</span>
-                恢复内置数据
-              </button>
-            </div>
-          </div>
-        </section>
-
         <!-- ===== 学习统计 ===== -->
         <section class="me-section">
           <h2>📊 学习统计</h2>
@@ -302,6 +260,38 @@
           <div class="update-card">
             <div class="update-info">
               <div class="update-current">当前版本 v{{ appVersion }}</div>
+
+              <!-- 应用内热更新：课程/词库/语法数据 + 页面资源，不用安装 APK -->
+              <div v-if="hotSupported" class="hot-update-block">
+                <div class="hot-update-title">
+                  🔥 热更新
+                  <span class="hot-update-badge">内容 + 页面 · 无需安装 APK</span>
+                </div>
+                <p class="hot-update-desc">联网自动检查；点击后下载并切换到新版本，课程数据和页面一起更新。</p>
+                <div
+                  class="update-msg"
+                  :class="{ 'update-msg--new': hotHasUpdate && !hotBusy && !hotError }"
+                >
+                  {{ hotStatusText }}
+                </div>
+                <p v-if="hotError" class="hot-update-line hot-update-line--err">{{ hotError }}</p>
+                <p v-if="hotDataLine" class="hot-update-line">{{ hotDataLine }}</p>
+                <p v-if="hotWebLine" class="hot-update-line">{{ hotWebLine }}</p>
+                <div v-if="hotUpdating" class="tts-progress hot-update-progress">
+                  <div
+                    class="tts-progress-bar"
+                    :style="{ width: hotProgressPercent ? `${hotProgressPercent}%` : '35%' }"
+                  ></div>
+                </div>
+                <p v-if="hotProgressPercent > 0" class="hot-update-line">
+                  页面资源下载中 {{ hotProgressPercent }}%…
+                </p>
+              </div>
+              <div v-else class="update-msg">
+                🌐 网页端始终使用最新版本；安装 Android App 后可在应用内热更新课程与页面
+              </div>
+
+              <div class="hot-native-title">📦 App 新版本</div>
               <div v-if="checking" class="update-msg">检查中…</div>
               <div v-else-if="hasUpdate" class="update-msg update-msg--new">
                 发现新版本 v{{ latestVersion }}
@@ -315,18 +305,26 @@
             </div>
             <div class="update-actions">
               <button
+                v-if="hotSupported"
+                class="update-btn update-btn--go"
+                :disabled="hotBusy"
+                @click="onHotUpdateClick"
+              >
+                {{ hotButtonText }}
+              </button>
+              <button
                 class="update-btn"
-                :disabled="checking"
+                :disabled="checking || hotBusy"
                 @click="onCheckUpdate"
               >
-                {{ checking ? "检查中…" : "检查更新" }}
+                {{ checking ? "检查中…" : "检查 App 新版本" }}
               </button>
               <button
                 v-if="hasUpdate"
                 class="update-btn update-btn--go"
                 @click="onUpdateNow"
               >
-                立即更新
+                安装新 APK
               </button>
             </div>
             <a
@@ -373,7 +371,7 @@ import JpCheckinCalendar from "~/components/jp/JpCheckinCalendar.vue";
 import { useJpStorage } from "~/composables/jp/useJpStorage";
 import { useJpMeAccount } from "~/composables/jp/useJpMeAccount";
 import { useJpMeUpdate } from "~/composables/jp/useJpMeUpdate";
-import { useJpMeDataUpdate } from "~/composables/jp/useJpMeDataUpdate";
+import { useJpHotUpdate } from "~/composables/jp/useJpHotUpdate";
 import { useJpMeStats } from "~/composables/jp/useJpMeStats";
 import { useJpMeTts } from "~/composables/jp/useJpMeTts";
 import {
@@ -476,27 +474,28 @@ function onBrowserRateChange(e: Event) {
   onPreviewAudio();
 }
 
-// ===== 课程数据热更新（原生端；网页端数据本来就是最新的）=====
+// ===== 热更新（原生端）：课程数据 + 页面资源统一入口 =====
 // 状态与动作全在 composable 内部（模块级单例状态，不在这里另存一份）
 const {
-  dataSupported,
-  dataChecking,
-  dataUpdating,
-  dataError,
-  dataInfo,
-  hasDataUpdate,
-  dataCurrentVersion,
-  dataStatusText,
-  dataTitle,
-  dataDesc,
-  dataPendingText,
-  dataVersionLine,
-  dataProgressWidth,
-  dataProgressText,
-  dataCardClass,
-  onApplyDataUpdate,
-  onResetData,
-} = useJpMeDataUpdate();
+  hotSupported,
+  hotBusy,
+  hotUpdating,
+  hotHasUpdate,
+  hotError,
+  hotButtonText,
+  hotStatusText,
+  hotDataLine,
+  hotWebLine,
+  hotProgressPercent,
+  checkHotUpdate,
+  applyHotUpdate,
+} = useJpHotUpdate();
+
+function onHotUpdateClick() {
+  if (hotBusy.value) return;
+  if (hotHasUpdate.value) void applyHotUpdate();
+  else void checkHotUpdate(true);
+}
 </script>
 
 <style scoped>
@@ -770,6 +769,75 @@ const {
   margin-bottom: 6px;
 }
 
+.hot-update-block {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  background: #f0f9ff;
+  border: 1px solid #e0f2fe;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.hot-update-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #075985;
+}
+
+.hot-update-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0284c7;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.hot-update-desc {
+  margin: 0 0 8px;
+  color: #5b7a8c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.hot-update-block .update-msg {
+  color: #0369a1;
+  font-size: 12.5px;
+}
+
+.hot-update-block .update-msg--new {
+  color: #059669;
+}
+
+.hot-update-line {
+  margin: 4px 0 0;
+  color: #4b7a92;
+  font-size: 12px;
+  line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.hot-update-line--err {
+  color: #dc2626;
+}
+
+.hot-update-progress {
+  margin: 8px 0 0;
+}
+
+.hot-native-title {
+  margin-top: 6px;
+  color: #075985;
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .update-msg {
   font-size: 13px;
   color: #7dd3fc;
@@ -810,6 +878,8 @@ const {
 .update-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -1411,6 +1481,10 @@ const {
   .update-card {
     flex-direction: column;
     text-align: center;
+  }
+
+  .update-actions {
+    justify-content: center;
   }
 
   /* 离线发音卡片：本身已是竖排布局，这里只把按钮铺满更利于点按 */

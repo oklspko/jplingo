@@ -2,9 +2,9 @@
 # source: headless-browser-cdp
 # appVersion: 1.2.88
 # title: jp-lingo · 日语连词成句
-# visible-nodes: 144
-# html-bytes-bucket: ~21000
-# tags: a=19 aside=1 body=1 button=6 div=79 footer=1 h1=1 h2=7 header=1 img=1 label=2 main=1 nav=1 p=6 section=9 select=2 span=109 svg=1
+# visible-nodes: 146
+# html-bytes-bucket: ~22000
+# tags: a=19 aside=1 body=1 button=6 div=81 footer=1 h1=1 h2=7 header=1 img=1 label=2 main=1 nav=1 p=6 section=9 select=2 span=109 svg=1
 # ids: #__nuxt=1 #teleports=1
 # --- visible text ---
 📚
@@ -129,8 +129,10 @@
 重置
 🔄 版本更新
 当前版本 v<VERSION>
+🌐 网页端始终使用<LATEST>新课程与页面
+📦 App 新版本
 已是<LATEST>
-<更新检查>
+检查 App 新版本
 📱 下载 Android App
 jp-lingo v<VERSION>
 📮 意见反馈：

@@ -1,5 +1,14 @@
 {
   "appId": "com.jplingo.app",
   "appName": "jp-lingo",
-  "webDir": ".output/public"
+  "webDir": ".output/public",
+  "plugins": {
+    "LiveUpdate": {
+      "autoUpdateStrategy": "none",
+      "autoBlockRolledBackBundles": true,
+      "autoDeleteBundles": true,
+      "readyTimeout": 15000,
+      "httpTimeout": 120000
+    }
+  }
 }
