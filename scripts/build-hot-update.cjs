@@ -104,5 +104,16 @@ async function main() {
 
 main().catch((err) => {
   console.error("[hot-update] 生成失败:", err && err.stack ? err.stack : err);
-  process.exit(1);
+  // 失败不阻断整个站点发布（热更新只是增量能力；页面仍可用旧机制）。
+  // 把错误留在构建产物里，线上可直接看为什么没有生成热更新包。
+  try {
+    fs.mkdirSync(HOT_DIR, { recursive: true });
+    fs.writeFileSync(
+      path.join(HOT_DIR, "build-error.txt"),
+      `${new Date().toISOString()}\n${err && err.stack ? err.stack : String(err)}\n`,
+    );
+  } catch {
+    /* 连错误文件都写不了也只能放弃 */
+  }
+  process.exit(0);
 });
