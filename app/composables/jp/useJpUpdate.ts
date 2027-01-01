@@ -52,6 +52,8 @@ export function useJpUpdate(currentVersion: string) {
   const apkUrl = ref(DEFAULT_APK_URL);
   const directApkUrl = ref(DEFAULT_DIRECT_URL);
   const errorMsg = ref("");
+  // 2027-01-01：最新 Release 的更新说明（GitHub Release body；由 CHANGELOG.md 生成）
+  const releaseNotes = ref("");
 
   async function checkUpdate() {
     if (checking.value) return;
@@ -73,6 +75,7 @@ export function useJpUpdate(currentVersion: string) {
       const tag = String(data.tag_name || "");
       latestVersion.value = stripV(tag);
       hasUpdate.value = compareVersions(tag, currentVersion) > 0;
+    releaseNotes.value = String(data.body || "").trim();
 
       // 优先用最新 Release 里真实的 .apk 资产地址（避免固定命名失效）
       const apkAsset = (data.assets || []).find((a: any) =>
@@ -106,6 +109,7 @@ export function useJpUpdate(currentVersion: string) {
     apkUrl,
     directApkUrl,
     errorMsg,
+    releaseNotes,
     checkUpdate,
     openDownload,
   };

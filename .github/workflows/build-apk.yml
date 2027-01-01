@@ -173,9 +173,14 @@ jobs:
           name: jp-lingo-apk
           path: jp-lingo.apk
 
+      # 更新说明：从 CHANGELOG.md 取当前 tag 的小节（每次发版都要在 CHANGELOG.md 顶部加一节）
+      - name: Build release notes from CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node scripts/build-release-notes.cjs
+
       - name: Publish to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: jp-lingo.apk
-          generate_release_notes: true
+          body_path: .release-notes.md

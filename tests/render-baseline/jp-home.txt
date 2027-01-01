@@ -1,6 +1,6 @@
 # route: /jp-home/
 # source: headless-browser-cdp
-# appVersion: 1.2.85
+# appVersion: 1.2.88
 # title: jp-lingo · 日语连词成句
 # visible-nodes: 41
 # html-bytes-bucket: ~110000

@@ -308,6 +308,10 @@
               </div>
               <div v-else-if="checked" class="update-msg">已是最新版本 ✅</div>
               <div v-if="errorMsg" class="update-msg update-msg--err">{{ errorMsg }}</div>
+              <div v-if="hasUpdate && releaseNotes" class="update-notes">
+                <div class="update-notes-title">📝 更新说明</div>
+                <div class="update-notes-body">{{ releaseNotes }}</div>
+              </div>
             </div>
             <div class="update-actions">
               <button
@@ -418,6 +422,7 @@ const {
   hasUpdate,
   latestVersion,
   errorMsg,
+  releaseNotes,
   directApkUrl,
   onCheckUpdate,
   onUpdateNow,
@@ -778,6 +783,29 @@ const {
 .update-msg--err {
   color: #dc2626;
 }
+
+.update-notes {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f0f9ff;
+  border: 1px solid #e0f2fe;
+  border-radius: 10px;
+  max-height: 240px;
+  overflow: auto;
+}
+.update-notes-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0284c7;
+  margin-bottom: 4px;
+}
+.update-notes-body {
+  white-space: pre-wrap;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #4b7a92;
+}
+
 
 .update-actions {
   display: flex;
