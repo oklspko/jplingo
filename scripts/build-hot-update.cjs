@@ -86,7 +86,9 @@ async function main() {
     schema: 1,
     bundleId,
     appVersion: typeof pkg.version === "string" ? pkg.version : "",
-    path: `hot-update/${zipName}`,
+    // 相对「热更新目录」的路径：站点上是 /hot-update/web-*.zip，
+    // GitHub Release 兜底通道上是 .../download/hot-update/web-*.zip（同名资产）。
+    path: zipName,
     checksum,
     size: fs.statSync(zipPath).size,
     builtAt: new Date().toISOString(),

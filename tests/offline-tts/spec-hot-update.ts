@@ -9,6 +9,7 @@ import { liveUpdateState, resetLiveUpdateMock } from "@capawesome/capacitor-live
 import {
   buildHotUpdateUrl,
   effectiveWebBundleId,
+  hotUpdateBaseCandidates,
   hotUpdatePhase,
   parseHotUpdateManifest,
   shortBundleId,
@@ -58,7 +59,7 @@ function manifestFor(bundleId: string): HotUpdateManifest {
     schema: 1,
     bundleId,
     appVersion: "1.2.89",
-    path: `hot-update/${bundleId}.zip`,
+    path: `${bundleId}.zip`,
     checksum: "a".repeat(64),
     size: 20 * 1024 * 1024,
     builtAt: "2027-01-01T00:00:00.000Z",
@@ -117,6 +118,11 @@ async function main() {
     eq("否则有更新", hotUpdatePhase("web-a", "web-old", "web-builtin", null), "available");
     eq("URL 拼接去重斜杠", buildHotUpdateUrl("https://www.jplingo.cn/", "/hot-update/manifest.json"), "https://www.jplingo.cn/hot-update/manifest.json");
     eq("空 base 用根路径", buildHotUpdateUrl("", "hot-update/x.zip"), "/hot-update/x.zip");
+    const bases = hotUpdateBaseCandidates("https://www.jplingo.cn/");
+    eq("兜底顺序：自有站点优先", bases[0], "https://www.jplingo.cn/hot-update");
+    check("兜底包含 GitHub 镜像", bases.some((b) => b.includes("gh-proxy.com/https://github.com/oklspko/jplingo/releases/download/hot-update")));
+    eq("候选去重且无自有站点时也能兜底", new Set(hotUpdateBaseCandidates("")).size, hotUpdateBaseCandidates("").length);
+    eq("path 不接受目录穿越/嵌套目录", parseHotUpdateManifest({ ...manifestFor("web-a"), path: "../x.zip" }) === null, true);
     eq("短 id 便于展示", shortBundleId("web-1234567890abcdef"), "web-1234567890ab…");
   }
 
@@ -128,7 +134,7 @@ async function main() {
       const manifest = parseHotUpdateManifest(fs.readFileSync(manifestPath, "utf8"));
       check("构建产物 manifest 可解析", !!manifest);
       if (manifest) {
-        const zipPath = path.join(ROOT, ".output", "public", manifest.path.replace(/^hot-update\//, "hot-update/"));
+        const zipPath = path.join(hotDir, manifest.path);
         check("zip 存在", fs.existsSync(zipPath));
         if (fs.existsSync(zipPath)) {
           const bytes = fs.readFileSync(zipPath);

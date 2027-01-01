@@ -61,6 +61,29 @@ jobs:
           # 第二期：单词高低音 TTS 服务端点（如 https://api.jplingo.cn/tts/word）；留空=关闭
           NUXT_PUBLIC_WORD_TTS_URL: ${{ vars.NUXT_PUBLIC_WORD_TTS_URL }}
 
+      # 页面热更新资源（manifest.json + web-*.zip）同时发到 rolling prerelease `hot-update`：
+      # 即使 www.jplingo.cn 的静态部署暂时没更新，App 也能从 GitHub 镜像通道拿到热更新。
+      # 只在 main 发布（tag 构建不覆盖滚动资源）；需要用 gh CLI 删除旧资产后再上传当前版本。
+      - name: Publish hot-update bundle to rolling release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          MANIFEST=.output/public/hot-update/manifest.json
+          test -f "$MANIFEST" || { echo "missing $MANIFEST"; exit 1; }
+          ZIP=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$MANIFEST','utf8')).path)")
+          test -f ".output/public/hot-update/$ZIP" || { echo "missing zip $ZIP"; exit 1; }
+          gh release view hot-update --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create hot-update --repo "$GITHUB_REPOSITORY" --prerelease \
+              --title "热更新资源（自动发布）" \
+              --notes "由 build-apk 工作流每次 push main 自动更新。App 的热更新读取此处的 manifest.json 与 web-*.zip；请勿手动修改。"
+          for name in $(gh release view hot-update --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'); do
+            gh release delete-asset hot-update "$name" --repo "$GITHUB_REPOSITORY" --yes
+          done
+          gh release upload hot-update "$MANIFEST#manifest.json" ".output/public/hot-update/$ZIP#$ZIP" \
+            --repo "$GITHUB_REPOSITORY" --clobber
+
       - name: Sync APK version from package.json
         run: node scripts/sync-apk-version.cjs
 

@@ -4,6 +4,17 @@
 > CI：`scripts/build-release-notes.cjs` 会把对应小节写成 GitHub Release 的更新说明；
 > App 的「我的 → 版本更新」也会显示最新 Release 的更新说明。
 
+## v1.2.90 — 2027-01-01
+
+### 本次更新
+
+**🔄 热更新兜底通道**
+- 热更新清单/页面资源包优先从自有站点读取；站点暂时不可用时自动依次尝试 GitHub 加速镜像与 GitHub 直连
+- 构建工作流每次 push main 都会把 `manifest.json` 与 `web-*.zip` 同步到 rolling prerelease `hot-update`，不依赖站点构建是否及时
+- 修复 self-host 资源路径：清单里的 zip 路径改为相对热更新目录，站点与 GitHub Release 两种来源共用同一份清单格式
+
+> v1.2.89 的热更新逻辑只读取自有站点；请使用 v1.2.90 以获得 GitHub 兜底通道。
+
 ## v1.2.89 — 2027-01-01
 
 ### 本次更新

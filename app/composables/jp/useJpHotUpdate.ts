@@ -14,6 +14,7 @@ import {
 import { formatBytes } from "~/utils/jpFormat";
 import {
   buildHotUpdateUrl,
+  hotUpdateBaseCandidates,
   hotUpdatePhase,
   parseHotUpdateManifest,
   shortBundleId,
@@ -48,6 +49,8 @@ export const webUpdateSize = ref(0);
 export const webCurrentBundleId = ref<string | null>(null);
 export const webNextBundleId = ref<string | null>(null);
 export const builtinWebBundleId = ref<string | null>(null);
+/** 这次 manifest 是从哪个热更新目录拿到的（站点 /hot-update 或 GitHub Release 兜底） */
+export const hotUpdateBase = ref("");
 export const webPhase = ref<HotUpdatePhase>("current");
 export const webProgress = ref(0);
 export const webManifestChecked = ref(false);
@@ -83,18 +86,28 @@ async function ensureHotDir(): Promise<void> {
 
 async function fetchRemoteHotManifest(): Promise<HotUpdateManifest> {
   const base = remoteBase();
-  if (!base) throw new Error("未配置数据地址（NUXT_PUBLIC_DATA_BASE_URL）");
-  const url = buildHotUpdateUrl(base, "hot-update/manifest.json");
   await ensureHotDir();
   const target = `${HOT_DIR}/manifest.remote.json`;
-  // 线上静态站点不返回 ACAO，必须用原生 Filesystem.downloadFile，不能 fetch（同数据清单）
-  await Filesystem.downloadFile({ url, path: target, directory: Directory.Data });
-  const res = await Filesystem.readFile({ path: target, directory: Directory.Data });
-  if (typeof res.data !== "string") throw new Error("读取热更新清单失败");
-  const text = new TextDecoder().decode(base64ToBytes(res.data));
-  const manifest = parseHotUpdateManifest(text);
-  if (!manifest) throw new Error("热更新清单格式不正确");
-  return manifest;
+  let lastError: unknown = null;
+  for (const candidate of hotUpdateBaseCandidates(base)) {
+    try {
+      const url = buildHotUpdateUrl(candidate, "manifest.json");
+      // 线上静态站点不返回 ACAO，必须用原生 Filesystem.downloadFile，不能 fetch（同数据清单）
+      await Filesystem.downloadFile({ url, path: target, directory: Directory.Data });
+      const res = await Filesystem.readFile({ path: target, directory: Directory.Data });
+      if (typeof res.data !== "string") throw new Error("读取热更新清单失败");
+      const text = new TextDecoder().decode(base64ToBytes(res.data));
+      const manifest = parseHotUpdateManifest(text);
+      if (!manifest) throw new Error("热更新清单格式不正确");
+      hotUpdateBase.value = candidate;
+      return manifest;
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw new Error(
+    `热更新清单获取失败：${lastError instanceof Error ? lastError.message : String(lastError ?? "未知原因")}`,
+  );
 }
 
 async function readBuiltinBundleId(): Promise<string | null> {
@@ -231,9 +244,8 @@ async function applyWebUpdate(): Promise<boolean> {
     }
     const next = await live.LiveUpdate.getNextBundle();
     if (next?.bundleId !== manifest.bundleId) {
-      const base = remoteBase();
-      if (!base) throw new Error("未配置数据地址（NUXT_PUBLIC_DATA_BASE_URL）");
-      const url = buildHotUpdateUrl(base, manifest.path);
+      if (!hotUpdateBase.value) throw new Error("还没有拿到热更新清单，请先检查热更新");
+      const url = buildHotUpdateUrl(hotUpdateBase.value, manifest.path);
       webInfo.value = `正在下载页面资源${manifest.size ? `（${formatBytes(manifest.size)}）` : ""}…`;
       try {
         await live.LiveUpdate.downloadBundle({

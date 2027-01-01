@@ -8,7 +8,7 @@ export interface HotUpdateManifest {
   bundleId: string;
   /** 生成这份资源时的 package.json 版本（仅用于展示/排查） */
   appVersion?: string;
-  /** 相对站点根目录的 zip 路径，例如 hot-update/web-xxxxxxxxxxxx.zip */
+  /** 相对热更新目录的 zip 路径，例如 web-xxxxxxxxxxxx.zip（GitHub Release 兜底通道同名） */
   path: string;
   /** zip 的 SHA-256（hex），下载后由原生插件校验 */
   checksum: string;
@@ -20,7 +20,7 @@ export interface HotUpdateManifest {
 export type HotUpdatePhase = "current" | "pending" | "available";
 
 const BUNDLE_ID_RE = /^[A-Za-z0-9._-]{1,80}$/;
-const PATH_RE = /^hot-update\/[A-Za-z0-9._-]+\.zip$/;
+const PATH_RE = /^[A-Za-z0-9._-]+\.zip$/;
 const SHA256_RE = /^[a-f0-9]{64}$/i;
 
 /** 解析并校验远端 hot-update/manifest.json；非法清单一律返回 null。 */
@@ -63,6 +63,34 @@ export function buildHotUpdateUrl(baseUrl: string, relativePath: string): string
   const base = String(baseUrl || "").replace(/\/+$/, "");
   const rel = String(relativePath || "").replace(/^\/+/, "");
   return `${base}/${rel}`;
+}
+
+/**
+ * GitHub Release 兜底通道：build-apk 工作流每次 push main 后把页面热更新资源
+ * 上传到名为 `hot-update` 的滚动 prerelease（manifest.json 与 web-*.zip 同名资产）。
+ * 站点（www.jplingo.cn）暂时不可用/还没部署最新构建时，App 仍能从 GitHub 镜像拿到。
+ * 顺序：自有站点的 /hot-update → 镜像前缀 → GitHub 直连。
+ */
+export const GITHUB_HOT_UPDATE_BASE =
+  "https://github.com/oklspko/jplingo/releases/download/hot-update";
+export const HOT_UPDATE_MIRROR_PREFIXES = [
+  "https://gh-proxy.com/",
+  "https://ghfast.top/",
+  "https://ghproxy.net/",
+];
+
+export function hotUpdateBaseCandidates(dataBaseUrl: string): string[] {
+  const out: string[] = [];
+  const push = (s: string) => {
+    if (s && !out.includes(s)) out.push(s);
+  };
+  const own = String(dataBaseUrl || "").replace(/\/+$/, "");
+  if (own) push(`${own}/hot-update`);
+  for (const prefix of HOT_UPDATE_MIRROR_PREFIXES) {
+    push(`${prefix}${GITHUB_HOT_UPDATE_BASE}`);
+  }
+  push(GITHUB_HOT_UPDATE_BASE);
+  return out;
 }
 
 /**
