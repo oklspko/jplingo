@@ -61,6 +61,11 @@ jobs:
           # 第二期：单词高低音 TTS 服务端点（如 https://api.jplingo.cn/tts/word）；留空=关闭
           NUXT_PUBLIC_WORD_TTS_URL: ${{ vars.NUXT_PUBLIC_WORD_TTS_URL }}
 
+      # 热更新包只在发布工作流里生成；站点构建（EdgeOne 等）不再执行它，
+      # 避免给站点部署增加 20MB 的 zip 产物/构建步骤。
+      - name: Build hot-update bundle
+        run: node scripts/build-hot-update.cjs
+
       # 页面热更新资源（manifest.json + web-*.zip）同时发到 rolling prerelease `hot-update`：
       # 即使 www.jplingo.cn 的静态部署暂时没更新，App 也能从 GitHub 镜像通道拿到热更新。
       # 只在 main 发布（tag 构建不覆盖滚动资源）；需要用 gh CLI 删除旧资产后再上传当前版本。

@@ -49,6 +49,10 @@ jobs:
           NUXT_SUPABASE_ANON_KEY: ${{ secrets.NUXT_SUPABASE_ANON_KEY }}
           NUXT_TELEMETRY_DISABLED: "1"
 
+      # 自测里的热更新用例需要发布包（与 build-apk 用同一脚本，但不依赖 npm post 钩子）
+      - name: Build hot-update bundle
+        run: node scripts/build-hot-update.cjs
+
       # 带 JPLINGO_EXPECT_BUILD=1：强制核对课程深链路目录（缺了就是预渲染漏课程路由）
       - name: Run offline TTS self-tests (expect build artifacts)
         run: node tests/offline-tts/run.cjs

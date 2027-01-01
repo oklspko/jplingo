@@ -8,7 +8,6 @@
     "dev": "nuxt dev",
     "pregenerate": "node scripts/gen-data-manifest.cjs",
     "generate": "nuxt generate",
-    "postgenerate": "node scripts/build-hot-update.cjs",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
